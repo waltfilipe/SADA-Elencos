@@ -115,6 +115,8 @@ export type PlayerSearchRow = PlayerSummary & {
   stats?: Record<string, number>;
   /** Downsampled touch map for the filter-card preview. */
   heatmap?: PlayerHeatmapData;
+  /** Fatias por arquétipo (0–100) — base do perfil compilado por minutos. */
+  profile_shares?: Record<string, number>;
 };
 
 export type PlayerHeatmapData = {

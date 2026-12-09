@@ -4,9 +4,21 @@ App de elencos do SADA (Sistema de Análise de Dados de Atletas), extraído do
 [sada-test](https://github.com/waltfilipe/sada-test) apenas com as
 funcionalidades de elenco:
 
-- **Elenco** — escalação do clube por minutos, campinho editável (`/{liga}/elenco`)
-- **Elencos Prévios** — elencos de temporadas anteriores (2022–2025) (`/{liga}/elencos-previos`)
-- **Time Sombra** — times sombra por liga ou combinados (`/{liga}/time-sombra`)
+Dois ambientes:
+
+**Elencos** (dia a dia da comissão)
+
+- **Elenco** — escalação do clube por minutos, campinho editável (`/elenco`). Cada atleta aparece
+  como o *compilado do ano*: minutos/gols somados e nota/perfil ponderados por minutos entre as
+  competições (ex.: Série A + estadual). Reservas ficam listados sob o titular de cada vaga.
+- **Time Sombra** — times sombra por liga ou combinados (`/time-sombra`)
+
+**LAB** (estudo — `/lab`)
+
+- **Elencos Prévios** — elencos de temporadas anteriores (2022–2025) (`/lab/elencos-previos`)
+- **Saltos** — atletas que subiram de divisão ou foram ao exterior, com destino conferido no
+  cache de perfis do Transfermarkt (`/{liga}/saltos`)
+- **Valores** — precificação própria (`/{liga}/valores`)
 
 Ligas: Série A–D do Brasileirão e Estaduais Nv1–Nv4.
 

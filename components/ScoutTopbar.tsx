@@ -6,23 +6,44 @@ import { SiteLogo } from "@/components/SiteLogo";
 import { useLeagueOptional } from "@/components/LeagueProvider";
 import { SALTO_LEAGUES } from "@/lib/saltos";
 
-const NAV_SQUAD = [
-  // Quadros da comissão: app league-agnostic, links sem prefixo de liga.
-  { key: "elenco", path: "/elenco", label: "Elenco", icon: "fa-shirt", neutral: true },
-  { key: "elencos-previos", path: "/elencos-previos", label: "Elencos Prévios", icon: "fa-clock-rotate-left", neutral: true },
-  { key: "time-sombra", path: "/time-sombra", label: "Time Sombra", icon: "fa-chess-board", neutral: true },
-  // Análises por competição: a liga faz parte do recorte, link mantém contexto.
-  { key: "saltos", path: "/saltos", label: "Saltos", icon: "fa-arrow-trend-up", neutral: false },
-  { key: "valores", path: "/valores", label: "Valores", icon: "fa-tag", neutral: false },
-] as const;
+/**
+ * Dois ambientes:
+ * - Elencos: o trabalho do dia a dia da comissão (elenco atual + time sombra).
+ * - LAB: estudo — elencos de temporadas anteriores, saltos de divisão e valores.
+ */
+export type ScoutEnvironment = "elencos" | "lab";
+
+const NAV = {
+  elencos: [
+    { key: "elenco", path: "/elenco", label: "Elenco", icon: "fa-shirt", neutral: true },
+    { key: "time-sombra", path: "/time-sombra", label: "Time Sombra", icon: "fa-chess-board", neutral: true },
+  ],
+  lab: [
+    { key: "elencos-previos", path: "/lab/elencos-previos", label: "Elencos Prévios", icon: "fa-clock-rotate-left", neutral: true },
+    // Análises por competição: a liga faz parte do recorte, link mantém contexto.
+    { key: "saltos", path: "/saltos", label: "Saltos", icon: "fa-arrow-trend-up", neutral: false },
+    { key: "valores", path: "/valores", label: "Valores", icon: "fa-tag", neutral: false },
+  ],
+} as const;
+
+const ENV_HOME: Record<ScoutEnvironment, { path: string; label: string; icon: string; hint: string }> = {
+  elencos: { path: "/elenco", label: "Elencos", icon: "fa-people-group", hint: "Elenco próprio e time sombra" },
+  lab: { path: "/lab", label: "LAB", icon: "fa-flask", hint: "Estudo: elencos prévios, saltos e valores" },
+};
 
 export type ScoutSection =
-  | (typeof NAV_SQUAD)[number]["key"]
+  | (typeof NAV)["elencos"][number]["key"]
+  | (typeof NAV)["lab"][number]["key"]
+  | "lab"
   | "inicio"
   | "posicoes"
   | "filtros"
   | "comparar"
   | "scatter";
+
+export function environmentOf(section: ScoutSection): ScoutEnvironment {
+  return section === "lab" || NAV.lab.some((item) => item.key === section) ? "lab" : "elencos";
+}
 
 type Props = {
   active: ScoutSection;
@@ -32,34 +53,59 @@ type Props = {
 
 export function ScoutTopbar({ active, subnav }: Props) {
   const league = useLeagueOptional();
+  const env = environmentOf(active);
 
   return (
     <div className="scout-topbar-wrap">
-      <header className="scout-topbar scout-topbar-compact">
-        <Link href="/" className="scout-brand" aria-label="SADA | Elencos — início">
-          <SiteLogo variant="stacked" className="scout-header-logo scout-header-logo-stacked" height={40} />
-          <span className="scout-brand-app">Elencos</span>
-        </Link>
+      <header className={`scout-topbar scout-topbar-compact env-${env}`}>
+        <div className="scout-topbar-left">
+          <Link href="/" className="scout-brand" aria-label="SADA | Elencos — início">
+            <SiteLogo variant="stacked" className="scout-header-logo scout-header-logo-stacked" height={40} />
+            <span className="scout-brand-app">Elencos</span>
+          </Link>
 
-        <nav className="topbar-links topbar-links-squad" aria-label="Seções de elenco">
-          {NAV_SQUAD.filter(
-            (item) =>
-              item.key !== "saltos" ||
-              (league != null && (SALTO_LEAGUES as readonly string[]).includes(league.leagueId)),
-          ).map((item) => {
-            const isActive = item.key === active;
-            return (
-              <Link
-                key={item.key}
-                href={item.neutral || !league ? item.path : league.href(item.path)}
-                className={isActive ? "active" : undefined}
-                aria-current={isActive ? "page" : undefined}
-              >
-                <i className={`fa-solid ${item.icon}`} aria-hidden="true" />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
+          <nav className="env-switch" aria-label="Ambiente">
+            {(Object.keys(ENV_HOME) as ScoutEnvironment[]).map((key) => {
+              const item = ENV_HOME[key];
+              const isActive = key === env;
+              return (
+                <Link
+                  key={key}
+                  href={item.path}
+                  className={`env-switch-item env-${key}${isActive ? " active" : ""}`}
+                  aria-current={isActive ? "true" : undefined}
+                  title={item.hint}
+                >
+                  <i className={`fa-solid ${item.icon}`} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        <nav className="topbar-links topbar-links-squad" aria-label={env === "lab" ? "Seções do LAB" : "Seções de elenco"}>
+          {NAV[env]
+            .filter(
+              (item) =>
+                item.key !== "saltos" ||
+                league == null ||
+                (SALTO_LEAGUES as readonly string[]).includes(league.leagueId),
+            )
+            .map((item) => {
+              const isActive = item.key === active;
+              return (
+                <Link
+                  key={item.key}
+                  href={item.neutral || !league ? item.path : league.href(item.path)}
+                  className={isActive ? "active" : undefined}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  <i className={`fa-solid ${item.icon}`} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
         </nav>
       </header>
 

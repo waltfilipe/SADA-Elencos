@@ -7,6 +7,8 @@ import { SectionRadar, statProfileScores, type SectionScore } from "@/components
 import { usePlayerProfile } from "@/hooks/usePlayerProfileCache";
 import { formatFoot } from "@/lib/feet";
 import { BASE_PATH } from "@/lib/paths";
+import { fetchPlayer } from "@/lib/api";
+import { getLeague } from "@/lib/leagues";
 import { profileAccent, sortedProfileShareRows } from "@/lib/profileShares";
 import type { LeagueId } from "@/lib/leagues";
 import type { PlayerSearchRow, PositionFamily } from "@/lib/types";
@@ -55,6 +57,77 @@ function CompareColumn({ title, player }: { title: string; player: PlayerSearchR
   );
 }
 
+type CompiledLike = PlayerSearchRow & {
+  compiledFrom?: { player_id: string; league: LeagueId; minutes: number; position_family: PositionFamily }[];
+};
+
+type RadarSource = { playerId: string; league?: LeagueId; family: PositionFamily; minutes: number };
+type RadarRow = { minutes: number; statScores: SectionScore[]; profileScores: SectionScore[] } | null;
+
+const radarCache = new Map<string, Promise<RadarRow>>();
+
+/** Radar de uma linha (competição) já expresso na família alvo. */
+function radarFor(source: RadarSource, family: PositionFamily, season?: string): Promise<RadarRow> {
+  const key = `${source.league ?? ""}:${season ?? ""}:${source.playerId}:${family}`;
+  const cached = radarCache.get(key);
+  if (cached) return cached;
+  const request: Promise<RadarRow> =
+    source.family === family
+      ? fetchPlayer(source.playerId, source.league, season).then((profile) => ({
+          minutes: source.minutes,
+          statScores: statProfileScores(profile),
+          profileScores: sortedProfileShareRows(profile).map((row) => ({
+            title: row.label,
+            tone: row.tone,
+            score: Math.round(row.share),
+            color: profileAccent(row.label),
+          })),
+        }))
+      : fetch(
+          `${BASE_PATH}/api/position-view?playerId=${encodeURIComponent(source.playerId)}&family=${family}${source.league ? `&league=${source.league}` : ""}${season ? `&season=${season}` : ""}`,
+        )
+          .then((res) => (res.ok ? (res.json() as Promise<PositionViewPayload>) : null))
+          .then((view) =>
+            view ? { minutes: source.minutes, statScores: view.statScores, profileScores: view.profileScores } : null,
+          );
+  const safe = request.catch(() => null);
+  radarCache.set(key, safe);
+  return safe;
+}
+
+/** Média ponderada por minutos, bloco a bloco (ordem do primeiro radar). */
+function blendRadars(rows: RadarRow[]): { statScores: SectionScore[]; profileScores: SectionScore[] } {
+  const valid = rows.filter((row): row is NonNullable<RadarRow> => Boolean(row));
+  const mix = (pick: (row: NonNullable<RadarRow>) => SectionScore[], percent: boolean) => {
+    const order: SectionScore[] = [];
+    const acc = new Map<string, { sum: number; weight: number; estimated: boolean }>();
+    for (const row of valid) {
+      const weight = Math.max(1, row.minutes);
+      for (const score of pick(row)) {
+        if (!acc.has(score.title)) {
+          order.push(score);
+          acc.set(score.title, { sum: 0, weight: 0, estimated: true });
+        }
+        const entry = acc.get(score.title)!;
+        entry.sum += score.score * weight;
+        entry.weight += weight;
+        if (!score.display?.startsWith("~")) entry.estimated = false;
+      }
+    }
+    const out = order.map((score) => {
+      const entry = acc.get(score.title)!;
+      const value = Math.round(entry.sum / entry.weight);
+      return {
+        ...score,
+        score: value,
+        display: percent ? `${value}%` : entry.estimated ? `~${value}` : undefined,
+      };
+    });
+    return percent ? out.sort((a, b) => b.score - a.score) : out;
+  };
+  return { statScores: mix((row) => row.statScores, false), profileScores: mix((row) => row.profileScores, true) };
+}
+
 /** Tooltip do atleta no campinho: infos gerais + radar de perfil e radar estatístico (sem notas/letras). */
 export function ShadowPlayerMiniReport({
   player,
@@ -82,38 +155,56 @@ export function ShadowPlayerMiniReport({
   const { profile, loading } = usePlayerProfile(player.player_id, true, league, profileSeason);
   const tm = player.transfermarkt ?? profile?.transfermarkt;
 
-  const translated = Boolean(viewAs && viewAs !== player.position_family);
-  const [view, setView] = useState<PositionViewPayload | null>(null);
-  const [viewLoading, setViewLoading] = useState(false);
+  // Compilado do ano: cada competição vira um radar na família alvo e os
+  // radares são mesclados pelos minutos jogados em cada uma.
+  const compiled = (player as CompiledLike).compiledFrom;
+  const targetFamily: PositionFamily = viewAs ?? player.position_family;
+  const sources = useMemo<RadarSource[]>(
+    () =>
+      compiled && compiled.length > 1
+        ? compiled.map((row) => ({
+            playerId: row.player_id,
+            league: row.league,
+            family: row.position_family,
+            minutes: row.minutes,
+          }))
+        : [
+            {
+              playerId: player.player_id,
+              league: league ?? player.sourceLeague,
+              family: player.position_family,
+              minutes: player.minutes,
+            },
+          ],
+    [compiled, player.player_id, player.position_family, player.minutes, player.sourceLeague, league],
+  );
+  const sourcesKey = sources.map((row) => `${row.league}:${row.playerId}`).join("|");
+  const translated = sources.some((row) => row.family !== targetFamily);
+  const [blend, setBlend] = useState<{ statScores: SectionScore[]; profileScores: SectionScore[] } | null>(null);
+  const [blendLoading, setBlendLoading] = useState(false);
   useEffect(() => {
-    if (!translated || !viewAs) {
-      setView(null);
-      setViewLoading(false);
-      return;
-    }
     let cancelled = false;
-    setView(null);
-    setViewLoading(true);
-    fetch(
-      `${BASE_PATH}/api/position-view?playerId=${encodeURIComponent(player.player_id)}&family=${viewAs}${league ? `&league=${league}` : ""}${profileSeason ? `&season=${profileSeason}` : ""}`,
-    )
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("position_view_failed"))))
-      .then((data: PositionViewPayload) => {
-        if (!cancelled) {
-          setView(data);
-          setViewLoading(false);
-        }
+    setBlend(null);
+    setBlendLoading(true);
+    Promise.all(sources.map((source) => radarFor(source, targetFamily, profileSeason)))
+      .then((rows) => {
+        if (cancelled) return;
+        setBlend(blendRadars(rows));
+        setBlendLoading(false);
       })
       .catch(() => {
-        if (!cancelled) setViewLoading(false);
+        if (!cancelled) setBlendLoading(false);
       });
     return () => {
       cancelled = true;
     };
-  }, [translated, viewAs, player.player_id, league, profileSeason]);
+    // sourcesKey cobre a identidade das fontes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sourcesKey, targetFamily, profileSeason]);
 
+  const useView = translated && Boolean(blend?.statScores.length);
   const profileScores = useMemo<SectionScore[]>(() => {
-    if (translated) return view?.profileScores ?? [];
+    if (blend?.profileScores.length) return blend.profileScores;
     if (!profile) return [];
     return sortedProfileShareRows(profile).map((row) => ({
       title: row.label,
@@ -122,11 +213,12 @@ export function ShadowPlayerMiniReport({
       color: profileAccent(row.label),
       display: `${Math.round(row.share)}%`,
     }));
-  }, [translated, view, profile]);
+  }, [blend, profile]);
   const statScores = useMemo<SectionScore[]>(
-    () => (translated ? (view?.statScores ?? []) : profile ? statProfileScores(profile) : []),
-    [translated, view, profile],
+    () => (blend?.statScores.length ? blend.statScores : profile ? statProfileScores(profile) : []),
+    [blend, profile],
   );
+  const viewLoading = blendLoading;
 
   const birthYear = player.birth_year ?? profile?.birth_year;
   const height = player.height ?? profile?.height;
@@ -139,6 +231,13 @@ export function ShadowPlayerMiniReport({
     { label: "Valor", value: tm?.market_value ?? "—" },
   ];
 
+  const competitions =
+    compiled && compiled.length > 1
+      ? compiled
+          .map((row) => `${getLeague(row.league)?.name ?? row.league} ${numberFormat.format(row.minutes)}′`)
+          .join(" · ")
+      : null;
+
   return (
     <div className="shadow-mini-report">
       <div className="shadow-mini-report-head">
@@ -149,6 +248,12 @@ export function ShadowPlayerMiniReport({
           {player.profile ? <em> · {player.profile}</em> : null}
         </span>
       </div>
+
+      {competitions ? (
+        <p className="shadow-mini-report-compiled">
+          <i className="fa-solid fa-layer-group" aria-hidden="true" /> Compilado do ano · {competitions}
+        </p>
+      ) : null}
 
       <dl className="shadow-mini-facts">
         {facts.map((fact) => (
@@ -164,7 +269,7 @@ export function ShadowPlayerMiniReport({
           {profileScores.length >= 3 ? (
             <figure>
               <figcaption className="shadow-mini-report-section-label">
-                Perfil{translated && viewAsLabel ? ` · como ${viewAsLabel}` : ""}
+                Perfil{useView && viewAsLabel ? ` · como ${viewAsLabel}` : ""}
               </figcaption>
               <SectionRadar scores={profileScores} variant="screen" shape="sectors" />
             </figure>
@@ -172,12 +277,16 @@ export function ShadowPlayerMiniReport({
           {statScores.length >= 3 ? (
             <figure>
               <figcaption className="shadow-mini-report-section-label">
-                Perfil estatístico{translated && viewAsLabel ? ` · como ${viewAsLabel}` : ""}
+                Perfil estatístico{useView && viewAsLabel ? ` · como ${viewAsLabel}` : ""}
               </figcaption>
               <SectionRadar scores={statScores} variant="screen" />
             </figure>
           ) : null}
         </div>
+      ) : null}
+
+      {useView && statScores.some((row) => row.display?.startsWith("~")) ? (
+        <p className="shadow-mini-report-note">~ bloco estimado pelos atletas mais parecidos da posição</p>
       ) : null}
 
       {compareWith !== undefined ? (

@@ -452,6 +452,22 @@ a.shadow-formation-chip {
   color: var(--muted, #9aabc0);
 }
 
+.shadow-mini-report-compiled {
+  margin: 0;
+  font-size: 0.68rem;
+  color: rgba(27, 231, 255, 0.85);
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.shadow-mini-report-note {
+  margin: 0.15rem 0 0;
+  font-size: 0.66rem;
+  color: var(--muted, #9aabc0);
+  font-style: italic;
+}
+
 .tip-portal:has(.shadow-mini-report) {
   max-width: min(560px, 94vw);
   padding: 0.8rem 0.9rem;
@@ -1207,9 +1223,39 @@ a.shadow-formation-chip {
 }
 
 .shadow-slot-picker-copy em {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
   font-style: normal;
   font-size: 0.68rem;
   color: var(--muted, #9aabc0);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shadow-slot-picker-copy small {
+  font-size: 0.64rem;
+  color: rgba(27, 231, 255, 0.78);
+  font-weight: 600;
+}
+
+.shadow-slot-picker-photo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  background: rgba(27, 231, 255, 0.08);
+  border: 1px solid rgba(27, 231, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent, #1be7ff);
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .shadow-slot-picker-rating {

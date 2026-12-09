@@ -117,6 +117,7 @@ export function getSearchRows(league?: string, season?: string): PlayerSearchRow
           ...player,
           transfermarkt: player.transfermarkt ?? profile?.transfermarkt ?? null,
           goals: profile?.goals ?? 0,
+          profile_shares: profile?.profile_shares ?? undefined,
           assists: profile?.assists ?? 0,
           tendencies: profile?.tendencies ?? {
             construcao: 0,
@@ -151,8 +152,6 @@ const SQUAD_ROW_OMIT = new Set([
   "discipline",
   "hybrid_lean",
   "minutes_pct",
-  "athlete_id",
-  "person_key",
 ]);
 
 /** Search rows enxutos para os boards — sem aspectos achatados nem clusters. */

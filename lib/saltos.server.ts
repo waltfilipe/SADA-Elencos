@@ -4,7 +4,7 @@ import fs from "fs";
 import path from "path";
 import { getPlayers } from "./data.server";
 import { getLeague, isLeagueId, type LeagueId } from "./leagues";
-import { clubRegion, isBrazilianClub, normClub } from "./clubGeo.server";
+import { clubRegion, normClub } from "./clubGeo.server";
 import { SALTO_LEAGUES, type SaltoPlayer, type SaltoSeasonGroup } from "./saltos";
 import type { PlayerSummary } from "./types";
 
@@ -24,8 +24,51 @@ const IGNORED_TM_CLUBS = new Set([
   "sem contrato",
   "aposentado",
   "clube desconhecido",
+  "pausa",
+  "carreira encerrada",
 ]);
-type PeopleRecord = { tm_club?: string | null; clubs?: string[] };
+type PeopleRecord = {
+  tm_club?: string | null;
+  tm_id?: string | null;
+  clubs?: string[];
+  athlete_id?: string | null;
+  rows?: { league: string; season: string; club?: string }[];
+};
+
+/** Perfil TM cacheado: data de chegada ao clube atual e clube anterior. */
+type TmProfile = { joined?: string | null; move?: { from_club?: string | null; date?: string | null } | null };
+
+let tmProfileCache: Record<string, TmProfile> | null = null;
+
+function tmProfiles(): Record<string, TmProfile> {
+  if (!tmProfileCache) {
+    try {
+      tmProfileCache = JSON.parse(
+        fs.readFileSync(path.join(DATA_DIR, "tm-profile-cache.json"), "utf-8"),
+      ) as Record<string, TmProfile>;
+    } catch {
+      tmProfileCache = {};
+    }
+  }
+  return tmProfileCache;
+}
+
+let peopleByAthlete: Map<string, PeopleRecord> | null = null;
+
+function personOf(player: PlayerSummary): PeopleRecord | null {
+  if (player.person_key) {
+    const hit = peopleIndex()[player.person_key];
+    if (hit) return hit;
+  }
+  if (!player.athlete_id) return null;
+  if (!peopleByAthlete) {
+    peopleByAthlete = new Map();
+    for (const record of Object.values(peopleIndex())) {
+      if (record.athlete_id) peopleByAthlete.set(record.athlete_id, record);
+    }
+  }
+  return peopleByAthlete.get(player.athlete_id) ?? null;
+}
 
 let peopleCache: Record<string, PeopleRecord> | null = null;
 
@@ -46,32 +89,105 @@ function normName(value: string): string {
     .trim();
 }
 
-let tmClubByName: Map<string, string> | null = null;
+type TmCacheEntry = { id?: string | null; club?: string | null };
+let tmCacheByNameClub: Map<string, TmCacheEntry> | null = null;
 
-/** Cache TM (chave "nome::clube") → clube atual do perfil. Recupera o destino
- * de quem perdeu a âncora em people.json mas teve match registrado no cache. */
-function tmClubIndex(): Map<string, string> {
-  if (!tmClubByName) {
-    tmClubByName = new Map();
+/**
+ * Cache TM (chave "nome::clube") → perfil. A busca exige NOME E CLUBE de
+ * origem: o índice só por nome casava homônimos ("Rômulo" do Brasil de
+ * Pelotas virava o Rômulo do RB Leipzig; vários "Wesley" num mesmo destino).
+ */
+function tmCacheEntry(name: string, club: string): TmCacheEntry | null {
+  if (!tmCacheByNameClub) {
+    tmCacheByNameClub = new Map();
     try {
       const cache = JSON.parse(
         fs.readFileSync(path.join(process.cwd(), "data", "transfermarkt-cache.json"), "utf-8"),
-      ) as Record<string, { club?: string | null }>;
+      ) as Record<string, TmCacheEntry>;
       for (const [key, entry] of Object.entries(cache)) {
-        const name = key.split("::")[0];
-        const club = entry?.club ?? null;
-        if (!name || !club) continue;
-        const prev = tmClubByName.get(name);
-        // Prefere clube estrangeiro se houver entradas divergentes.
-        if (!prev || (isBrazilianClub(prev) && !isBrazilianClub(club))) {
-          tmClubByName.set(name, club);
-        }
+        const [rawName, rawClub] = key.split("::");
+        if (!rawName || !rawClub || !entry) continue;
+        tmCacheByNameClub.set(`${normName(rawName)}::${normClub(rawClub)}`, entry);
       }
     } catch {
-      /* cache ausente — fallback segue limitado */
+      /* cache ausente */
     }
   }
-  return tmClubByName;
+  return tmCacheByNameClub.get(`${normName(name)}::${normClub(club)}`) ?? null;
+}
+
+function sameClub(a: string, b: string): boolean {
+  const x = normClub(a);
+  const y = normClub(b);
+  return x === y || (x.length >= 4 && y.includes(x)) || (y.length >= 4 && x.includes(y));
+}
+
+type ExteriorCheck =
+  | { ok: false }
+  | { ok: true; club: string; joined: string | null; verified: boolean; note: string | null };
+
+/**
+ * Confere o destino no exterior com o perfil TM cacheado. O TM dá o clube
+ * ATUAL — só é o destino do salto se a chegada foi até o fim da temporada
+ * seguinte. Chegou depois: o clube anterior (move.from_club) é o destino se
+ * for estrangeiro; se for brasileiro, ele ficou no Brasil e não houve salto.
+ */
+function checkExterior(
+  player: PlayerSummary,
+  season: string,
+  tmClub: string,
+  tmId: string | null,
+): ExteriorCheck {
+  const nextEnd = `${Number(season) + 1}-12-31`;
+  const profile = tmId ? tmProfiles()[tmId] : undefined;
+  const joined = profile?.joined ?? null;
+  const fromClub = profile?.move?.from_club ?? null;
+  // Continua no clube de origem (ex.: emprestado por um "dono" de direitos): não houve salto.
+  if (sameClub(tmClub, player.club)) return { ok: false };
+  if (!joined) return { ok: true, club: tmClub, joined: null, verified: false, note: null };
+  if (joined <= nextEnd) {
+    // Saiu por outro clube brasileiro (dono do empréstimo ou passagem curta):
+    // o salto vale, mas a origem no TM não é o clube da temporada.
+    if (fromClub && !sameClub(fromClub, player.club) && clubRegion(fromClub) === "brasil") {
+      return { ok: true, club: tmClub, joined, verified: false, note: `saiu pelo ${fromClub}` };
+    }
+    // Chegou ao clube atual vindo de OUTRO clube estrangeiro: o salto foi
+    // para o clube anterior (ex.: Santos → Tottenham → empréstimo ao Porto).
+    if (
+      fromClub &&
+      !sameClub(fromClub, player.club) &&
+      clubRegion(fromClub) !== "brasil" &&
+      clubRegion(tmClub) !== "brasil"
+    ) {
+      return { ok: true, club: fromClub, joined: null, verified: true, note: `hoje no ${tmClub}` };
+    }
+    return { ok: true, club: tmClub, joined, verified: true, note: null };
+  }
+  if (fromClub && !sameClub(fromClub, player.club)) {
+    if (clubRegion(fromClub) === "brasil") return { ok: false };
+    return {
+      ok: true,
+      club: fromClub,
+      joined: null,
+      verified: false,
+      note: `hoje no ${tmClub}`,
+    };
+  }
+  if (fromClub && sameClub(fromClub, player.club)) {
+    // Saiu do clube de origem, mas só anos depois — não é o salto daquela temporada.
+    return { ok: false };
+  }
+  return { ok: true, club: tmClub, joined, verified: false, note: `chegou em ${joined.slice(0, 7)}` };
+}
+
+const NATIONAL_LEAGUES = new Set(["serie-a", "serie-b", "serie-c", "serie-d"]);
+
+/** Voltou a jogar no Brasil depois da temporada seguinte: o clube atual no exterior não é o salto daquele ano. */
+function playedInBrazilAfter(person: PeopleRecord | null, season: string): boolean {
+  const limit = Number(season) + 1;
+  return Boolean(
+    person?.rows?.some((row) => NATIONAL_LEAGUES.has(row.league) && Number(row.season) > limit),
+  );
 }
 
 function identityKeys(player: PlayerSummary): string[] {
@@ -173,19 +289,33 @@ export function getSaltos(league: LeagueId): SaltoSeasonGroup[] {
         if (!inAnyNext) {
           // Clube atual no TM: âncora da pessoa, bloco TM da própria linha ou
           // qualquer match registrado no cache — nessa ordem de confiança.
-          const tmClub =
-            (player.person_key ? (peopleIndex()[player.person_key]?.tm_club ?? null) : null) ??
-            player.transfermarkt?.club ??
-            tmClubIndex().get(normName(player.name)) ??
-            null;
+          const person = personOf(player);
+          const cached = tmCacheEntry(player.name, player.club);
+          const tmClub = person?.tm_club ?? player.transfermarkt?.club ?? cached?.club ?? null;
+          const tmId = person?.tm_id ?? player.transfermarkt?.id ?? cached?.id ?? null;
           if (tmClub && !IGNORED_TM_CLUBS.has(tmClub.toLowerCase())) {
-            // Estrangeiro não-UE vence primeiro (ver clubRegion); sem isso
-            // "Sporting Cristal" cairia no prefixo de "sporting" da lista EU.
-            const r = clubRegion(tmClub);
-            const region = r === "europa" ? "europa" : r === "brasil" ? null : "outras";
-            // Série A não tem divisão acima: salto só conta se foi para a Europa.
-            if (region && (league !== "serie-a" || region === "europa")) {
-              destination = { kind: "exterior", club: tmClub, region };
+            const check = checkExterior(player, season, tmClub, tmId);
+            // Clube atual sem confirmação de data: se o atleta voltou a jogar
+            // no Brasil depois da temporada seguinte, esse clube é de outra
+            // saída — não do salto daquele ano.
+            const trusted =
+              check.ok && (check.verified || check.club !== tmClub || !playedInBrazilAfter(person, season));
+            if (check.ok && trusted) {
+              // Estrangeiro não-UE vence primeiro (ver clubRegion); sem isso
+              // "Sporting Cristal" cairia no prefixo de "sporting" da lista EU.
+              const r = clubRegion(check.club);
+              const region = r === "europa" ? "europa" : r === "brasil" ? null : "outras";
+              // Série A não tem divisão acima: salto só conta se foi para a Europa.
+              if (region && (league !== "serie-a" || region === "europa")) {
+                destination = {
+                  kind: "exterior",
+                  club: check.club,
+                  region,
+                  verified: check.verified,
+                  joined: check.joined,
+                  note: check.note,
+                };
+              }
             }
           }
         }

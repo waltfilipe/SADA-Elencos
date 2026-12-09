@@ -30,9 +30,9 @@ export function ReserveBench({
     .filter((player): player is PlayerSearchRow => Boolean(player));
 
   return (
-    <section className="shadow-reserve-bench" aria-label="Banco de reservas">
+    <section className="shadow-reserve-bench" aria-label="Atletas sem vaga no esquema">
       <header className="shadow-bench-head">
-        <h3 className="section-label">Banco de reservas</h3>
+        <h3 className="section-label">Sem vaga no esquema</h3>
         <span className="shadow-bench-count">{players.length}</span>
       </header>
       {players.length ? (

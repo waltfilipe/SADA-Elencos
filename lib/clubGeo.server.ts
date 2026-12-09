@@ -174,7 +174,38 @@ function isNonEuForeignClub(norm: string): boolean {
   return nonEuForeignClubs().has(norm);
 }
 
+/**
+ * Grafias do TM (.com.br) de clubes brasileiros que colidem com nomes
+ * europeus ou não constam no índice: "EC Vitória" ≠ Vitória Guimarães,
+ * "CA Juventus" (Mooca) ≠ Juventus FC, "Athletic Club" (MG) ≠ Athletic
+ * Bilbao. Conferidos contra os destinos que apareciam errados nos Saltos.
+ */
+const BR_TM_EXACT_RAW = [
+  "ec vitoria", "ca juventus", "athletic club", "sc gaucho", "ca metropolitano",
+  "uniao frederiquense", "retro fc brasil", "cdc manicore", "clube laguna saf",
+  "asa de arapiraca", "ec rio verde", "ge bage", "serc guarani de palhoca",
+  "princesa do solimoes ec", "mixto ec", "ec sao luiz", "ec xv de piracicaba",
+  "parana clube", "brusque fc", "grêmio fbpa", "gremio fbpa", "rb bragantino",
+];
+
+let brTmExactSet: Set<string> | null = null;
+
+function rawKey(club: string): string {
+  return club
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function isBrazilianTmExact(club: string): boolean {
+  if (!brTmExactSet) brTmExactSet = new Set(BR_TM_EXACT_RAW.map(rawKey));
+  return brTmExactSet.has(rawKey(club));
+}
+
 export function isBrazilianClub(club: string): boolean {
+  if (isBrazilianTmExact(club)) return true;
   const norm = normClub(club);
   if (norm.length < 4) return true; // nome curto demais p/ decidir — não marca como exterior
   if (isNonEuForeignClub(norm)) return false;
@@ -187,6 +218,7 @@ export function isBrazilianClub(club: string): boolean {
  * lista europeia), depois Europa, depois Brasil, senão exterior desconhecido.
  */
 export function clubRegion(club: string): "europa" | "brasil" | "exterior" {
+  if (isBrazilianTmExact(club)) return "brasil";
   const norm = normClub(club);
   if (isNonEuForeignClub(norm)) return "exterior";
   if (isEuropeanClub(club)) return "europa";
@@ -282,8 +314,18 @@ export function europeanClubs(): Set<string> {
   return europeanClubSet;
 }
 
+/**
+ * Europa: exato, ou o nome do TM estende um clube conhecido ("fcportob" ⊃
+ * "fcporto"). O sentido inverso é proibido — "vitoria" (EC Vitória) não pode
+ * casar com "vitoriaguimaraes", nem "athletic" com "athleticbilbao".
+ */
 export function isEuropeanClub(club: string): boolean {
   const norm = normClub(club);
   if (norm.length < 4) return false;
-  return matchesClubSet(europeanClubs(), norm);
+  const set = europeanClubs();
+  if (set.has(norm)) return true;
+  for (const known of set) {
+    if (known.length >= 6 && norm.startsWith(known)) return true;
+  }
+  return false;
 }

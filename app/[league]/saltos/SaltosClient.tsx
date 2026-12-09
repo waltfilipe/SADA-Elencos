@@ -228,7 +228,22 @@ export function SaltosClient({
                         aria-hidden
                       />
                       <span>{destLabel(player)}</span>
+                      {player.to.kind === "exterior" ? (
+                        <span
+                          className={`salto-tm${player.to.verified ? " is-verified" : ""}`}
+                          title={
+                            player.to.verified
+                              ? `Conferido no Transfermarkt${player.to.joined ? ` · chegada em ${player.to.joined}` : ""}`
+                              : "Destino pelo clube atual no Transfermarkt — data da transferência não confirma o salto direto"
+                          }
+                        >
+                          {player.to.verified ? "TM ✓" : "TM ?"}
+                        </span>
+                      ) : null}
                     </div>
+                    {player.to.kind === "exterior" && player.to.note ? (
+                      <p className="salto-note">{player.to.note}</p>
+                    ) : null}
                     <div className="salto-card-foot">
                       <span>{player.minutes.toLocaleString("pt-BR")} min</span>
                       <button

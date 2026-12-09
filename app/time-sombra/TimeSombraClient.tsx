@@ -33,12 +33,15 @@ import { BRASILEIRAO_SEASONS, CURRENT_SEASON, isBrasileiraoLeague } from "@/lib/
 import { ESTADUAIS_LEAGUE_IDS } from "@/lib/estaduaisHub";
 import { benchPlayerIds, boardAssignments, boardReserves, boardSquad, type ElencoSaved, type ShadowScope, type TeamBoard } from "@/lib/shadowTeamStorage";
 import { athleteRowKey, dedupeAthleteRows, dedupeClubOptions } from "@/lib/athleteDedupe";
+import { compileAthleteRows, compiledIndex, type CompiledRow } from "@/lib/athleteCompile";
 import { gradeTier, playerInitials, ratingToLetterGrade, tierVars } from "@/lib/scoutTheme";
 import type { SimilarPlayerHit } from "@/lib/crossLeagueSimilarity";
 import type { PlayerSearchRow } from "@/lib/types";
 
 type SquadSource = "elenco" | "sombra" | "sombra-todas";
-type SquadPlayer = PlayerSearchRow & { sourceLeague: LeagueId };
+
+const numberFormat = new Intl.NumberFormat("pt-BR");
+type SquadPlayer = CompiledRow<PlayerSearchRow & { sourceLeague: LeagueId }>;
 
 const SOURCE_KEY = "scout:elenco-source";
 const SOMBRA_LEAGUE_KEY = "scout:elenco-sombra-league";
@@ -157,18 +160,23 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
     return rows;
   }, [mergedByLeague]);
 
+  // Compilado do ano: uma linha por atleta, somando as competições
+  // (Série A + estadual etc.) com nota e perfil ponderados por minutos.
+  const compiledPlayers = useMemo(() => compileAthleteRows(taggedPlayers), [taggedPlayers]);
+
   const pickerPool = useMemo(() => {
-    if (mode === "sombra-todas") return taggedPlayers;
+    if (mode === "sombra-todas") return compiledPlayers;
+    const playedIn = (player: SquadPlayer, leagues: readonly string[]) =>
+      leagues.includes(player.sourceLeague) ||
+      Boolean(player.compiledFrom?.some((source) => leagues.includes(source.league)));
     if (mode === "sombra" && sombraLeague === "estaduais") {
-      return taggedPlayers.filter((player) =>
-        (ESTADUAIS_LEAGUE_IDS as readonly string[]).includes(player.sourceLeague),
-      );
+      return compiledPlayers.filter((player) => playedIn(player, ESTADUAIS_LEAGUE_IDS));
     }
     const series = mode === "elenco" ? leagueId : sombraLeague;
-    return taggedPlayers.filter((player) => player.sourceLeague === series);
-  }, [taggedPlayers, mode, leagueId, sombraLeague]);
+    return compiledPlayers.filter((player) => playedIn(player, [series]));
+  }, [compiledPlayers, mode, leagueId, sombraLeague]);
 
-  const playersById = useMemo(() => new Map(taggedPlayers.map((player) => [player.player_id, player])), [taggedPlayers]);
+  const playersById = useMemo(() => compiledIndex(compiledPlayers), [compiledPlayers]);
 
   // Elencos prévios: a temporada atual vem de props; as antigas chegam por fetch
   // uma vez por série/ano, no mesmo formato dos rows atuais.
@@ -228,7 +236,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
 
   // O caminho de escalação por clube usa este pool: atual no /elenco, temporada
   // escolhida no /elencos-previos. Quadros sombra seguem nos pools próprios.
-  const elencoPool = isPrevios ? prevPool : taggedPlayers;
+  const elencoPool = isPrevios ? prevPool : compiledPlayers;
   const elencoById = useMemo(
     () => new Map(elencoPool.map((player) => [player.player_id, player])),
     [elencoPool],
@@ -292,8 +300,9 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       if (prevSeason === CURRENT_SEASON) needed.push(prevLeague);
     } else if (mode === "sombra") {
       needed.push(...(sombraLeague === "estaduais" ? [...ESTADUAIS_LEAGUE_IDS] : [sombraLeague]));
-    } else if (selectedClub) {
-      needed.push(selectedClub.leagueId);
+    } else if (mode === "elenco") {
+      // O compilado do ano precisa de todas as competições carregadas.
+      needed.push(...LEAGUES.map((league) => league.id));
     }
     needed.forEach(ensureLeague);
   }, [searching, mode, isPrevios, prevSeason, prevLeague, sombraLeague, selectedClub, ensureLeague]);
@@ -315,10 +324,16 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
 
   const clubPlayers = useMemo(() => {
     if (!selectedClub) return [];
-    return elencoPool.filter(
-      (player) => player.sourceLeague === selectedClub.leagueId && player.club === selectedClub.club,
-    );
-  }, [elencoPool, selectedClub]);
+    if (isPrevios) {
+      return elencoPool.filter(
+        (player) => player.sourceLeague === selectedClub.leagueId && player.club === selectedClub.club,
+      );
+    }
+    // Elenco atual: atletas compilados cujo clube (linha nacional ou única)
+    // é o escolhido — inclui quem só jogou o estadual pelo clube.
+    const target = fold(selectedClub.club);
+    return elencoPool.filter((player) => fold(player.club) === target);
+  }, [elencoPool, selectedClub, isPrevios]);
 
   useEffect(() => {
     setElencoHidden(new Set());
@@ -429,7 +444,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
     const candidatePool = searching ? elencoPool : elencoPicking ? visibleClubPlayers : pickerPool;
     // Resumo do atleta: uma linha só por pessoa — a da competição nacional
     // (mais minutos em empate), com `alsoIn` anotando as outras no card.
-    const dedupedPool = dedupeAthleteRows(candidatePool);
+    const dedupedPool = isPrevios ? dedupeAthleteRows(candidatePool) : candidatePool;
     const matches = dedupedPool
       .filter((player) => {
         if (taken.has(athleteRowKey(player))) return false;
@@ -439,7 +454,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       })
       .sort((a, b) => familyRank(a) - familyRank(b) || b.rating - a.rating);
     return searching ? matches.slice(0, 120) : matches;
-  }, [pickerPool, visibleClubPlayers, elencoPool, state, picker, slotQuery, board, mode, elencoOverride, clubLineup, lookupById, searching]);
+  }, [pickerPool, visibleClubPlayers, elencoPool, state, picker, slotQuery, board, mode, elencoOverride, clubLineup, lookupById, searching, isPrevios]);
 
   if (!ready || !state) {
     return (
@@ -488,6 +503,31 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
         ? positionLines(formation, viewAssignments, viewReserves, viewLoose, lookupById)
         : (clubLineup?.lines ?? [])
       : positionLines(formation, viewAssignments, viewReserves, viewLoose, lookupById);
+  // Reservas no campo: cada um embaixo do titular da vaga. Quem só tem a
+  // linha (sem vaga gravada) vai para a primeira vaga daquele rótulo; GOL/OUT
+  // (sem vaga no esquema) ficam numa lista curta abaixo do campo.
+  const pitchReserves: Record<string, string[]> = {};
+  const reserveSlotOf = new Map<string, string>();
+  for (const [slotId, ids] of Object.entries(viewReserves)) {
+    for (const id of ids) {
+      if (reserveSlotOf.has(id)) continue;
+      reserveSlotOf.set(id, slotId);
+      (pitchReserves[slotId] ??= []).push(id);
+    }
+  }
+  const unslottedReserveIds: string[] = [];
+  for (const line of lines) {
+    const slot = fieldSlots(formation).find((item) => item.label === line.label);
+    for (const entry of line.entries) {
+      if (entry.role !== "reserva" || reserveSlotOf.has(entry.playerId)) continue;
+      if (slot) {
+        reserveSlotOf.set(entry.playerId, slot.id);
+        (pitchReserves[slot.id] ??= []).push(entry.playerId);
+      } else {
+        unslottedReserveIds.push(entry.playerId);
+      }
+    }
+  }
   const reserveIds = lines.flatMap((line) => line.entries.filter((entry) => entry.role === "reserva").map((entry) => entry.playerId));
   const reserveLabels = new Map(lines.flatMap((line) => line.entries.filter((entry) => entry.role === "reserva").map((entry) => [entry.playerId, line.label] as const)));
   const selectedPlayerId = detailPlayerId ?? (selectedSlotId ? viewAssignments[selectedSlotId] : null);
@@ -993,6 +1033,14 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                   assignments={viewAssignments}
                   compareAssignments={mode === "elenco" && !isPrevios ? state.assignments : null}
                   playersById={lookupById}
+                  reservesBySlot={pitchReserves}
+                  selectedReserveId={detailPlayerId}
+                  onSelectReserve={(playerId) => {
+                    setSelectedSlotId(null);
+                    setPicker(null);
+                    setPlacementPlayerId(null);
+                    setDetailPlayerId((current) => (current === playerId ? null : playerId));
+                  }}
                   profileSeason={isPrevios ? prevSeason : undefined}
                   selectedSlotId={selectedSlotId}
                   placementPlayerId={editable ? placementPlayerId : null}
@@ -1049,9 +1097,9 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
               />
             </div>
 
-            {(
+            {unslottedReserveIds.length ? (
               <ReserveBench
-                playerIds={reserveIds}
+                playerIds={unslottedReserveIds}
                 playersById={lookupById}
                 labels={reserveLabels}
                 placementPlayerId={editable ? placementPlayerId : null}
@@ -1067,7 +1115,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                   setDetailPlayerId(playerId);
                 }}
               />
-            )}
+            ) : null}
 
             {mode === "elenco" && !selectedClub ? null : <PositionAnalysis lines={lines} />}
 
@@ -1160,18 +1208,26 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                             setSelectedSlotId(picker.slot.id);
                           }}
                         >
-                          <ClubLogo club={player.club} size={16} />
+                          <PlayerPhoto
+                            className="shadow-slot-picker-photo"
+                            src={player.transfermarkt?.photo}
+                            alt=""
+                            loading="lazy"
+                            fallback={<span className="shadow-slot-picker-photo">{playerInitials(player.name)}</span>}
+                          />
                           <span className="shadow-slot-picker-copy">
                             <strong>{player.name}</strong>
                             <em>
-                              {player.club} · {LEAGUES.find((league) => league.id === player.sourceLeague)?.name} ·{" "}
-                              {player.position} · {player.profile}
-                              {player.alsoIn?.length
-                                ? ` · +${player.alsoIn
-                                    .map((row) => LEAGUES.find((league) => league.id === row.league)?.name ?? row.league)
-                                    .join(", ")}`
-                                : ""}
+                              <ClubLogo club={player.club} size={13} /> {player.club} · {player.position}
                             </em>
+                            <small>
+                              {player.profile} · {numberFormat.format(player.minutes)} min
+                              {(() => {
+                                const extra = "alsoIn" in player ? (player as { alsoIn?: unknown[] }).alsoIn?.length ?? 0 : 0;
+                                const competitions = player.compiledFrom?.length ?? 1 + extra;
+                                return competitions > 1 ? ` · ${competitions} competições no ano` : "";
+                              })()}
+                            </small>
                           </span>
                           <span className="shadow-slot-picker-rating tabular">
                             {ratingToLetterGrade(player.rating)}
@@ -1191,93 +1247,54 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                 )}
               </article>
             ) : selectedPlayer ? (
-              <article className="player-card shadow-slot-detail">
-                <div className="profile-card-head">
-                  <h3 className="section-label">
-                    {formation.slots.find((s) => s.id === selectedSlotId)?.label ??
-                      reserveLabels.get(selectedPlayer.player_id) ??
-                      "Atleta"}
-                  </h3>
-                  <button
-                    type="button"
-                    className="shadow-link-btn"
-                    onClick={() => {
-                      setSelectedSlotId(null);
-                      setDetailPlayerId(null);
-                    }}
-                  >
-                    Fechar
-                  </button>
-                </div>
-                <div className="shadow-slot-detail-body">
-                  <PlayerPhoto
-                    className="shadow-slot-detail-photo"
-                    src={selectedPlayer.transfermarkt?.photo}
-                    alt=""
-                  />
-                  <div className="shadow-slot-detail-copy">
-                  <h4>{selectedPlayer.name}</h4>
-                  <p className="shadow-slot-detail-meta">
-                    {selectedPlayer.club} · {selectedPlayer.position}
-                  </p>
-                  <p className="shadow-slot-detail-profile">{selectedPlayer.profile}</p>
-                  <p className="shadow-slot-detail-meta">Pé {formatDominantFoot(selectedPlayer.foot)}</p>
-                  <span
-                    className="shadow-slot-detail-rating tabular"
-                    style={tierVars(gradeTier(ratingToLetterGrade(selectedPlayer.rating)))}
-                  >
-                    {ratingToLetterGrade(selectedPlayer.rating)}
-                  </span>
-                  <div className="shadow-slot-detail-actions">
-                    <a
-                      className="btn btn-ghost btn-sm"
-                      href={`${SCOUT_APP_URL}/${selectedPlayer.sourceLeague}/posicao/${selectedPlayer.position_family}?atleta=${selectedPlayer.player_id}${
-                        isPrevios && prevSeason !== CURRENT_SEASON ? `&temporada=${prevSeason}` : ""
-                      }`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Ver perfil
-                    </a>
-                    {isPrevios ? null : (
-                      <AddToShadowMenu
-                        playerId={selectedPlayer.player_id}
-                        family={selectedPlayer.position_family}
-                        compact
-                      />
-                    )}
-                    {mode === "elenco" && selectedSlotId ? (
-                      <>
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          onClick={() => {
-                            const slot = formation.slots.find((item) => item.id === selectedSlotId);
-                            if (!slot) return;
-                            setSlotQuery("");
-                            setDetailPlayerId(null);
-                            setPicker({ slot, mode: "starter" });
-                          }}
-                        >
-                          Substituir
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          onClick={() => {
-                            elencoAssign(selectedSlotId, null);
-                            setSelectedSlotId(null);
-                            setDetailPlayerId(null);
-                          }}
-                        >
-                          Remover
-                        </button>
-                      </>
-                    ) : null}
-                  </div>
-                  </div>
-                </div>
-              </article>
+              <PlayerDetailCard
+                player={selectedPlayer}
+                slotLabel={
+                  formation.slots.find((s) => s.id === selectedSlotId)?.label ??
+                  reserveLabels.get(selectedPlayer.player_id) ??
+                  null
+                }
+                role={selectedSlotId ? "titular" : reserveSlotOf.has(selectedPlayer.player_id) ? "reserva" : null}
+                profileHref={`${SCOUT_APP_URL}/${selectedPlayer.sourceLeague}/posicao/${selectedPlayer.position_family}?atleta=${selectedPlayer.player_id}${
+                  isPrevios && prevSeason !== CURRENT_SEASON ? `&temporada=${prevSeason}` : ""
+                }`}
+                showShadowMenu={!isPrevios}
+                onClose={() => {
+                  setSelectedSlotId(null);
+                  setDetailPlayerId(null);
+                }}
+                onReplace={
+                  mode === "elenco" && selectedSlotId
+                    ? () => {
+                        const slot = formation.slots.find((item) => item.id === selectedSlotId);
+                        if (!slot) return;
+                        setSlotQuery("");
+                        setDetailPlayerId(null);
+                        setPicker({ slot, mode: "starter" });
+                      }
+                    : undefined
+                }
+                onRemove={
+                  mode === "elenco" && selectedSlotId
+                    ? () => {
+                        elencoAssign(selectedSlotId, null);
+                        setSelectedSlotId(null);
+                        setDetailPlayerId(null);
+                      }
+                    : undefined
+                }
+                onPromote={
+                  editable && !selectedSlotId && reserveSlotOf.has(selectedPlayer.player_id)
+                    ? () => {
+                        const slotId = reserveSlotOf.get(selectedPlayer.player_id)!;
+                        if (usingAutoElenco) elencoDrop(null, slotId, selectedPlayer.player_id);
+                        else dropOnSlot(null, slotId, selectedPlayer.player_id, board);
+                        setDetailPlayerId(null);
+                        setSelectedSlotId(slotId);
+                      }
+                    : undefined
+                }
+              />
             ) : null}
 
             <article className="player-card shadow-roster-card">
@@ -1365,6 +1382,140 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
         </div>
       </div>
     </div>
+  );
+}
+
+const ageFormat = (birthYear: number | null | undefined) =>
+  birthYear ? `${new Date().getFullYear() - birthYear} anos` : "—";
+
+/** Card do atleta selecionado (titular ou reserva) na coluna lateral. */
+function PlayerDetailCard({
+  player,
+  slotLabel,
+  role,
+  profileHref,
+  showShadowMenu,
+  onClose,
+  onReplace,
+  onRemove,
+  onPromote,
+}: {
+  player: SquadPlayer;
+  slotLabel: string | null;
+  role: "titular" | "reserva" | null;
+  profileHref: string;
+  showShadowMenu: boolean;
+  onClose: () => void;
+  onReplace?: () => void;
+  onRemove?: () => void;
+  onPromote?: () => void;
+}) {
+  const letter = ratingToLetterGrade(player.rating);
+  const tm = player.transfermarkt;
+  const competitions = player.compiledFrom ?? [];
+  const facts = [
+    { label: "Minutos", value: numberFormat.format(player.minutes) },
+    { label: "Gols", value: String(player.goals ?? 0) },
+    { label: "Assist.", value: String(player.assists ?? 0) },
+    { label: "Idade", value: ageFormat(player.birth_year) },
+    { label: "Altura", value: player.height ? `${(player.height / 100).toFixed(2).replace(".", ",")} m` : "—" },
+    { label: "Valor", value: tm?.market_value ?? "—" },
+  ];
+  return (
+    <article className="player-card shadow-detail-card" style={tierVars(gradeTier(letter))}>
+      <header className="shadow-detail-head">
+        <span className="shadow-detail-slot">
+          {slotLabel ?? "Atleta"}
+          {role ? <em>{role}</em> : null}
+        </span>
+        <button type="button" className="shadow-detail-close" aria-label="Fechar" onClick={onClose}>
+          <i className="fa-solid fa-xmark" aria-hidden="true" />
+        </button>
+      </header>
+
+      <div className="shadow-detail-hero">
+        <span className="shadow-detail-photo">
+          <PlayerPhoto
+            src={tm?.photo}
+            alt=""
+            fallback={<span className="shadow-detail-initials">{playerInitials(player.name)}</span>}
+          />
+        </span>
+        <div className="shadow-detail-id">
+          <h4 title={player.name}>{player.name}</h4>
+          <p className="shadow-detail-club">
+            <ClubLogo club={player.club} size={14} />
+            <span>{player.club}</span>
+          </p>
+          <p className="shadow-detail-position">{player.position}</p>
+        </div>
+        <span className="shadow-detail-grade tabular" aria-label={`Nota ${letter}`}>
+          {letter}
+        </span>
+      </div>
+
+      <div className="shadow-detail-chips">
+        {player.profile ? <span className="shadow-detail-chip is-profile">{player.profile}</span> : null}
+        <span className="shadow-detail-chip">
+          <i className="fa-solid fa-shoe-prints" aria-hidden="true" /> Pé {formatDominantFoot(player.foot)}
+        </span>
+        {player.nationality ? <span className="shadow-detail-chip">{player.nationality}</span> : null}
+      </div>
+
+      <dl className="shadow-detail-facts">
+        {facts.map((fact) => (
+          <div key={fact.label}>
+            <dt>{fact.label}</dt>
+            <dd className="tabular">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {competitions.length > 1 ? (
+        <div className="shadow-detail-compiled">
+          <span className="shadow-detail-compiled-label">Compilado do ano · ponderado por minutos</span>
+          <ul>
+            {competitions.map((row) => {
+              const share = player.minutes ? Math.round((row.minutes / player.minutes) * 100) : 0;
+              return (
+                <li key={`${row.league}-${row.player_id}`}>
+                  <span className="shadow-detail-compiled-name">
+                    {LEAGUES.find((league) => league.id === row.league)?.name ?? row.league}
+                    <em>{row.club !== player.club ? ` · ${row.club}` : ""}</em>
+                  </span>
+                  <span className="shadow-detail-compiled-bar" aria-hidden="true">
+                    <i style={{ width: `${share}%` }} />
+                  </span>
+                  <span className="shadow-detail-compiled-min tabular">{numberFormat.format(row.minutes)}′</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
+
+      <div className="shadow-detail-actions">
+        <a className="shadow-detail-btn is-primary" href={profileHref} target="_blank" rel="noopener noreferrer">
+          <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /> Ver perfil
+        </a>
+        {onPromote ? (
+          <button type="button" className="shadow-detail-btn" onClick={onPromote}>
+            <i className="fa-solid fa-arrow-up" aria-hidden="true" /> Titular
+          </button>
+        ) : null}
+        {onReplace ? (
+          <button type="button" className="shadow-detail-btn" onClick={onReplace}>
+            <i className="fa-solid fa-right-left" aria-hidden="true" /> Substituir
+          </button>
+        ) : null}
+        {onRemove ? (
+          <button type="button" className="shadow-detail-btn is-danger" onClick={onRemove}>
+            <i className="fa-solid fa-user-minus" aria-hidden="true" /> Remover
+          </button>
+        ) : null}
+        {showShadowMenu ? <AddToShadowMenu playerId={player.player_id} family={player.position_family} /> : null}
+      </div>
+    </article>
   );
 }
 

@@ -4408,3 +4408,209 @@ select:focus-visible {
 .valores-detail-meta > *:not(:last-child)::after { content: ; }
 .valores-detail-meta span + span::before,
 .valores-detail-meta span ~ span { }
+
+/* ── Ambientes: Elencos x LAB ─────────────────────────────────────────── */
+
+.scout-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-width: 0;
+}
+
+.env-switch {
+  display: inline-flex;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.env-switch-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--text-3, #8ea3b8);
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+
+.env-switch-item:hover {
+  color: var(--text, #e8eef6);
+}
+
+.env-switch-item.active {
+  color: var(--text, #e8eef6);
+  background: rgba(27, 231, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(27, 231, 255, 0.35);
+}
+
+.env-switch-item.env-lab.active {
+  color: #f3e8ff;
+  background: rgba(168, 85, 247, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.45);
+}
+
+/* LAB: acento violeta na pílula ativa, para não confundir com o elenco. */
+.scout-topbar-compact.env-lab .topbar-links-squad a.active {
+  color: #1a0b2e;
+  background: #c084fc;
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.35);
+}
+
+.scout-topbar-compact.env-lab {
+  border-bottom-color: rgba(192, 132, 252, 0.25);
+}
+
+.lab-main {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.lab-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 720px;
+}
+
+.lab-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #e9d5ff;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(192, 132, 252, 0.4);
+}
+
+.lab-hero h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 700;
+}
+
+.lab-hero p {
+  margin: 0;
+  color: var(--text-2, #b6c4d4);
+  line-height: 1.55;
+}
+
+.lab-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.3rem;
+  border-radius: 14px;
+  border: 1px solid rgba(186, 204, 224, 0.12);
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.06), rgba(16, 34, 53, 0.9) 45%);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.lab-card:hover {
+  border-color: rgba(192, 132, 252, 0.5);
+  transform: translateY(-2px);
+}
+
+.lab-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  color: #e9d5ff;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  margin-bottom: 0.4rem;
+}
+
+.lab-card-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c084fc;
+}
+
+.lab-card strong {
+  font-size: 1.2rem;
+}
+
+.lab-card p {
+  margin: 0;
+  color: var(--text-2, #b6c4d4);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.lab-card-go {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e9d5ff;
+}
+
+@media (max-width: 760px) {
+  .env-switch-item span {
+    display: none;
+  }
+
+  .scout-topbar-left {
+    gap: 0.6rem;
+  }
+}
+
+/* Saltos: conferência do destino no Transfermarkt */
+.salto-tm {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 0.08rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.salto-tm.is-verified {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+.salto-note {
+  margin: -0.2rem 0 0;
+  font-size: 0.7rem;
+  color: var(--text-3, #8ea3b8);
+  font-style: italic;
+}

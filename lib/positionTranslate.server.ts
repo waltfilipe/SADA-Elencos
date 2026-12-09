@@ -95,6 +95,51 @@ const FAMILY_ARCHETYPES: Record<PositionFamily, { archetype: string; tone: strin
 };
 
 /**
+ * Mesma estatística com nome diferente entre os dossiês das famílias (ex.:
+ * "Aéreo" do zagueiro = "Duelos Aéreos" dos demais). Sem isso, o atleta fora
+ * da posição perde blocos inteiros do radar.
+ */
+type FeatureAlias = {
+  id: string;
+  /** "Gols e xG" e "Pré Assistências e xA" são totais da temporada; o resto é por 90. */
+  scale?: "per90ToTotal" | "totalToPer90";
+};
+
+const FEATURE_ALIASES: Record<string, FeatureAlias[]> = {
+  "Aéreo · volume/90": [{ id: "Duelos Aéreos · volume/90" }],
+  "Aéreo · eficiência": [{ id: "Duelos Aéreos · eficiência" }],
+  "Duelos Aéreos · volume/90": [{ id: "Aéreo · volume/90" }],
+  "Duelos Aéreos · eficiência": [{ id: "Aéreo · eficiência" }],
+  "Recuperações · volume/90": [{ id: "Ações Defensivas e Recuperações · Recuperações" }],
+  "Ações Defensivas e Recuperações · Recuperações": [{ id: "Recuperações · volume/90" }],
+  "Progressão · Conduções Progressivas": [{ id: "Conduções Progressivas · volume/90" }],
+  "Conduções Progressivas · volume/90": [{ id: "Progressão · Conduções Progressivas" }],
+  "Ofensividade · Ações Ofensivas": [{ id: "Ações Terminais · Ações Ofensivas" }],
+  "Ofensividade · Toques na Área": [{ id: "Ações Terminais · Toques na Área" }],
+  "Ações Terminais · Ações Ofensivas": [{ id: "Ofensividade · Ações Ofensivas" }],
+  "Ações Terminais · Toques na Área": [{ id: "Ofensividade · Toques na Área" }],
+  "Finalizações · xG": [{ id: "Gols e xG · xG", scale: "totalToPer90" }],
+  "Gols e xG · xG": [{ id: "Finalizações · xG", scale: "per90ToTotal" }],
+  "Pré Assistências e xA · xA": [{ id: "Gols e xG · xA" }],
+};
+
+/** Valor da feature no dossiê do atleta, com aliases e derivados do resumo. */
+function translatedValue(player: PlayerProfile, featureId: string): number | null {
+  const direct = rawCertos(player, featureId);
+  if (direct != null) return direct;
+  for (const alias of FEATURE_ALIASES[featureId] ?? []) {
+    const value = rawCertos(player, alias.id);
+    if (value == null) continue;
+    if (!alias.scale) return value;
+    if (!player.minutes) continue;
+    return alias.scale === "totalToPer90" ? (value * 90) / player.minutes : (value * player.minutes) / 90;
+  }
+  // Gols da temporada (total, como no card "Gols e xG") vêm do resumo.
+  if (featureId === "Gols e xG · Gols") return player.goals ?? 0;
+  return null;
+}
+
+/**
  * Tradução de posição: pontua o atleta contra a pool da família alvo na
  * própria liga dele — mesma régua do dossiê, família diferente. Métricas que
  * o dossiê dele não coleta simplesmente não aparecem (cobertura sinaliza).
@@ -117,49 +162,109 @@ export function positionViewFor(
 
   // Percentil de cada feature do atleta dentro da pool alvo + score por
   // seção (média — mesmo cálculo do radar "Perfil estatístico" nativo).
-  const sections: PositionViewSection[] = [];
-  const statScores: PositionViewScore[] = [];
-  for (const section of statSectionsForFamily(targetFamily)) {
-    const items: PositionViewMetric[] = [];
-    for (const label of section.labels) {
+  // As features vêm da POOL (vocabulário da família alvo); o valor do atleta
+  // sai do próprio dossiê ou de um card equivalente da família dele (aliases).
+  const poolFeatures = (labels: string[]) => {
+    const ids = new Set<string>();
+    for (const label of labels) {
       if (label === "Eficiência Defensiva") continue;
-      for (const feature of certosFeaturesForLabel(source, label)) {
-        const featureId = `${label} · ${feature.key}`;
-        const poolValues = pool
-          .map((player) => rawCertos(player, featureId))
-          .filter((value): value is number => value != null);
-        if (poolValues.length < 10) continue;
-        items.push({
-          label: featureId,
-          value: feature.value,
-          percentile: Math.round(percentileInPool(feature.value, poolValues)),
-        });
+      for (const player of pool) {
+        for (const feature of certosFeaturesForLabel(player, label)) ids.add(`${label} · ${feature.key}`);
       }
+    }
+    return [...ids].sort();
+  };
+  const poolValuesCache = new Map<string, number[]>();
+  const poolValues = (featureId: string) => {
+    let values = poolValuesCache.get(featureId);
+    if (!values) {
+      values = pool
+        .map((player) => translatedValue(player, featureId))
+        .filter((value): value is number => value != null);
+      poolValuesCache.set(featureId, values);
+    }
+    return values;
+  };
+
+  const targetSections = statSectionsForFamily(targetFamily).map((section) => ({
+    section,
+    featureIds: poolFeatures(section.labels),
+  }));
+
+  const sections: PositionViewSection[] = [];
+  const statScores: (PositionViewScore & { estimated?: boolean })[] = [];
+  for (const { section, featureIds: sectionFeatures } of targetSections) {
+    const items: PositionViewMetric[] = [];
+    for (const featureId of sectionFeatures) {
+      const value = translatedValue(source, featureId);
+      if (value == null) continue;
+      const values = poolValues(featureId);
+      if (values.length < 10) continue;
+      items.push({
+        label: featureId,
+        value,
+        percentile: Math.round(percentileInPool(value, values)),
+      });
     }
     if (items.length) {
       const score = Math.round(items.reduce((sum, item) => sum + item.percentile, 0) / items.length);
       statScores.push({ title: section.title, tone: section.tone, score });
+    } else {
+      // Sem métrica comparável (ex.: zagueiro avaliado como ponta em
+      // Ofensividade): o bloco é imputado pelos atletas da pool mais
+      // parecidos com ele — marcado com "~" no radar.
+      statScores.push({ title: section.title, tone: section.tone, score: -1, estimated: true });
     }
     // As mais fortes primeiro — é a "nova perspectiva" que interessa.
     items.sort((a, b) => b.percentile - a.percentile);
     if (items.length) sections.push({ title: section.title, items: items.slice(0, 4) });
   }
 
-  const covered = featureIds.filter((fid) => rawCertos(source, fid) != null).length;
+  const covered = featureIds.filter((fid) => translatedValue(source, fid) != null).length;
   const sharesById = new Map(
     pool.map((player) => [player.player_id, player.cluster?.shares as Record<string, number> | undefined]),
   );
-  const similar = rankCrossLeagueSimilarity(source, pool, {
+  const similarHits = rankCrossLeagueSimilarity(source, pool, {
     limit: 8,
     targetFamily,
     sourcePool: pool,
-  }).map((hit) => ({
+  });
+  const similar = similarHits.map((hit) => ({
     name: hit.name,
     club: hit.club,
     profile: hit.profile,
     similarity: hit.similarity,
     shares: sharesById.get(hit.player_id),
   }));
+
+  // Imputação dos blocos sem métrica: média (ponderada pela similaridade)
+  // do score que os mais parecidos têm naquele bloco dentro da pool.
+  if (statScores.some((row) => row.estimated)) {
+    const poolById = new Map(pool.map((player) => [player.player_id, player]));
+    const hits = similarHits.filter((hit) => poolById.has(hit.player_id));
+    for (const row of statScores) {
+      if (!row.estimated) continue;
+      const featureIdsOf = targetSections.find((entry) => entry.section.title === row.title)?.featureIds ?? [];
+      let weighted = 0;
+      let weights = 0;
+      for (const hit of hits) {
+        const player = poolById.get(hit.player_id)!;
+        const pcts = featureIdsOf
+          .map((fid) => {
+            const value = translatedValue(player, fid);
+            const values = poolValues(fid);
+            return value != null && values.length >= 10 ? percentileInPool(value, values) : null;
+          })
+          .filter((value): value is number => value != null);
+        if (!pcts.length) continue;
+        const weight = Math.max(1, hit.similarity);
+        weighted += (pcts.reduce((sum, value) => sum + value, 0) / pcts.length) * weight;
+        weights += weight;
+      }
+      row.score = weights > 0 ? Math.round(weighted / weights) : 50;
+      row.display = `~${row.score}`;
+    }
+  }
 
   // Radar "Perfil": shares dos arquétipos da família alvo, ponderados pela
   // similaridade dos jogadores mais parecidos da pool.
@@ -194,7 +299,7 @@ export function positionViewFor(
     poolSize: pool.length,
     coverage: featureIds.length ? covered / featureIds.length : 0,
     estimatedProfile: profileScores[0]?.title ?? similar[0]?.profile ?? null,
-    statScores,
+    statScores: statScores.map(({ estimated: _estimated, ...row }) => row),
     profileScores,
     sections,
     similar: similar.map(({ shares: _shares, ...hit }) => hit),

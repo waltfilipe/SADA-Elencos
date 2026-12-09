@@ -7,7 +7,17 @@ import type { PositionFamily } from "./types";
  */
 export type SaltoDestination =
   | { kind: "league"; league: LeagueId; leagueName: string; club: string }
-  | { kind: "exterior"; club: string | null; region: "europa" | "outras" };
+  | {
+      kind: "exterior";
+      club: string | null;
+      region: "europa" | "outras";
+      /** Chegada ao clube conferida no perfil TM (até o fim da temporada seguinte). */
+      verified?: boolean;
+      /** Data de chegada (TM), quando conferida. */
+      joined?: string | null;
+      /** Ressalva exibida no card (ex.: "hoje no Zenit"). */
+      note?: string | null;
+    };
 
 export type SaltoPlayer = {
   /** player_id da linha de origem — âncora do /api/similar (from+season). */

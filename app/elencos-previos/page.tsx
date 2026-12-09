@@ -1,16 +1,6 @@
-import { TimeSombraClient } from "@/app/time-sombra/TimeSombraClient";
-import { NeutralLeagueProvider } from "@/components/NeutralLeagueProvider";
-import { getClubIndex, getSquadRows } from "@/lib/data.server";
-import type { LeagueId } from "@/lib/leagues";
-import type { PlayerSearchRow } from "@/lib/types";
+import { redirect } from "next/navigation";
 
-export const dynamic = "force-static";
-
-export default function ElencosPreviosPage() {
-  const playersByLeague: Partial<Record<LeagueId, PlayerSearchRow[]>> = { "serie-a": getSquadRows("serie-a") };
-  return (
-    <NeutralLeagueProvider>
-      <TimeSombraClient playersByLeague={playersByLeague} clubIndex={getClubIndex()} board="previos" />
-    </NeutralLeagueProvider>
-  );
+/** Elencos Prévios agora vive no ambiente LAB. */
+export default function Redirect() {
+  redirect("/lab/elencos-previos");
 }
