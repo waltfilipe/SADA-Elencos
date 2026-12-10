@@ -4,7 +4,16 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ScoutTopbar } from "@/components/ScoutTopbar";
 import { LEAGUES, type LeagueId } from "@/lib/leagues";
-import { formatEur, type ValorPlayer, type ValorSide, type ValorSummary } from "@/lib/valores";
+import {
+  VALOR_GROUPS,
+  VALOR_GROUP_LABEL,
+  formatEur,
+  type ValorPlayer,
+  type ValorSide,
+  type ValorSummary,
+} from "@/lib/valores";
+
+const LEAGUE_NAME = new Map(LEAGUES.map((league) => [league.id, league.name]));
 
 type SideFilter = "todos" | ValorSide;
 type SortKey =
@@ -68,20 +77,18 @@ function sortValue(player: ValorPlayer, key: SortKey): string | number {
   }
 }
 
+/** Fatores multiplicativos vs o atleta médio da base (×1 = neutro). */
 function factorChips(player: ValorPlayer): { label: string; value: number }[] {
-  const f = player.factors;
-  return [
-    { label: "Liga", value: Math.exp(f.league) },
-    { label: "Rating", value: Math.exp(f.rating) },
-    { label: "Idade", value: Math.exp(f.age) },
-    { label: "Minutos", value: Math.exp(f.minutes) / 2000 ** 0.296 },
-    { label: "Posição", value: Math.exp(f.position) },
-    { label: "Perfil", value: Math.exp(f.profile) },
-    { label: "Contrato", value: Math.exp(f.contract) },
-    { label: "Carreira", value: Math.exp(f.career) },
-    { label: "Reputação", value: Math.exp(f.reputation) },
-    { label: "Clube", value: Math.exp(f.club) },
-  ].filter((chip) => Math.abs(chip.value - 1) > 0.02);
+  return VALOR_GROUPS.map((group) => ({
+    label: VALOR_GROUP_LABEL[group],
+    value: Math.exp(player.factors[group]),
+  }))
+    .filter((chip) => Math.abs(chip.value - 1) > 0.03)
+    .sort((a, b) => Math.abs(Math.log(b.value)) - Math.abs(Math.log(a.value)));
+}
+
+function minutesK(minutes: number): string {
+  return `${(minutes / 1000).toFixed(1).replace(".", ",")}k`;
 }
 
 export function ValoresClient({
@@ -174,10 +181,12 @@ export function ValoresClient({
           <span className="saltos-eyebrow">{leagueName} · temporada 2026</span>
           <h1>Valores SADA</h1>
           <p>
-            Modelo v4 espelho de mercado: rating, minutos, idade, posição, perfil medido por
-            família, contrato, carreira, reputação e vitrine do clube. O valor Transfermarkt é a
-            régua de comparação — quem produz acima dele é barganha. A coluna Revenda estima a
-            chance de o atleta subir de divisão ou ir ao exterior na próxima temporada.
+            Modelo v5 espelho de mercado, um valor por atleta: o ano inteiro conta (minutos de
+            todas as competições, nota ponderada) e a divisão vem do clube — o mesmo atleta vale
+            o mesmo no estadual e na série nacional. Entram desempenho, idade × divisão,
+            contrato, carreira na Série A, seleção, posição, perfil e clube. O valor
+            Transfermarkt é a régua de comparação; a faixa abaixo do Valor SADA cobre 80% dos
+            casos. A coluna Revenda estima a chance de subir de divisão ou ir ao exterior.
           </p>
         </header>
 
@@ -331,7 +340,10 @@ export function ValoresClient({
                     </td>
                     <td className="num">{p.age ?? "—"}</td>
                     <td className="num">{p.rating.toFixed(1)}</td>
-                    <td className="num">{(p.minutes / 1000).toFixed(1).replace(".", ",")}k</td>
+                    <td className="num" title={p.competitions.length > 1 ? "Minutos do ano em todas as competições" : undefined}>
+                      {minutesK(p.minutes)}
+                      {p.competitions.length > 1 ? <span className="valores-multi">+{p.competitions.length - 1}</span> : null}
+                    </td>
                     <td className="num">
                       {p.contractYears != null
                         ? p.contractYears < 1
@@ -355,6 +367,9 @@ export function ValoresClient({
                     <td className="num valores-tm">{formatEur(p.marketValueEur)}</td>
                     <td className="num valores-sada-col">
                       <strong>{formatEur(p.sadaValue)}</strong>
+                      <span className="valores-range" title="Faixa de 80% da estimativa">
+                        {formatEur(p.sadaLow)}–{formatEur(p.sadaHigh)}
+                      </span>
                     </td>
                     <td className="num">
                       <span className={`valores-badge valores-badge-${p.side}`} title={SIDE_META[p.side].hint}>
@@ -382,7 +397,7 @@ export function ValoresClient({
                     <tr key={`${p.playerId}-detail`} className="valores-detail-row">
                       <td colSpan={11}>
                         <div className="valores-detail">
-                          <div className="valores-factors">
+                          <div className="valores-factors" title="Efeito de cada grupo vs o atleta médio da base">
                             {factorChips(p).map((chip) => (
                               <span
                                 key={chip.label}
@@ -393,12 +408,22 @@ export function ValoresClient({
                             ))}
                           </div>
                           <div className="valores-detail-meta">
-                            {p.capsTeam && p.caps != null && p.caps > 0
-                              ? `Seleção ${p.capsTeam} · ${p.caps} jogos`
-                              : null}
-                            {p.exAbroad ? `Veio do exterior (${p.exAbroad})` : null}
-                            {p.playedSerieA ? "Passagem prévia em Série A" : null}
-                            {p.contractUntil ? `Contrato até ${p.contractUntil}` : "Contrato não registrado"}
+                            {p.capsTeam && p.caps != null && p.caps > 0 ? (
+                              <span>Seleção {p.capsTeam} · {p.caps} jogos</span>
+                            ) : null}
+                            {p.exAbroad ? <span>Veio do exterior ({p.exAbroad})</span> : null}
+                            {p.competitions.length > 1 ? (
+                              <span>
+                                Ano compilado:{" "}
+                                {p.competitions
+                                  .map((c) => `${LEAGUE_NAME.get(c.league) ?? c.league} ${minutesK(c.minutes)}`)
+                                  .join(" + ")}
+                              </span>
+                            ) : null}
+                            {p.division ? null : <span>Clube sem divisão nacional</span>}
+                            {p.serieAMinutes > 0 ? <span>Série A 2022–25: {minutesK(p.serieAMinutes)} min</span> : null}
+                            {p.loanOwner ? <span>Emprestado pelo {p.loanOwner}</span> : null}
+                            <span>{p.contractUntil ? `Contrato até ${p.contractUntil}` : "Contrato não registrado"}</span>
                           </div>
                         </div>
                       </td>

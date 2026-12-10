@@ -18,7 +18,7 @@ Dois ambientes:
 - **Elencos Prévios** — elencos de temporadas anteriores (2022–2025) (`/lab/elencos-previos`)
 - **Saltos** — atletas que subiram de divisão ou foram ao exterior, com destino conferido no
   cache de perfis do Transfermarkt (`/{liga}/saltos`)
-- **Valores** — precificação própria (`/{liga}/valores`)
+- **Valores** — precificação própria (`/{liga}/valores`), modelo v5 por atleta (ver abaixo)
 
 Ligas: Série A–D do Brasileirão e Estaduais Nv1–Nv4.
 
@@ -34,6 +34,26 @@ npm run typecheck  # tsc --noEmit
 Deploy: Vercel (framework Next.js, `vercel.json` incluído). Os dados vivem em
 `data/` (JSONs por liga/temporada) e são servidos pelas rotas `/api/*` e
 páginas estáticas.
+
+## Valor SADA (v5)
+
+Um valor por **atleta**, não por competição: minutos de todas as competições do ano, nota
+ponderada por minutos e divisão nacional do clube — o mesmo jogador vale o mesmo na Série A e
+no estadual. Regressão ridge sobre ln(valor TM) com desempenho (nota, G+A/90), idade × divisão,
+contrato, minutos de Série A em 2022–25, seleção, vinda do exterior, posição, perfil, G12
+(inclusive dono do passe em empréstimos) e posição do clube na tabela. A página mostra a faixa
+de 80% (resíduos da validação cruzada) e o efeito de cada grupo vs o atleta médio.
+
+- Variáveis: `valorFeatures` em `lib/valores.server.ts`
+- Coeficientes: `data/cross-season/valor-model.json`
+- Recalibrar (com `npm run dev` rodando):
+
+```bash
+python3 scripts/calibrate_valor_v5.py http://localhost:3000/api/valores/features
+```
+
+O endpoint `/api/valores/features` só responde fora de produção. O script usa só a biblioteca
+padrão do Python e grava as métricas de validação cruzada no próprio JSON.
 
 ## Mount nos apps SADA (`/elencos/*`)
 

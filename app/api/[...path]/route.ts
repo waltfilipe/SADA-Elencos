@@ -11,6 +11,7 @@ import {
 } from "@/lib/data.server";
 import { getAveragePlayers } from "@/lib/avgPlayer.server";
 import { positionViewFor } from "@/lib/positionTranslate.server";
+import { valorFeatureRows } from "@/lib/valores.server";
 import { athleteSeasonRows } from "@/lib/athleteRows.server";
 import { findPlayerInSeason } from "@/lib/playerSeasonMatch.server";
 import { rankCrossLeagueSimilarity } from "@/lib/crossLeagueSimilarity";
@@ -46,6 +47,14 @@ export async function GET(request: Request, { params }: Params) {
       { enabled: shadowSyncEnabled(), state },
       { headers: { "Cache-Control": "no-store" } },
     );
+  }
+
+  if (resource === "valores" && id === "features" && path.length === 2) {
+    // Base de calibração do Valor SADA (scripts/calibrate_valor_v5.py) — só em dev.
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json({ error: "not_found" }, { status: 404 });
+    }
+    return NextResponse.json({ rows: valorFeatureRows() }, { headers: { "Cache-Control": "no-store" } });
   }
 
   if (resource === "meta" && path.length === 1) {
