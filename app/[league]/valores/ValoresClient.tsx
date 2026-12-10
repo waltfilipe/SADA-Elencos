@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ScoutTopbar } from "@/components/ScoutTopbar";
+import { SCOUT_APP_URL } from "@/lib/paths";
 import { LEAGUES, type LeagueId } from "@/lib/leagues";
 import {
   VALOR_GROUPS,
@@ -228,6 +229,26 @@ function ValorExplain({ player, baseValue }: { player: ValorPlayer; baseValue: n
 
 function minutesK(minutes: number): string {
   return `${(minutes / 1000).toFixed(1).replace(".", ",")}k`;
+}
+
+const NATIONAL_LEAGUES: LeagueId[] = ["serie-a", "serie-b", "serie-c", "serie-d"];
+
+/**
+ * Perfil do atleta no SADA Scout (sada-test). Liga nacional da página ou,
+ * em estaduais, a série nacional que o atleta jogou no ano. Nome, nascimento
+ * e clube vão junto: o sada-test cai neles quando o id da linha difere.
+ */
+function profileHref(p: ValorPlayer, leagueId: LeagueId): string | null {
+  if (!p.positionFamily) return null;
+  const league = NATIONAL_LEAGUES.includes(leagueId)
+    ? leagueId
+    : p.competitions.find((c) => NATIONAL_LEAGUES.includes(c.league))?.league;
+  if (!league) return null;
+  const params = new URLSearchParams({ atleta_nome: p.name });
+  if (league === leagueId) params.set("atleta", p.playerId);
+  if (p.age != null) params.set("atleta_nasc", String(2026 - p.age));
+  params.set("atleta_clube", p.club);
+  return `${SCOUT_APP_URL}/${league}/posicao/${p.positionFamily}?${params.toString()}`;
 }
 
 export function ValoresClient({
@@ -466,7 +487,23 @@ export function ValoresClient({
                           </div>
                         )}
                         <div>
-                          <strong>{p.name}</strong>
+                          {profileHref(p, leagueId) ? (
+                            <a
+                              className="valores-name-link"
+                              href={profileHref(p, leagueId)!}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="Abrir perfil no SADA Scout"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <strong>{p.name}</strong>
+                              <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">
+                                <path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7 9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                            </a>
+                          ) : (
+                            <strong>{p.name}</strong>
+                          )}
                           <span className="valores-club">{p.club}</span>
                         </div>
                       </div>
