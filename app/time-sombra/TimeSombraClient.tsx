@@ -406,12 +406,27 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
   // série, temporada e clube — a formação vai dentro do payload e é remapeada
   // ao trocar de esquema, então a escala não some mais. Rascunho fica no
   // localStorage na hora; o botão Salvar grava no estado sincronizado (nuvem).
-  const overrideKey = elencoOverrideKey(
+  const baseOverrideKey = elencoOverrideKey(
     viewBoard,
     isPrevios ? prevLeague : leagueId,
     isPrevios ? prevSeason : CURRENT_SEASON,
     activeClubKey ?? "sem-clube",
-  ) + (lineupActive === "panorama" ? "" : `:${lineupActive}`);
+  );
+  const overrideKey = baseOverrideKey + (lineupActive === "panorama" ? "" : `:${lineupActive}`);
+  const lineupKeyOf = (id: LineupId) => baseOverrideKey + (id === "panorama" ? "" : `:${id}`);
+  /** Override próprio de uma escalação (rascunho local ou salvo na nuvem). */
+  const ownOverride = (key: string): ElencoOverrides | null =>
+    loadElencoOverrides(key) ?? state?.elencoOverrides?.[key] ?? null;
+  const readExcluded = (): string[] => {
+    const pan = ownOverride(baseOverrideKey)?.excluded ?? [];
+    let local: string[] = [];
+    try {
+      local = JSON.parse(localStorage.getItem(`${baseOverrideKey}:excluded`) ?? "[]");
+    } catch {
+      /* ignora */
+    }
+    return [...new Set([...pan, ...local])];
+  };
   const overrideLeague = isPrevios ? prevLeague : leagueId;
   const overrideSeason = isPrevios ? prevSeason : CURRENT_SEASON;
   const overrideClub = activeClubKey ?? "sem-clube";
@@ -427,7 +442,18 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
         ? loadLegacyElencoOverrides(viewBoard, overrideLeague, overrideSeason, overrideClub)
         : null);
     const saved = state?.elencoOverrides?.[overrideKey] ?? null;
-    const base = draft ?? saved;
+    setElencoHidden(new Set(readExcluded()));
+    const own = draft ?? saved;
+    // Com/Sem bola sem edição própria seguem o Panorama (mesmos atletas no
+    // campo); ao editar, viram rascunho próprio e independente.
+    const inherited = !own && lineupActive !== "panorama" ? ownOverride(baseOverrideKey) : null;
+    if (inherited) {
+      const { excluded: _ex, ...rest } = inherited;
+      setElencoOverride(remapElencoOverrides(rest, formation));
+      setElencoDirty(false);
+      return;
+    }
+    const base = own;
     if (!base) {
       setElencoOverride(null);
       setElencoDirty(false);
@@ -571,6 +597,25 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
   // Reservas no campo: cada um embaixo do titular da vaga. Quem só tem a
   // linha (sem vaga gravada) vai para a primeira vaga daquele rótulo; GOL/OUT
   // (sem vaga no esquema) ficam numa lista curta abaixo do campo.
+  // Lista = elenco do clube + quem está no campo/reservas do Panorama (atleta
+  // de outro clube ou liga escalado à mão também aparece), sem excluídos.
+  const listPlayers = (() => {
+    const out = [...visibleClubPlayers];
+    const seen = new Set(out.map((p) => identityOf(p.player_id)));
+    const ids = [
+      ...Object.values(viewAssignments).filter((id): id is string => Boolean(id)),
+      ...Object.values(viewReserves).flat(),
+      ...lines.flatMap((line) => line.entries.map((entry) => entry.playerId)),
+    ];
+    for (const id of ids) {
+      if (elencoHidden.has(id) || seen.has(identityOf(id))) continue;
+      const player = lookupById.get(id);
+      if (!player) continue;
+      seen.add(identityOf(id));
+      out.push(player);
+    }
+    return out;
+  })();
   const formationPicker = (
     <div className="shadow-formation-picker" role="group" aria-label="Formação tática">
               <span className="shadow-formation-label">Formação</span>
@@ -734,11 +779,74 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       // Rascunho salvo na hora — não some na busca nem ao navegar; o botão
       // Salvar é quem publica para a nuvem.
       saveElencoOverrides(overrideKey, next);
+      if (lineupActive === "panorama") propagateFromPanorama(base, next);
       return next;
     });
     setElencoDirty(true);
     elencoEditedRef.current = true;
     setSaveState("idle");
+  };
+
+  /**
+   * Panorama → Com/Sem bola que já têm edição própria: quem entra no campo
+   * passa para lá (titular se a vaga do mesmo rótulo estiver livre, senão
+   * reserva); quem sai do campo do Panorama sai do campo delas (vira reserva)
+   * e quem sai do elenco sai de todas. Promoções lá continuam independentes.
+   */
+  const propagateFromPanorama = (prev: ElencoOverrides, next: ElencoOverrides) => {
+    const panSlots = fieldSlots(formationById(next.formationId ?? activeFormationId));
+    const labelOf = (assignments: Record<string, string | null>, id: string) =>
+      panSlots.find((slot) => sameAthlete(assignments[slot.id], id))?.label ?? null;
+    const starters = (o: ElencoOverrides) => Object.values(o.assignments).filter((id): id is string => Boolean(id));
+    const everyone = (o: ElencoOverrides) => [...starters(o), ...Object.values(o.reservesBySlot ?? {}).flat()];
+    const has = (list: string[], id: string) => list.some((other) => sameAthlete(other, id));
+    const prevAll = everyone(prev);
+    const nextAll = everyone(next);
+    const prevStarters = starters(prev);
+    const nextStarters = starters(next);
+    const removed = prevAll.filter((id) => !has(nextAll, id));
+    const benched = prevStarters.filter((id) => !has(nextStarters, id) && has(nextAll, id));
+    const fieldedNew = nextStarters.filter((id) => !has(prevStarters, id));
+    if (!removed.length && !benched.length && !fieldedNew.length) return;
+    for (const sub of LINEUPS) {
+      if (sub.id === "panorama") continue;
+      const key = lineupKeyOf(sub.id);
+      const cur = ownOverride(key);
+      if (!cur) continue; // segue o Panorama automaticamente
+      const slots = fieldSlots(formationById(cur.formationId ?? DEFAULT_LINEUP_FORMATIONS[sub.id]));
+      const assignments = { ...cur.assignments };
+      let reservesBySlot = { ...(cur.reservesBySlot ?? {}) };
+      for (const id of removed) {
+        clearFromSlots(assignments, id);
+        reservesBySlot = stripFromReserves(reservesBySlot, id);
+      }
+      for (const id of benched) {
+        const slot = slots.find((item) => sameAthlete(assignments[item.id], id));
+        if (!slot) continue;
+        assignments[slot.id] = null;
+        reservesBySlot[slot.id] = [...(reservesBySlot[slot.id] ?? []), id];
+      }
+      for (const id of fieldedNew) {
+        if (has(Object.values(assignments).filter((v): v is string => Boolean(v)), id)) continue;
+        const label = labelOf(next.assignments, id);
+        const family = lookupById.get(id)?.position_family;
+        const target =
+          slots.find((item) => item.label === label && !assignments[item.id]) ??
+          slots.find((item) => item.label === label) ??
+          slots.find((item) => family && item.families.includes(family)) ??
+          slots[0];
+        if (!target) continue;
+        reservesBySlot = stripFromReserves(reservesBySlot, id);
+        if (!assignments[target.id]) assignments[target.id] = id;
+        else reservesBySlot[target.id] = [...(reservesBySlot[target.id] ?? []), id];
+      }
+      saveElencoOverrides(key, {
+        ...cur,
+        assignments,
+        reservesBySlot,
+        playerLeague: { ...(cur.playerLeague ?? {}), ...(next.playerLeague ?? {}) },
+      });
+    }
   };
 
   // Botão Salvar: publica o rascunho no estado do time sombra (que já
@@ -752,7 +860,20 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       reservesBySlot: elencoOverride.reservesBySlot,
       playerLeague: elencoOverride.playerLeague,
     };
-    void saveElencoOverride(overrideKey, saved).then(() => {
+    if (lineupActive === "panorama") saved.excluded = readExcluded();
+    // Rascunhos das outras escalações (ex.: propagados do Panorama) vão junto.
+    const siblings = LINEUPS.map((item) => lineupKeyOf(item.id)).filter((key) => key !== overrideKey);
+    const pending = siblings.flatMap((key) => {
+      const draft = loadElencoOverrides(key);
+      if (!draft) return [];
+      const payload: ElencoSaved = {
+        ...draft,
+        formationId: draft.formationId ?? activeFormationId,
+        ...(key === baseOverrideKey ? { excluded: readExcluded() } : {}),
+      };
+      return [saveElencoOverride(key, payload).then(() => clearElencoOverrides(key))];
+    });
+    void Promise.all([saveElencoOverride(overrideKey, saved), ...pending]).then(() => {
       // Mesmo se a nuvem falhar, o estado local já está gravado.
       clearElencoOverrides(overrideKey);
       setElencoDirty(false);
@@ -831,6 +952,17 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
   /** Excluir do elenco: sai do campo e das reservas (fica gravado no rascunho). */
   const elencoExclude = (playerId: string) => {
     setElencoHidden((prev) => new Set(prev).add(playerId));
+    const excluded = [...new Set([...readExcluded(), playerId])];
+    localStorage.setItem(`${baseOverrideKey}:excluded`, JSON.stringify(excluded));
+    for (const item of LINEUPS) {
+      const key = lineupKeyOf(item.id);
+      if (key === overrideKey) continue;
+      const cur = ownOverride(key);
+      if (!cur) continue;
+      const assignments = { ...cur.assignments };
+      clearFromSlots(assignments, playerId);
+      saveElencoOverrides(key, { ...cur, assignments, reservesBySlot: stripFromReserves(cur.reservesBySlot ?? {}, playerId) });
+    }
     applyElencoOverride((current) => {
       const assignments = { ...current.assignments };
       clearFromSlots(assignments, playerId);
@@ -1166,7 +1298,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                   </p>
                 ) : null}
                 {mode === "elenco" && viewMode === "lista" ? (
-                  <SquadListView players={visibleClubPlayers} onSelect={(id) => setDetailPlayerId(id)} />
+                  <SquadListView players={listPlayers} onSelect={(id) => setDetailPlayerId(id)} />
                 ) : (
                 <PitchView
                   formationId={activeFormationId}

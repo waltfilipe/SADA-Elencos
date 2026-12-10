@@ -18,6 +18,8 @@ export type ElencoOverrides = {
    * que ela é carregada (o atleta "some" ao mudar de página).
    */
   playerLeague?: Record<string, LeagueId>;
+  /** Só no Panorama: atletas excluídos do elenco (valem para todas as escalações). */
+  excluded?: string[];
 };
 
 export function elencoOverrideKey(
@@ -41,6 +43,7 @@ export function loadElencoOverrides(key: string): ElencoOverrides | null {
       assignments: parsed.assignments,
       reservesBySlot: parsed.reservesBySlot ?? {},
       playerLeague: parsed.playerLeague,
+      excluded: parsed.excluded,
     };
   } catch {
     return null;
