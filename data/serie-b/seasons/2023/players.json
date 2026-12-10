@@ -8419,15 +8419,15 @@
         }
       },
       "transfermarkt": {
-        "id": "637995",
-        "photo": "https://img.a.transfermarkt.technology/portrait/header/637995-1580200759.jpg?lm=4711",
         "market_value": "-",
         "market_value_eur": null,
         "contract_until": null,
         "contract_remaining": null,
         "on_loan_from": null,
-        "club": "Barra FC",
-        "profile_url": "https://www.transfermarkt.com.br/warley/profil/spieler/637995"
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/681627-1772549277.png?lm=4711",
+        "id": "681627",
+        "club": "Atlético Goianiense",
+        "profile_url": "https://www.transfermarkt.com.br/warley/profil/spieler/681627"
       },
       "discipline": {
         "fouls_per90": 1.52,
@@ -13594,17 +13594,17 @@
         }
       },
       "transfermarkt": {
-        "id": "1083218",
-        "photo": "https://img.a.transfermarkt.technology/portrait/header/default.jpg?lm=4711",
+        "on_loan_from": null,
+        "matched_name": "Gabriel Silva",
+        "match_score": 78.5,
+        "id": "980968",
+        "photo": null,
         "market_value": null,
         "market_value_eur": null,
         "contract_until": null,
         "contract_remaining": null,
-        "on_loan_from": null,
-        "club": "Goiatuba EC",
-        "profile_url": "https://www.transfermarkt.com.br/gabriel-silva/profil/spieler/1083218",
-        "matched_name": "Gabriel Silva",
-        "match_score": 78.5
+        "club": null,
+        "profile_url": "https://www.transfermarkt.com.br/renan-silva/profil/spieler/980968"
       },
       "discipline": {
         "fouls_per90": 1.78,
@@ -22302,17 +22302,19 @@
         }
       },
       "transfermarkt": {
-        "id": "1082820",
-        "photo": "https://img.a.transfermarkt.technology/portrait/header/1082820-1744926122.jpg?lm=4711",
-        "market_value": "€ 1.00 mi.",
-        "market_value_eur": 1000000,
-        "contract_until": "2027-06-30",
-        "contract_remaining": "8 meses",
-        "on_loan_from": "Chapecoense",
-        "club": "Jeonbuk Hyundai Motors",
-        "profile_url": "https://www.transfermarkt.com.br/italo-vargas/profil/spieler/1082820",
+        "id": "795305",
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/795305-1708102758.jpg",
+        "market_value": null,
+        "market_value_eur": null,
+        "contract_until": "2027-10-30",
+        "contract_remaining": "10 meses",
+        "on_loan_from": null,
+        "club": "AA Maguary",
+        "profile_url": "https://www.transfermarkt.com.br/italo/profil/spieler/795305",
         "foot": "Destro",
-        "height": 180
+        "height": 176,
+        "matched_name": "Ítalo",
+        "match_via": "competição est-pernambucano 2026"
       },
       "discipline": {
         "fouls_per90": 2.89,
@@ -34710,15 +34712,15 @@
         }
       },
       "transfermarkt": {
-        "id": "401533",
-        "photo": "https://img.a.transfermarkt.technology/portrait/header/401533-1780479895.jpg?lm=4711",
-        "market_value": "€ 1.20 mi.",
-        "market_value_eur": 1200000,
-        "contract_until": "2026-11-30",
-        "contract_remaining": "1 mes",
+        "id": "688773",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/688773-1661355325.jpeg?lm=4711",
+        "market_value": "-",
+        "market_value_eur": null,
+        "contract_until": null,
+        "contract_remaining": null,
         "on_loan_from": null,
-        "club": "Atlético Goianiense",
-        "profile_url": "https://www.transfermarkt.com.br/matheusinho/profil/spieler/401533"
+        "club": "Floresta EC",
+        "profile_url": "https://www.transfermarkt.com.br/matheusinho/profil/spieler/688773"
       },
       "discipline": {
         "fouls_per90": 1.22,
@@ -35321,19 +35323,19 @@
         }
       },
       "transfermarkt": {
-        "id": "1109028",
-        "photo": "https://img.a.transfermarkt.technology/portrait/header/1109028-1769163585.png?lm=4711",
-        "market_value": null,
-        "market_value_eur": null,
+        "id": "931565",
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/931565-1663640196.jpg",
+        "market_value": "€ 650 mil",
+        "market_value_eur": 650000,
         "contract_until": "2027-06-30",
-        "contract_remaining": "7 meses",
+        "contract_remaining": "6 meses",
         "on_loan_from": null,
-        "club": "CD Trofense",
-        "profile_url": "https://www.transfermarkt.com.br/juninho/profil/spieler/1109028",
-        "foot": "Destro",
-        "height": null,
+        "club": "FC Imishli ",
+        "profile_url": "https://www.transfermarkt.com.br/juninho/profil/spieler/931565",
+        "foot": "Canhoto",
+        "height": 180,
         "matched_name": "Juninho",
-        "match_via": "Trofense 2026"
+        "match_via": "competição est-paranaense 2024"
       },
       "athlete_id": "ath-004429",
       "person_key": "name:juninho|2004|0"
@@ -42694,15 +42696,15 @@
         }
       },
       "transfermarkt": {
-        "id": "468253",
-        "photo": "https://img.a.transfermarkt.technology/portrait/header/468253-1623679895.jpg?lm=4711",
-        "market_value": "-",
+        "on_loan_from": null,
+        "id": "989162",
+        "photo": null,
+        "market_value": null,
         "market_value_eur": null,
         "contract_until": null,
         "contract_remaining": null,
-        "on_loan_from": null,
-        "club": "Manauara EC",
-        "profile_url": "https://www.transfermarkt.com.br/everson/profil/spieler/468253"
+        "club": null,
+        "profile_url": "https://www.transfermarkt.com.br/everson/profil/spieler/989162"
       },
       "discipline": {
         "fouls_per90": 2.34,

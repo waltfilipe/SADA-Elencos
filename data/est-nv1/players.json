@@ -9231,19 +9231,19 @@
         }
       },
       "transfermarkt": {
-        "id": "540541",
-        "photo": "https://img.a.transfermarkt.technology/portrait/header/540541-1723246846.jpg?lm=4711",
-        "market_value": "€ 375 mil",
-        "market_value_eur": 375000,
         "contract_until": "2026-11-30",
         "contract_remaining": "29 dia(s)",
         "on_loan_from": null,
-        "club": "Criciúma EC",
-        "profile_url": "https://www.transfermarkt.com.br/eduardo/profil/spieler/540541",
         "foot": "Destro",
         "height": 176,
         "matched_name": "Eduardo",
-        "match_via": "Avaí 2022"
+        "match_via": "Avaí 2022",
+        "id": "564546",
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/564546-1666193391.png?lm=4711",
+        "club": "RB Bragantino",
+        "profile_url": "https://www.transfermarkt.com.br/eduardo/profil/spieler/564546",
+        "market_value": "€ 750 mil",
+        "market_value_eur": 750000
       },
       "discipline": {
         "fouls_per90": 0.6,
@@ -23153,19 +23153,19 @@
         }
       },
       "transfermarkt": {
-        "id": "1283868",
-        "photo": "https://img.a.transfermarkt.technology/portrait/header/1283868-1769189867.png?lm=4711",
+        "on_loan_from": null,
+        "foot": "Canhoto",
+        "height": 178,
+        "matched_name": "Nicolas Borges",
+        "match_via": "São Paulo U20 2026",
+        "id": "1387007",
+        "photo": null,
         "market_value": null,
         "market_value_eur": null,
         "contract_until": null,
         "contract_remaining": null,
-        "on_loan_from": null,
-        "club": "São Paulo FC U20",
-        "profile_url": "https://www.transfermarkt.com.br/nicolas-borges/profil/spieler/1283868",
-        "foot": "Canhoto",
-        "height": 178,
-        "matched_name": "Nicolas Borges",
-        "match_via": "São Paulo U20 2026"
+        "club": null,
+        "profile_url": "https://www.transfermarkt.com.br/nicolas/profil/spieler/1387007"
       },
       "discipline": {
         "fouls_per90": 2.02,
