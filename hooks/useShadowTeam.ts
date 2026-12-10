@@ -24,6 +24,26 @@ import {
   type TeamBoard,
 } from "@/lib/shadowTeamStorage";
 import type { PositionFamily } from "@/lib/types";
+import { LEAGUES } from "@/lib/leagues";
+
+/** Escopos por série — "Todas as competições" agrega o que foi escolhido neles. */
+const SERIES_SCOPES: ShadowScope[] = [...LEAGUES.map((league) => league.id), "estaduais"];
+
+const union = (a: string[], b: string[]) => [...a, ...b.filter((id) => !a.includes(id))];
+
+/** Em "todas", soma elenco sombra e observação de cada série ao estado próprio. */
+function loadMerged(scope: ShadowScope): ShadowTeamState {
+  const own = loadShadowTeamState(scope);
+  if (scope !== "todas") return own;
+  let squadIds = own.squadIds;
+  let watchlistIds = own.watchlistIds;
+  for (const other of SERIES_SCOPES) {
+    const state = loadShadowTeamState(other);
+    squadIds = union(squadIds, state.squadIds);
+    watchlistIds = union(watchlistIds, state.watchlistIds);
+  }
+  return { ...own, squadIds, watchlistIds };
+}
 
 export function useShadowTeam(scope?: ShadowScope) {
   const { leagueId } = useLeague();
@@ -31,18 +51,24 @@ export function useShadowTeam(scope?: ShadowScope) {
   const [state, setState] = useState<ShadowTeamState | null>(null);
 
   useEffect(() => {
-    setState(loadShadowTeamState(active));
+    setState(loadMerged(active));
     // Nuvem (se habilitada) sobrescreve o local — dispara o change event.
     hydrateShadowFromCloud(active);
+    if (active === "todas") {
+      // Séries que ainda não foram abertas neste aparelho vêm da nuvem.
+      void Promise.all(SERIES_SCOPES.map((other) => hydrateShadowFromCloud(other))).then(() =>
+        setState(loadMerged(active)),
+      );
+    }
 
     const key = storageKey(active);
     const changeEvent = shadowChangeEvent(active);
 
     function onStorage(event: StorageEvent) {
-      if (event.key === key) setState(loadShadowTeamState(active));
+      if (event.key === key) setState(loadMerged(active));
     }
     function onLocalChange() {
-      setState(loadShadowTeamState(active));
+      setState(loadMerged(active));
     }
     window.addEventListener("storage", onStorage);
     window.addEventListener(changeEvent, onLocalChange);
@@ -162,8 +188,26 @@ export function useShadowTeam(scope?: ShadowScope) {
     saveElencoOverride,
     isWatchlisted,
     isInSquad,
-    removeFromSquad: (playerId: string, board: TeamBoard = "sombra") =>
-      state && persist(removeFromSquad(state, playerId, board)),
-    removeFromWatchlist: (playerId: string) => state && persist(removeFromWatchlist(state, playerId)),
+    removeFromSquad: (playerId: string, board: TeamBoard = "sombra") => {
+      if (!state) return;
+      // Em "todas", tirar daqui tira também da série de origem (senão volta).
+      if (active === "todas" && board === "sombra") {
+        for (const other of SERIES_SCOPES) {
+          const st = loadShadowTeamState(other);
+          if (st.squadIds.includes(playerId)) saveShadowTeamState(removeFromSquad(st, playerId, "sombra"), other);
+        }
+      }
+      persist(removeFromSquad(state, playerId, board));
+    },
+    removeFromWatchlist: (playerId: string) => {
+      if (!state) return;
+      if (active === "todas") {
+        for (const other of SERIES_SCOPES) {
+          const st = loadShadowTeamState(other);
+          if (st.watchlistIds.includes(playerId)) saveShadowTeamState(removeFromWatchlist(st, playerId), other);
+        }
+      }
+      persist(removeFromWatchlist(state, playerId));
+    },
   };
 }

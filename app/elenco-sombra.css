@@ -1154,3 +1154,4 @@
 }
 .pitch-panel .shadow-formation-chip { padding: 0.25rem 0.55rem; font-size: 0.72rem; }
 .pitch-panel .shadow-formation-chips { gap: 4px; }
+.seg-icon { display: inline-grid; place-items: center; padding: 0.34rem 0.6rem; }

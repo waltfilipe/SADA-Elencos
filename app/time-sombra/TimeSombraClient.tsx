@@ -658,9 +658,26 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       <div className="pitch-panel-row">
         <div className="seg" role="tablist" aria-label="Visualização">
           {(["campo", "lista"] as const).map((v) => (
-            <button key={v} type="button" role="tab" aria-selected={viewMode === v} className={`seg-btn${viewMode === v ? " active" : ""}`}
+            <button key={v} type="button" role="tab" aria-selected={viewMode === v} aria-label={v === "campo" ? "Campo" : "Lista"} title={v === "campo" ? "Campo" : "Lista"} className={`seg-btn seg-icon${viewMode === v ? " active" : ""}`}
               onClick={() => { setViewMode(v); sessionStorage.setItem(VIEW_KEY, v); }}>
-              {v === "campo" ? "Campo" : "Lista"}
+              {v === "campo" ? (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <rect x="3.5" y="2.5" width="17" height="19" rx="2.5" />
+                  <line x1="3.5" y1="12" x2="20.5" y2="12" />
+                  <circle cx="12" cy="12" r="3" />
+                  <rect x="8" y="2.5" width="8" height="4" />
+                  <rect x="8" y="17.5" width="8" height="4" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="5" cy="6" r="1.4" fill="currentColor" stroke="none" />
+                  <circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                  <circle cx="5" cy="18" r="1.4" fill="currentColor" stroke="none" />
+                  <line x1="9.5" y1="6" x2="20" y2="6" />
+                  <line x1="9.5" y1="12" x2="20" y2="12" />
+                  <line x1="9.5" y1="18" x2="20" y2="18" />
+                </svg>
+              )}
             </button>
           ))}
         </div>
@@ -1268,24 +1285,6 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
             {mode === "elenco" ? pitchPanel : null}
             <div className="shadow-pitch-stage">
               <div className="shadow-stage-pitch">
-                {mode === "elenco" && elencoOverride ? (
-                  <button
-                    type="button"
-                    className="shadow-pitch-reset"
-                    title="Volta à escalação automática por minutos"
-                    onClick={() => {
-                      if (overrideKey) {
-                        clearElencoOverrides(overrideKey);
-                        void saveElencoOverride(overrideKey, null);
-                      }
-                      setElencoOverride(null);
-                      setElencoDirty(false);
-                      setSaveState("idle");
-                    }}
-                  >
-                    <i className="fa-solid fa-rotate-left" aria-hidden="true" /> Por minutos
-                  </button>
-                ) : null}
                 {mode === "elenco" && !selectedClub ? (
                   <p className="shadow-club-prompt">
                     {isPrevios
