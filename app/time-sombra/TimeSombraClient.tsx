@@ -18,6 +18,7 @@ import { TeamProfileMap } from "@/components/shadow/TeamProfileMap";
 import { TeamStatsBar } from "@/components/shadow/TeamStatsBar";
 import { useShadowTeam } from "@/hooks/useShadowTeam";
 import { buildClubLineup, positionLines, type PositionLine } from "@/lib/clubLineup";
+import { SquadListView } from "@/components/shadow/SquadListView";
 import { FORMATIONS, fieldSlots, formationById, type FormationSlot } from "@/lib/formations";
 import {
   clearElencoOverrides,
@@ -75,6 +76,24 @@ type Props = {
   board: "elenco" | "sombra" | "previos";
 };
 
+type LineupId = "panorama" | "com-1" | "com-2" | "sem-1" | "sem-2";
+const LINEUPS: { id: LineupId; label: string; phase: "com" | "sem" | null }[] = [
+  { id: "panorama", label: "Panorama", phase: null },
+  { id: "com-1", label: "Com bola 1", phase: "com" },
+  { id: "com-2", label: "Com bola 2", phase: "com" },
+  { id: "sem-1", label: "Sem bola 1", phase: "sem" },
+  { id: "sem-2", label: "Sem bola 2", phase: "sem" },
+];
+const LINEUP_KEY = "sada-elenco-lineup";
+const VIEW_KEY = "sada-elenco-view";
+const LINEUP_FORMATIONS_KEY = "sada-elenco-lineup-formations";
+const DEFAULT_LINEUP_FORMATIONS: Record<string, string> = {
+  "com-1": "3-2-5",
+  "com-2": "4-1-5",
+  "sem-1": "4-4-2",
+  "sem-2": "5-4-1",
+};
+
 export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard }: Props) {
   const { href, leagueId } = useLeague();
   const isPrevios = viewBoard === "previos";
@@ -103,6 +122,26 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
   const board: TeamBoard = mode === "elenco" ? "proprio" : "sombra";
   const { state, ready, changeFormation, assign, dropOnSlot, reserve, removeFromSquad, removeFromWatchlist, saveElencoOverride } =
     useShadowTeam(scope);
+  // Elenco: 5 escalações independentes (cada uma com chave e formação próprias).
+  const [lineupId, setLineupId] = useState<LineupId>("panorama");
+  const [lineupFormations, setLineupFormations] = useState<Record<string, string>>(DEFAULT_LINEUP_FORMATIONS);
+  const [viewMode, setViewMode] = useState<"campo" | "lista">("campo");
+  useEffect(() => {
+    const stored = sessionStorage.getItem(LINEUP_KEY) as LineupId | null;
+    if (stored && LINEUPS.some((item) => item.id === stored)) setLineupId(stored);
+    const view = sessionStorage.getItem(VIEW_KEY);
+    if (view === "lista" || view === "campo") setViewMode(view);
+    try {
+      const raw = localStorage.getItem(LINEUP_FORMATIONS_KEY);
+      if (raw) setLineupFormations({ ...DEFAULT_LINEUP_FORMATIONS, ...JSON.parse(raw) });
+    } catch {
+      /* ignora */
+    }
+  }, []);
+  const lineupActive = mode === "elenco" ? lineupId : "panorama";
+  const activeFormationId =
+    lineupActive === "panorama" ? (state?.formationId ?? "4-3-3") : (lineupFormations[lineupActive] ?? "4-3-3");
+  const activePhase = LINEUPS.find((item) => item.id === lineupActive)?.phase ?? null;
   const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
   const [detailPlayerId, setDetailPlayerId] = useState<string | null>(null);
   const [clubKey, setClubKey] = useState<string | null>(null);
@@ -372,7 +411,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
     isPrevios ? prevLeague : leagueId,
     isPrevios ? prevSeason : CURRENT_SEASON,
     activeClubKey ?? "sem-clube",
-  );
+  ) + (lineupActive === "panorama" ? "" : `:${lineupActive}`);
   const overrideLeague = isPrevios ? prevLeague : leagueId;
   const overrideSeason = isPrevios ? prevSeason : CURRENT_SEASON;
   const overrideClub = activeClubKey ?? "sem-clube";
@@ -381,10 +420,12 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       setElencoOverride(null);
       return;
     }
-    const formation = state?.formationId ?? "4-3-3";
+    const formation = activeFormationId;
     const draft =
       loadElencoOverrides(overrideKey) ??
-      loadLegacyElencoOverrides(viewBoard, overrideLeague, overrideSeason, overrideClub);
+      (lineupActive === "panorama"
+        ? loadLegacyElencoOverrides(viewBoard, overrideLeague, overrideSeason, overrideClub)
+        : null);
     const saved = state?.elencoOverrides?.[overrideKey] ?? null;
     const base = draft ?? saved;
     if (!base) {
@@ -397,7 +438,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
     setElencoOverride(normalized);
     setElencoDirty(draft != null);
     if (draft) saveElencoOverrides(overrideKey, normalized);
-  }, [overrideKey, state?.formationId, state?.elencoOverrides]);
+  }, [overrideKey, activeFormationId, state?.elencoOverrides]);
 
   // Atleta de outra competição salvo na escalação: carrega a liga dele (via
   // mapa playerLeague gravado no save) para a linha resolver — sem isso o
@@ -431,8 +472,8 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
 
   const clubLineup = useMemo(() => {
     if (mode !== "elenco" || !selectedClub) return null;
-    return buildClubLineup(visibleClubPlayers, formationById(state?.formationId ?? "4-3-3"));
-  }, [mode, selectedClub, visibleClubPlayers, state?.formationId]);
+    return buildClubLineup(visibleClubPlayers, formationById(activeFormationId));
+  }, [mode, selectedClub, visibleClubPlayers, activeFormationId]);
 
   const slotCandidates = useMemo(() => {
     if (!state || !picker) return [];
@@ -493,7 +534,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
     );
   }
 
-  const formation = formationById(state.formationId);
+  const formation = formationById(activeFormationId);
   const storedAssignments = boardAssignments(state, board);
   const reservesBySlot = boardReserves(state, board);
   const benchIds = benchPlayerIds(state, board);
@@ -592,7 +633,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
     if (!overrideKey) return;
     setElencoOverride((current) => {
       const raw = current ?? {
-        formationId: state.formationId,
+        formationId: activeFormationId,
         assignments: clubLineup?.assignments ?? emptyAssignments,
         reservesBySlot: clubLineup?.reservesBySlot ?? {},
       };
@@ -604,7 +645,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       const next: ElencoOverrides = {
         ...produced,
         ...cleanLineup(produced.assignments, produced.reservesBySlot ?? {}, identityOf, canonicalId),
-        formationId: state.formationId,
+        formationId: activeFormationId,
       };
       // Liga de cada atleta escalado — sem ela, a linha de outra competição
       // fica sem resolução ao recarregar e o atleta "some" do campo.
@@ -634,7 +675,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
     if (!overrideKey || !elencoOverride || saveState === "saving") return;
     setSaveState("saving");
     const saved: ElencoSaved = {
-      formationId: state.formationId,
+      formationId: activeFormationId,
       assignments: elencoOverride.assignments,
       reservesBySlot: elencoOverride.reservesBySlot,
       playerLeague: elencoOverride.playerLeague,
@@ -974,21 +1015,68 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
               </div>
             ) : null}
 
+            {mode === "elenco" ? (
+              <div className="shadow-formation-picker" role="group" aria-label="Escalação">
+                <span className="shadow-formation-label">Escalação</span>
+                <div className="shadow-formation-chips">
+                  {LINEUPS.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`shadow-formation-chip${lineupId === item.id ? " active" : ""}`}
+                      aria-pressed={lineupId === item.id}
+                      onClick={() => {
+                        setLineupId(item.id);
+                        sessionStorage.setItem(LINEUP_KEY, item.id);
+                        setSelectedSlotId(null);
+                        setPlacementPlayerId(null);
+                        setPicker(null);
+                      }}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="shadow-formation-chips shadow-view-toggle">
+                  {(["campo", "lista"] as const).map((v) => (
+                    <button
+                      key={v}
+                      type="button"
+                      className={`shadow-formation-chip${viewMode === v ? " active" : ""}`}
+                      aria-pressed={viewMode === v}
+                      onClick={() => {
+                        setViewMode(v);
+                        sessionStorage.setItem(VIEW_KEY, v);
+                      }}
+                    >
+                      <i className={`fa-solid ${v === "campo" ? "fa-futbol" : "fa-list"}`} aria-hidden="true" />{" "}
+                      {v === "campo" ? "Campo" : "Lista"}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
             <div className="shadow-formation-picker" role="group" aria-label="Formação tática">
               <span className="shadow-formation-label">Formação</span>
               <div className="shadow-formation-chips">
-                {FORMATIONS.map((f) => (
+                {FORMATIONS.filter((f) => (activePhase ? (f.phases ?? []).includes(activePhase) : true)).map((f) => (
                   <button
                     key={f.id}
                     type="button"
-                    className={`shadow-formation-chip${state.formationId === f.id ? " active" : ""}`}
+                    className={`shadow-formation-chip${activeFormationId === f.id ? " active" : ""}`}
                     onClick={() => {
-                      changeFormation(f.id);
+                      if (lineupActive === "panorama") changeFormation(f.id);
+                      else {
+                        const next = { ...lineupFormations, [lineupActive]: f.id };
+                        setLineupFormations(next);
+                        localStorage.setItem(LINEUP_FORMATIONS_KEY, JSON.stringify(next));
+                      }
                       setSelectedSlotId(null);
                       setPlacementPlayerId(null);
                       setPicker(null);
                     }}
-                    aria-pressed={state.formationId === f.id}
+                    aria-pressed={activeFormationId === f.id}
                   >
                     {f.label}
                   </button>
@@ -1071,8 +1159,11 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                       : "Busque um clube para escalar o elenco inteiro, por minutos e por posição."}
                   </p>
                 ) : null}
+                {mode === "elenco" && viewMode === "lista" ? (
+                  <SquadListView lines={lines} playersById={lookupById} onSelect={(id) => setDetailPlayerId(id)} />
+                ) : (
                 <PitchView
-                  formationId={state.formationId}
+                  formationId={activeFormationId}
                   assignments={viewAssignments}
                   compareAssignments={mode === "elenco" && !isPrevios ? state.assignments : null}
                   playersById={lookupById}
@@ -1131,10 +1222,11 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                     setPicker({ slot, mode: viewAssignments[slot.id] ? "reserve" : "starter" });
                   }}
                 />
+                )}
               </div>
 
               <TeamProfileMap
-                formationId={state.formationId}
+                formationId={activeFormationId}
                 assignments={viewAssignments}
                 playersById={lookupById}
               />

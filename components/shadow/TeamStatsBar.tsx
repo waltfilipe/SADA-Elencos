@@ -26,6 +26,9 @@ export function TeamStatsBar({ starters, squad }: Props) {
       .map((p) => p.transfermarkt?.market_value_eur)
       .filter((v): v is number => v != null && v > 0);
 
+    const heights = (squad.length ? squad : starters)
+      .map((p) => p.height)
+      .filter((v): v is number => v != null && v > 100);
     const avg = (nums: number[]) => (nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null);
 
     const profileCounts = new Map<string, number>();
@@ -38,6 +41,7 @@ export function TeamStatsBar({ starters, squad }: Props) {
       squad: squad.length,
       avgAge: avg(ages),
       avgRating: avg(ratings),
+      avgHeight: avg(heights),
       totalValue: values.reduce((s, v) => s + v, 0),
       avgValue: avg(values),
       topProfiles: [...profileCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3),
@@ -58,6 +62,12 @@ export function TeamStatsBar({ starters, squad }: Props) {
         <span className="shadow-stat-label">Idade média</span>
         <strong className="shadow-stat-value tabular">
           {stats.avgAge != null ? `${stats.avgAge.toFixed(1).replace(".", ",")} anos` : "—"}
+        </strong>
+      </div>
+      <div className="shadow-stat">
+        <span className="shadow-stat-label">Altura média</span>
+        <strong className="shadow-stat-value tabular">
+          {stats.avgHeight != null ? `${(stats.avgHeight / 100).toFixed(2).replace(".", ",")} m` : "—"}
         </strong>
       </div>
       <div className="shadow-stat">

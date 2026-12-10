@@ -1111,3 +1111,19 @@
   height: 100%;
   border-radius: 8px;
 }
+
+/* Elenco em lista */
+.shadow-view-toggle { margin-left: auto; }
+.squad-list { display: grid; gap: 14px; width: 100%; margin-top: 34px; }
+.squad-list-block { border: 1px solid var(--border, rgba(255,255,255,.12)); border-radius: 10px; overflow: hidden; }
+.squad-list-head { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; background: rgba(255,255,255,.04); font-size: 13px; }
+.squad-list-head span { opacity: .75; }
+.squad-list-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.squad-list-table th, .squad-list-table td { padding: 6px 10px; text-align: left; white-space: nowrap; }
+.squad-list-table th { font-weight: 600; opacity: .65; font-size: 11px; text-transform: uppercase; }
+.squad-list-table tbody tr { border-top: 1px solid rgba(255,255,255,.06); cursor: pointer; }
+.squad-list-table tbody tr:hover { background: rgba(255,255,255,.05); }
+.squad-list-table tr.is-starter .squad-list-name { font-weight: 700; }
+.squad-list-role { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.08); }
+.squad-list-role.titular { background: rgba(34,197,94,.2); }
+@media (max-width: 760px) { .squad-list-block { overflow-x: auto; } }

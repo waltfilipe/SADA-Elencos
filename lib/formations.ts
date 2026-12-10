@@ -10,10 +10,15 @@ export type FormationSlot = {
   families: PositionFamily[];
 };
 
+/** Fase do jogo em que o esquema costuma aparecer (filtra as escalações). */
+export type FormationPhase = "com" | "sem";
+
 export type Formation = {
   id: string;
   label: string;
   slots: FormationSlot[];
+  /** Sem fase = esquema-base, aparece em todas as escalações. */
+  phases?: FormationPhase[];
 };
 
 const F = {
@@ -49,6 +54,7 @@ export const FORMATIONS: Formation[] = [
   {
     id: "4-4-2",
     label: "4-4-2",
+    phases: ["sem"],
     slots: [
       { id: "ld", label: "LD", x: 86, y: 72, families: F.lat },
       { id: "zag-e", label: "ZAG", x: 36, y: 74, families: F.zag },
@@ -97,6 +103,7 @@ export const FORMATIONS: Formation[] = [
   {
     id: "3-4-3",
     label: "3-4-3",
+    phases: ["com"],
     slots: [
       { id: "zag-e", label: "ZAG", x: 26, y: 74, families: F.zag },
       { id: "zag", label: "ZAG", x: 50, y: 76, families: F.zag },
@@ -113,6 +120,7 @@ export const FORMATIONS: Formation[] = [
   {
     id: "5-3-2",
     label: "5-3-2",
+    phases: ["sem"],
     slots: [
       { id: "ala-e", label: "ALA", x: 8, y: 66, families: F.wing },
       { id: "zag-e", label: "ZAG", x: 28, y: 74, families: F.zag },
@@ -124,6 +132,145 @@ export const FORMATIONS: Formation[] = [
       { id: "mc-d", label: "MC", x: 70, y: 50, families: F.mid },
       { id: "at-e", label: "AT", x: 38, y: 18, families: F.atk },
       { id: "at-d", label: "AT", x: 62, y: 18, families: F.atk },
+    ],
+  },
+  // ── Com bola ──
+  {
+    id: "3-2-5",
+    label: "3-2-5",
+    phases: ["com"],
+    slots: [
+      { id: "zag-e", label: "ZAG", x: 26, y: 74, families: F.zag },
+      { id: "zag", label: "ZAG", x: 50, y: 76, families: F.zag },
+      { id: "zag-d", label: "ZAG", x: 74, y: 74, families: F.zag },
+      { id: "vol-e", label: "VOL", x: 38, y: 56, families: F.mc },
+      { id: "vol-d", label: "VOL", x: 62, y: 56, families: F.mc },
+      { id: "pe", label: "PE", x: 10, y: 26, families: F.ex },
+      { id: "meia-e", label: "MEI", x: 31, y: 32, families: F.ex },
+      { id: "at", label: "AT", x: 50, y: 14, families: F.atk },
+      { id: "meia-d", label: "MEI", x: 69, y: 32, families: F.ex },
+      { id: "pd", label: "PD", x: 90, y: 26, families: F.ex },
+    ],
+  },
+  {
+    id: "3-1-6",
+    label: "3-1-6",
+    phases: ["com"],
+    slots: [
+      { id: "zag-e", label: "ZAG", x: 26, y: 74, families: F.zag },
+      { id: "zag", label: "ZAG", x: 50, y: 76, families: F.zag },
+      { id: "zag-d", label: "ZAG", x: 74, y: 74, families: F.zag },
+      { id: "vol", label: "VOL", x: 50, y: 58, families: F.mc },
+      { id: "ala-e", label: "ALA", x: 8, y: 32, families: F.wing },
+      { id: "meia-e", label: "MEI", x: 30, y: 36, families: F.ex },
+      { id: "meia-d", label: "MEI", x: 70, y: 36, families: F.ex },
+      { id: "ala-d", label: "ALA", x: 92, y: 32, families: F.wing },
+      { id: "at-e", label: "AT", x: 38, y: 15, families: F.atk },
+      { id: "at-d", label: "AT", x: 62, y: 15, families: F.atk },
+    ],
+  },
+  {
+    id: "4-1-5",
+    label: "4-1-5",
+    phases: ["com"],
+    slots: [
+      { id: "ld", label: "LD", x: 86, y: 72, families: F.lat },
+      { id: "zag-e", label: "ZAG", x: 36, y: 74, families: F.zag },
+      { id: "zag-d", label: "ZAG", x: 64, y: 74, families: F.zag },
+      { id: "le", label: "LE", x: 14, y: 72, families: F.lat },
+      { id: "vol", label: "VOL", x: 50, y: 56, families: F.mc },
+      { id: "pe", label: "PE", x: 10, y: 26, families: F.ex },
+      { id: "meia-e", label: "MEI", x: 31, y: 32, families: F.ex },
+      { id: "at", label: "AT", x: 50, y: 14, families: F.atk },
+      { id: "meia-d", label: "MEI", x: 69, y: 32, families: F.ex },
+      { id: "pd", label: "PD", x: 90, y: 26, families: F.ex },
+    ],
+  },
+  {
+    // 3-1-3-2 soma 9 de linha: os alas abertos completam a linha dos "3".
+    id: "3-1-3-2",
+    label: "3-1-3-2",
+    phases: ["com"],
+    slots: [
+      { id: "zag-e", label: "ZAG", x: 26, y: 74, families: F.zag },
+      { id: "zag", label: "ZAG", x: 50, y: 76, families: F.zag },
+      { id: "zag-d", label: "ZAG", x: 74, y: 74, families: F.zag },
+      { id: "vol", label: "VOL", x: 50, y: 58, families: F.mc },
+      { id: "ala-e", label: "ALA", x: 8, y: 40, families: F.wing },
+      { id: "mc-e", label: "MC", x: 32, y: 42, families: F.mid },
+      { id: "meia", label: "MEI", x: 50, y: 34, families: F.ex },
+      { id: "mc-d", label: "MC", x: 68, y: 42, families: F.mid },
+      { id: "at-e", label: "AT", x: 38, y: 15, families: F.atk },
+      { id: "at-d", label: "AT", x: 62, y: 15, families: F.atk },
+    ],
+  },
+  // ── Sem bola ──
+  {
+    id: "4-1-4-1",
+    label: "4-1-4-1",
+    phases: ["sem"],
+    slots: [
+      { id: "ld", label: "LD", x: 86, y: 72, families: F.lat },
+      { id: "zag-e", label: "ZAG", x: 36, y: 74, families: F.zag },
+      { id: "zag-d", label: "ZAG", x: 64, y: 74, families: F.zag },
+      { id: "le", label: "LE", x: 14, y: 72, families: F.lat },
+      { id: "vol", label: "VOL", x: 50, y: 60, families: F.mc },
+      { id: "md-e", label: "ME", x: 16, y: 44, families: F.wide },
+      { id: "mc-e", label: "MC", x: 38, y: 46, families: F.mid },
+      { id: "mc-d", label: "MC", x: 62, y: 46, families: F.mid },
+      { id: "md-d", label: "MD", x: 84, y: 44, families: F.wide },
+      { id: "at", label: "AT", x: 50, y: 18, families: F.atk },
+    ],
+  },
+  {
+    id: "4-4-1-1",
+    label: "4-4-1-1",
+    phases: ["sem"],
+    slots: [
+      { id: "ld", label: "LD", x: 86, y: 72, families: F.lat },
+      { id: "zag-e", label: "ZAG", x: 36, y: 74, families: F.zag },
+      { id: "zag-d", label: "ZAG", x: 64, y: 74, families: F.zag },
+      { id: "le", label: "LE", x: 14, y: 72, families: F.lat },
+      { id: "md-e", label: "ME", x: 16, y: 48, families: F.wide },
+      { id: "mc-e", label: "MC", x: 38, y: 52, families: F.mid },
+      { id: "mc-d", label: "MC", x: 62, y: 52, families: F.mid },
+      { id: "md-d", label: "MD", x: 84, y: 48, families: F.wide },
+      { id: "meia", label: "MEI", x: 50, y: 32, families: F.ex },
+      { id: "at", label: "AT", x: 50, y: 15, families: F.atk },
+    ],
+  },
+  {
+    id: "4-5-1",
+    label: "4-5-1",
+    phases: ["sem"],
+    slots: [
+      { id: "ld", label: "LD", x: 86, y: 72, families: F.lat },
+      { id: "zag-e", label: "ZAG", x: 36, y: 74, families: F.zag },
+      { id: "zag-d", label: "ZAG", x: 64, y: 74, families: F.zag },
+      { id: "le", label: "LE", x: 14, y: 72, families: F.lat },
+      { id: "md-e", label: "ME", x: 14, y: 44, families: F.wide },
+      { id: "mc-e", label: "MC", x: 34, y: 48, families: F.mid },
+      { id: "vol", label: "VOL", x: 50, y: 56, families: F.mc },
+      { id: "mc-d", label: "MC", x: 66, y: 48, families: F.mid },
+      { id: "md-d", label: "MD", x: 86, y: 44, families: F.wide },
+      { id: "at", label: "AT", x: 50, y: 17, families: F.atk },
+    ],
+  },
+  {
+    id: "5-4-1",
+    label: "5-4-1",
+    phases: ["sem"],
+    slots: [
+      { id: "ala-e", label: "ALA", x: 8, y: 66, families: F.wing },
+      { id: "zag-e", label: "ZAG", x: 28, y: 74, families: F.zag },
+      { id: "zag", label: "ZAG", x: 50, y: 76, families: F.zag },
+      { id: "zag-d", label: "ZAG", x: 72, y: 74, families: F.zag },
+      { id: "ala-d", label: "ALA", x: 92, y: 66, families: F.wing },
+      { id: "md-e", label: "ME", x: 16, y: 46, families: F.wide },
+      { id: "mc-e", label: "MC", x: 38, y: 50, families: F.mid },
+      { id: "mc-d", label: "MC", x: 62, y: 50, families: F.mid },
+      { id: "md-d", label: "MD", x: 84, y: 46, families: F.wide },
+      { id: "at", label: "AT", x: 50, y: 18, families: F.atk },
     ],
   },
 ];
