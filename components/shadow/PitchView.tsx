@@ -16,7 +16,7 @@ function PitchToken({ player }: { player: PlayerSearchRow }) {
   const initials = <span className="shadow-pitch-token-initials">{playerInitials(player.name)}</span>;
   const letter = ratingToLetterGrade(player.rating);
   return (
-    <div className="shadow-pitch-token">
+    <div className="shadow-pitch-token" data-player-id={player.player_id}>
       <span className="shadow-pitch-token-photo">
         <PlayerPhoto src={player.transfermarkt?.photo} alt="" loading="lazy" fallback={initials} />
         <span className="shadow-pitch-token-grade tabular" style={tierVars(gradeTier(letter))}>
@@ -60,6 +60,7 @@ function SlotReserves({
           <button
             type="button"
             className={`shadow-slot-reserve${selectedId === player.player_id ? " selected" : ""}`}
+            data-player-id={player.player_id}
             draggable={editable}
             onDragStart={(event) => {
               event.stopPropagation();

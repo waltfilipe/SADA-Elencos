@@ -594,17 +594,17 @@
 }
 
 .shadow-pitch-axis {
-  width: min(100%, 920px);
+  width: min(100%, 760px);
 }
 
 .shadow-pitch {
-  width: min(100%, 920px);
+  width: min(100%, 760px);
   aspect-ratio: 9 / 10;
   max-height: none;
 }
 
 .shadow-pitch-slot {
-  --disc: 66px;
+  --disc: 76px;
   --disc-top: calc(14px + 0.2rem);
   /* Âncora no centro da foto (não do bloco): a lista de reservas cresce para baixo. */
   transform: translate(-50%, calc(-1 * (var(--disc-top) + var(--disc) / 2)));
@@ -613,7 +613,7 @@
 }
 
 .shadow-pitch-slot.filled {
-  --disc: 66px;
+  --disc: 76px;
   width: 128px;
 }
 
@@ -638,6 +638,12 @@
   overflow: hidden;
   display: grid;
   place-items: center;
+}
+
+/* Retrato do TM é vertical: enquadra pelo rosto, não pelo meio do corpo. */
+.shadow-pitch-token-photo > img {
+  object-fit: cover;
+  object-position: center 12%;
 }
 
 .shadow-pitch-token-initials {
@@ -765,12 +771,12 @@
   }
 
   .shadow-pitch-slot {
-    --disc: 48px;
+    --disc: 54px;
     width: 96px;
   }
 
   .shadow-pitch-slot.filled {
-    --disc: 48px;
+    --disc: 54px;
     width: 96px;
   }
 

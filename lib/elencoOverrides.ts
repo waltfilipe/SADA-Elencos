@@ -123,3 +123,41 @@ export function remapElencoOverrides(
     playerLeague: overrides.playerLeague,
   };
 }
+
+/**
+ * Escalação consistente: cada atleta aparece uma única vez — titular OU
+ * reserva, numa vaga só. `identity` junta as linhas da mesma pessoa (o atleta
+ * compilado tem um id por competição; overrides antigos gravaram ids de
+ * estadual) e `canonical` escolhe o id que fica gravado. O titular vence a
+ * reserva; entre duplicatas, vale a primeira vaga.
+ */
+export function cleanLineup(
+  assignments: Record<string, string | null>,
+  reservesBySlot: Record<string, string[]>,
+  identity: (id: string) => string,
+  canonical: (id: string) => string = (id) => id,
+): { assignments: Record<string, string | null>; reservesBySlot: Record<string, string[]> } {
+  const seen = new Set<string>();
+  const nextAssignments: Record<string, string | null> = {};
+  for (const [slotId, id] of Object.entries(assignments)) {
+    const key = id ? identity(id) : null;
+    if (!id || !key || seen.has(key)) {
+      nextAssignments[slotId] = null;
+      continue;
+    }
+    seen.add(key);
+    nextAssignments[slotId] = canonical(id);
+  }
+  const nextReserves: Record<string, string[]> = {};
+  for (const [slotId, ids] of Object.entries(reservesBySlot)) {
+    const kept: string[] = [];
+    for (const id of ids) {
+      const key = identity(id);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      kept.push(canonical(id));
+    }
+    if (kept.length) nextReserves[slotId] = kept;
+  }
+  return { assignments: nextAssignments, reservesBySlot: nextReserves };
+}

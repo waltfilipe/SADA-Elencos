@@ -22,6 +22,7 @@ import { FORMATIONS, fieldSlots, formationById, type FormationSlot } from "@/lib
 import {
   clearElencoOverrides,
   elencoOverrideKey,
+  cleanLineup,
   loadElencoOverrides,
   loadLegacyElencoOverrides,
   remapElencoOverrides,
@@ -243,6 +244,29 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
   );
   const lookupById = isPrevios ? elencoById : playersById;
 
+  // Identidade do atleta na escalação: no Elenco a linha compilada (todas as
+  // competições do ano resolvem para o mesmo player_id); nos Prévios, o id de
+  // atleta. Comparar por ela impede o mesmo jogador em duas vagas.
+  const identityOf = useCallback(
+    (id: string) => {
+      const row = lookupById.get(id);
+      if (!row) return id;
+      return isPrevios ? athleteRowKey(row) : row.player_id;
+    },
+    [lookupById, isPrevios],
+  );
+  const canonicalId = useCallback(
+    (id: string) => (isPrevios ? id : (lookupById.get(id)?.player_id ?? id)),
+    [lookupById, isPrevios],
+  );
+  const elencoClean = useMemo(
+    () =>
+      elencoOverride
+        ? cleanLineup(elencoOverride.assignments, elencoOverride.reservesBySlot ?? {}, identityOf, canonicalId)
+        : null,
+    [elencoOverride, identityOf, canonicalId],
+  );
+
   // Um clube por nome: entrada da competição nacional sempre; estadual só
   // para quem não disputa A/B/C (Série D também conta como "só estadual").
   const indexOptions = useMemo<ClubOption[]>(
@@ -414,10 +438,10 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
     if (!state || !picker) return [];
     const elencoPicking = mode === "elenco";
     const assignments = elencoPicking
-      ? { ...(elencoOverride?.assignments ?? clubLineup?.assignments ?? {}) }
+      ? { ...(elencoClean?.assignments ?? clubLineup?.assignments ?? {}) }
       : boardAssignments(state, board);
     const reservesOn = elencoPicking
-      ? new Set(Object.values(elencoOverride?.reservesBySlot ?? clubLineup?.reservesBySlot ?? {}).flat())
+      ? new Set(Object.values(elencoClean?.reservesBySlot ?? clubLineup?.reservesBySlot ?? {}).flat())
       : new Set(boardSquad(state, board));
     // Slot ocupado também mostra candidatos — "Substituir" joga o titular
     // atual para a reserva (elencoAssign já trata o deslocamento).
@@ -454,7 +478,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       })
       .sort((a, b) => familyRank(a) - familyRank(b) || b.rating - a.rating);
     return searching ? matches.slice(0, 120) : matches;
-  }, [pickerPool, visibleClubPlayers, elencoPool, state, picker, slotQuery, board, mode, elencoOverride, clubLineup, lookupById, searching, isPrevios]);
+  }, [pickerPool, visibleClubPlayers, elencoPool, state, picker, slotQuery, board, mode, elencoClean, clubLineup, lookupById, searching, isPrevios]);
 
   if (!ready || !state) {
     return (
@@ -476,8 +500,8 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
   const slottedReserveIds = new Set(Object.values(reservesBySlot).flat());
   const looseReserveIds = benchIds.filter((id) => !slottedReserveIds.has(id));
   const emptyAssignments = Object.fromEntries(fieldSlots(formation).map((slot) => [slot.id, null]));
-  const elencoBaseAssignments = elencoOverride?.assignments ?? clubLineup?.assignments ?? emptyAssignments;
-  const elencoBaseReserves = elencoOverride?.reservesBySlot ?? clubLineup?.reservesBySlot ?? {};
+  const elencoBaseAssignments = elencoClean?.assignments ?? clubLineup?.assignments ?? emptyAssignments;
+  const elencoBaseReserves = elencoClean?.reservesBySlot ?? clubLineup?.reservesBySlot ?? {};
   const viewAssignments =
     mode === "elenco"
       ? Object.fromEntries(
@@ -567,12 +591,21 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
   const applyElencoOverride = (produce: (current: ElencoOverrides) => ElencoOverrides) => {
     if (!overrideKey) return;
     setElencoOverride((current) => {
-      const base = current ?? {
+      const raw = current ?? {
         formationId: state.formationId,
         assignments: clubLineup?.assignments ?? emptyAssignments,
         reservesBySlot: clubLineup?.reservesBySlot ?? {},
       };
-      const next = { ...produce(base), formationId: state.formationId };
+      const base = {
+        ...raw,
+        ...cleanLineup(raw.assignments, raw.reservesBySlot ?? {}, identityOf, canonicalId),
+      };
+      const produced = produce(base);
+      const next: ElencoOverrides = {
+        ...produced,
+        ...cleanLineup(produced.assignments, produced.reservesBySlot ?? {}, identityOf, canonicalId),
+        formationId: state.formationId,
+      };
       // Liga de cada atleta escalado — sem ela, a linha de outra competição
       // fica sem resolução ao recarregar e o atleta "some" do campo.
       const ids = [
@@ -615,70 +648,80 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
     });
   };
 
+  const sameAthlete = (a: string | null | undefined, b: string) => Boolean(a) && identityOf(a!) === identityOf(b);
+
   const stripFromReserves = (reserves: Record<string, string[]>, playerId: string) => {
     const next: Record<string, string[]> = {};
     for (const [slotId, ids] of Object.entries(reserves)) {
-      const kept = ids.filter((id) => id !== playerId);
+      const kept = ids.filter((id) => !sameAthlete(id, playerId));
       if (kept.length) next[slotId] = kept;
     }
     return next;
   };
 
-  // Espelha dropPlayerOnSlot: slot↔slot troca, banco→slot desloca o titular
-  // para a reserva daquela posição. O limpar volta o atleta ao banco.
+  const clearFromSlots = (assignments: Record<string, string | null>, playerId: string, except?: string) => {
+    for (const key of Object.keys(assignments)) {
+      if (key !== except && sameAthlete(assignments[key], playerId)) assignments[key] = null;
+    }
+  };
+
+  // Espelha dropPlayerOnSlot: slot↔slot troca; reserva/lista→slot desloca o
+  // titular para a reserva daquela posição.
   const elencoDrop = (sourceSlotId: string | null, targetSlotId: string, playerId: string) => {
     applyElencoOverride((current) => {
       const assignments = { ...current.assignments };
       const reservesBySlot = stripFromReserves(current.reservesBySlot, playerId);
       const occupant = assignments[targetSlotId] ?? null;
-      if (sourceSlotId) {
-        for (const key of Object.keys(assignments)) {
-          if (key !== targetSlotId && assignments[key] === playerId) assignments[key] = null;
-        }
-        assignments[sourceSlotId] = occupant && occupant !== playerId ? occupant : null;
-        assignments[targetSlotId] = playerId;
-      } else {
-        for (const key of Object.keys(assignments)) {
-          if (assignments[key] === playerId) assignments[key] = null;
-        }
-        assignments[targetSlotId] = playerId;
-        if (occupant && occupant !== playerId) {
-          reservesBySlot[targetSlotId] = [...(reservesBySlot[targetSlotId] ?? []), occupant];
-        }
+      const occupantIsSelf = sameAthlete(occupant, playerId);
+      // Origem só vale se o atleta ainda estiver nela (arrasto "velho" vira banco→slot).
+      const fromSlot = sourceSlotId && sameAthlete(assignments[sourceSlotId], playerId) ? sourceSlotId : null;
+      clearFromSlots(assignments, playerId);
+      if (fromSlot && fromSlot !== targetSlotId) {
+        assignments[fromSlot] = occupant && !occupantIsSelf ? occupant : null;
+      } else if (occupant && !occupantIsSelf) {
+        reservesBySlot[targetSlotId] = [...(reservesBySlot[targetSlotId] ?? []), occupant];
       }
+      assignments[targetSlotId] = playerId;
       return { assignments, reservesBySlot };
     });
   };
 
+  /** Titular na vaga (null = tirar). Quem sai vai para a reserva da posição. */
   const elencoAssign = (slotId: string, playerId: string | null) => {
     applyElencoOverride((current) => {
       const assignments = { ...current.assignments };
-      const reservesBySlot = { ...current.reservesBySlot };
+      let reservesBySlot = { ...current.reservesBySlot };
       const cleared = assignments[slotId] ?? null;
-      assignments[slotId] = playerId;
-      let reserves = reservesBySlot;
-      if (cleared && cleared !== playerId) {
-        reserves = { ...reserves, [slotId]: [...(reserves[slotId] ?? []), cleared] };
-      }
       if (playerId) {
-        for (const key of Object.keys(assignments)) {
-          if (key !== slotId && assignments[key] === playerId) assignments[key] = null;
-        }
-        reserves = stripFromReserves(reserves, playerId);
+        clearFromSlots(assignments, playerId);
+        reservesBySlot = stripFromReserves(reservesBySlot, playerId);
       }
-      return { assignments, reservesBySlot: reserves };
+      assignments[slotId] = playerId;
+      if (cleared && !(playerId && sameAthlete(cleared, playerId))) {
+        reservesBySlot = stripFromReserves(reservesBySlot, cleared);
+        reservesBySlot[slotId] = [...(reservesBySlot[slotId] ?? []), cleared];
+      }
+      return { assignments, reservesBySlot };
     });
   };
 
   const elencoReserveAdd = (slotId: string, playerId: string) => {
     applyElencoOverride((current) => {
       const assignments = { ...current.assignments };
-      for (const key of Object.keys(assignments)) {
-        if (assignments[key] === playerId) assignments[key] = null;
-      }
+      clearFromSlots(assignments, playerId);
       const reservesBySlot = stripFromReserves(current.reservesBySlot, playerId);
       reservesBySlot[slotId] = [...(reservesBySlot[slotId] ?? []), playerId];
       return { assignments, reservesBySlot };
+    });
+  };
+
+  /** Excluir do elenco: sai do campo e das reservas (fica gravado no rascunho). */
+  const elencoExclude = (playerId: string) => {
+    setElencoHidden((prev) => new Set(prev).add(playerId));
+    applyElencoOverride((current) => {
+      const assignments = { ...current.assignments };
+      clearFromSlots(assignments, playerId);
+      return { assignments, reservesBySlot: stripFromReserves(current.reservesBySlot, playerId) };
     });
   };
 
@@ -1160,7 +1203,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                           className="shadow-slot-picker-remove-item"
                           onClick={() => {
                             if (mode === "elenco") {
-                              setElencoHidden((prev) => new Set(prev).add(player.player_id));
+                              elencoExclude(player.player_id);
                             } else {
                               removeFromSquad(player.player_id, board);
                             }
@@ -1333,7 +1376,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                             onRemove={
                               editable
                                 ? mode === "elenco"
-                                  ? () => setElencoHidden((prev) => new Set(prev).add(player.player_id))
+                                  ? () => elencoExclude(player.player_id)
                                   : () => removeFromSquad(player.player_id, board)
                                 : undefined
                             }
