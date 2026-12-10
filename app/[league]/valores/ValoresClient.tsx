@@ -77,14 +77,153 @@ function sortValue(player: ValorPlayer, key: SortKey): string | number {
   }
 }
 
-/** Fatores multiplicativos vs o atleta médio da base (×1 = neutro). */
-function factorChips(player: ValorPlayer): { label: string; value: number }[] {
-  return VALOR_GROUPS.map((group) => ({
+const SIDE_SHORT: Record<ValorSide, string> = {
+  acima: "Acima",
+  neutro: "Em linha",
+  abaixo: "Abaixo",
+  sem_tm: "Sem TM",
+};
+
+/** Multiplicador em linguagem simples: +66% / −40% / ×2,4. */
+function effectLabel(multiplier: number): string {
+  if (multiplier >= 2) return `×${multiplier.toFixed(1).replace(".", ",")}`;
+  const pct = Math.round((multiplier - 1) * 100);
+  return pct >= 0 ? `+${pct}%` : `−${Math.abs(pct)}%`;
+}
+
+const MAX_BAR_LOG = Math.log(3);
+
+function marketVerdict(player: ValorPlayer): string {
+  if (player.marketValueEur == null || player.ratio == null) {
+    return "Sem valor no Transfermarkt — o Valor SADA serve de referência de mercado.";
+  }
+  const ratio = player.ratio.toFixed(1).replace(".", ",");
+  if (player.side === "acima") {
+    return `O modelo vê ${ratio}× o valor TM: o perfil e a produção valem mais do que o mercado registra — possível barganha.`;
+  }
+  if (player.side === "abaixo") {
+    return `O TM vale ${(1 / player.ratio).toFixed(1).replace(".", ",")}× o modelo: o preço carrega reputação, potencial ou contexto que os dados não captam.`;
+  }
+  return `Valor TM dentro da faixa esperada (${ratio}× do modelo): o preço condiz com o perfil.`;
+}
+
+/** Explicação do valor: atleta médio da base → efeito de cada grupo → Valor SADA. */
+function ValorExplain({ player, baseValue }: { player: ValorPlayer; baseValue: number }) {
+  const steps = VALOR_GROUPS.map((group) => ({
+    group,
     label: VALOR_GROUP_LABEL[group],
-    value: Math.exp(player.factors[group]),
-  }))
-    .filter((chip) => Math.abs(chip.value - 1) > 0.03)
-    .sort((a, b) => Math.abs(Math.log(b.value)) - Math.abs(Math.log(a.value)));
+    reason: player.reasons[group],
+    log: player.factors[group],
+  })).sort((a, b) => Math.abs(b.log) - Math.abs(a.log));
+  const major = steps.filter((step) => Math.abs(step.log) >= Math.log(1.03));
+  const minor = steps.filter((step) => Math.abs(step.log) < Math.log(1.03));
+  const minorLog = minor.reduce((sum, step) => sum + step.log, 0);
+  let running = baseValue;
+
+  return (
+    <div className="valores-explain">
+      <section className="valores-explain-main">
+        <header className="valores-explain-head">
+          <h4>
+            Por que <strong>{formatEur(player.sadaValue)}</strong>?
+          </h4>
+          <p>
+            Partimos do atleta médio da base e aplicamos o efeito de cada característica, da mais
+            forte para a mais fraca.
+          </p>
+        </header>
+        <ol className="valores-steps">
+          <li className="valores-step valores-step-start">
+            <span className="valores-step-label">Atleta médio da base</span>
+            <span className="valores-step-reason">ponto de partida do modelo</span>
+            <span className="valores-step-bar" aria-hidden />
+            <span className="valores-step-effect" />
+            <span className="valores-step-total">{formatEur(baseValue)}</span>
+          </li>
+          {major.map((step) => {
+            running *= Math.exp(step.log);
+            const width = Math.min(1, Math.abs(step.log) / MAX_BAR_LOG) * 50;
+            const up = step.log > 0;
+            return (
+              <li key={step.group} className={`valores-step ${up ? "up" : "down"}`}>
+                <span className="valores-step-label">{step.label}</span>
+                <span className="valores-step-reason">{step.reason}</span>
+                <span className="valores-step-bar" aria-hidden>
+                  <i style={up ? { left: "50%", width: `${width}%` } : { right: "50%", width: `${width}%` }} />
+                </span>
+                <span className="valores-step-effect">{effectLabel(Math.exp(step.log))}</span>
+                <span className="valores-step-total">{formatEur(running)}</span>
+              </li>
+            );
+          })}
+          {minor.length ? (
+            <li className="valores-step valores-step-minor">
+              <span className="valores-step-label">Outros</span>
+              <span className="valores-step-reason">
+                {minor.map((step) => step.label).join(", ")} — efeito pequeno
+              </span>
+              <span className="valores-step-bar" aria-hidden />
+              <span className="valores-step-effect">{effectLabel(Math.exp(minorLog))}</span>
+              <span className="valores-step-total">{formatEur((running *= Math.exp(minorLog)))}</span>
+            </li>
+          ) : null}
+          <li className="valores-step valores-step-end">
+            <span className="valores-step-label">Valor SADA</span>
+            <span className="valores-step-reason">
+              80% dos atletas parecidos ficam entre {formatEur(player.sadaLow)} e{" "}
+              {formatEur(player.sadaHigh)}
+            </span>
+            <span className="valores-step-bar" aria-hidden />
+            <span className="valores-step-effect" />
+            <span className="valores-step-total">{formatEur(player.sadaValue)}</span>
+          </li>
+        </ol>
+      </section>
+
+      <aside className="valores-explain-side">
+        <div className={`valores-market valores-market-${player.side}`}>
+          <span className="valores-market-title">Mercado</span>
+          <div className="valores-market-values">
+            <div>
+              <small>Transfermarkt</small>
+              <strong>{formatEur(player.marketValueEur)}</strong>
+            </div>
+            <div>
+              <small>SADA</small>
+              <strong>{formatEur(player.sadaValue)}</strong>
+            </div>
+          </div>
+          <p>{marketVerdict(player)}</p>
+        </div>
+        <dl className="valores-facts">
+          <div>
+            <dt>Ano</dt>
+            <dd>
+              {player.competitions
+                .map((c) => `${LEAGUE_NAME.get(c.league) ?? c.league} ${minutesK(c.minutes)}`)
+                .join(" + ")}
+            </dd>
+          </div>
+          <div>
+            <dt>Contrato</dt>
+            <dd>{player.contractUntil ? `até ${player.contractUntil}` : "não registrado"}</dd>
+          </div>
+          {player.loanOwner ? (
+            <div>
+              <dt>Empréstimo</dt>
+              <dd>do {player.loanOwner}</dd>
+            </div>
+          ) : null}
+          {player.resaleScore != null ? (
+            <div>
+              <dt>Revenda</dt>
+              <dd>{player.resaleScore}% de chance de salto na próxima temporada</dd>
+            </div>
+          ) : null}
+        </dl>
+      </aside>
+    </div>
+  );
 }
 
 function minutesK(minutes: number): string {
@@ -286,7 +425,7 @@ export function ValoresClient({
             <thead>
               <tr>
                 {th("name", "Atleta", false)}
-                {th("position", "Posição · Perfil", false)}
+                {th("position", "Posição", false)}
                 {th("age", "Idade")}
                 {th("rating", "Rating")}
                 {th("minutes", "Min")}
@@ -335,7 +474,7 @@ export function ValoresClient({
                     <td>
                       <span className="valores-pos">
                         {p.position}
-                        {p.profile ? <em> · {p.profile}</em> : null}
+                        {p.profile ? <em>{p.profile}</em> : null}
                       </span>
                     </td>
                     <td className="num">{p.age ?? "—"}</td>
@@ -377,7 +516,7 @@ export function ValoresClient({
                           ? `▲ ${p.ratio.toFixed(1)}×`
                           : p.side === "abaixo" && p.ratio != null
                             ? `▼ ${(1 / p.ratio).toFixed(1)}×`
-                            : SIDE_META[p.side].label}
+                            : SIDE_SHORT[p.side]}
                       </span>
                     </td>
                     <td className="num">
@@ -396,36 +535,7 @@ export function ValoresClient({
                   isOpen ? (
                     <tr key={`${p.playerId}-detail`} className="valores-detail-row">
                       <td colSpan={11}>
-                        <div className="valores-detail">
-                          <div className="valores-factors" title="Efeito de cada grupo vs o atleta médio da base">
-                            {factorChips(p).map((chip) => (
-                              <span
-                                key={chip.label}
-                                className={`valores-chip ${chip.value > 1 ? "up" : "down"}`}
-                              >
-                                {chip.label} ×{chip.value.toFixed(2).replace(".", ",")}
-                              </span>
-                            ))}
-                          </div>
-                          <div className="valores-detail-meta">
-                            {p.capsTeam && p.caps != null && p.caps > 0 ? (
-                              <span>Seleção {p.capsTeam} · {p.caps} jogos</span>
-                            ) : null}
-                            {p.exAbroad ? <span>Veio do exterior ({p.exAbroad})</span> : null}
-                            {p.competitions.length > 1 ? (
-                              <span>
-                                Ano compilado:{" "}
-                                {p.competitions
-                                  .map((c) => `${LEAGUE_NAME.get(c.league) ?? c.league} ${minutesK(c.minutes)}`)
-                                  .join(" + ")}
-                              </span>
-                            ) : null}
-                            {p.division ? null : <span>Clube sem divisão nacional</span>}
-                            {p.serieAMinutes > 0 ? <span>Série A 2022–25: {minutesK(p.serieAMinutes)} min</span> : null}
-                            {p.loanOwner ? <span>Emprestado pelo {p.loanOwner}</span> : null}
-                            <span>{p.contractUntil ? `Contrato até ${p.contractUntil}` : "Contrato não registrado"}</span>
-                          </div>
-                        </div>
+                        <ValorExplain player={p} baseValue={summary.baseValue} />
                       </td>
                     </tr>
                   ) : null,

@@ -111,6 +111,8 @@ export type ValorPlayer = {
    */
   resaleScore: number | null;
   factors: ValorFactors;
+  /** O que o atleta tem em cada grupo (texto curto que explica o fator). */
+  reasons: Record<ValorGroup, string>;
 };
 
 export type ResaleModel = {
@@ -127,6 +129,8 @@ export type ValorSummary = {
   acima: number;
   abaixo: number;
   medianSada: number;
+  /** Valor do atleta médio da base de treino — ponto de partida da explicação. */
+  baseValue: number;
 };
 
 /** Formata valor em € estilo TM: 38M€ / 400mil€ / 50mil€. */

@@ -3,7 +3,7 @@ import "server-only";
 import fs from "fs";
 import path from "path";
 import { getPlayers, getSearchRows, getStandings } from "./data.server";
-import { LEAGUES, type LeagueId } from "./leagues";
+import { LEAGUES, getLeague, type LeagueId } from "./leagues";
 import { clubRegion, normClub } from "./clubGeo.server";
 import { compileAthleteRows, compiledIndex, type CompiledRow } from "./athleteCompile";
 import {
@@ -117,10 +117,10 @@ const clamp = (value: number, lo: number, hi: number) => Math.min(hi, Math.max(l
 /* Atletas do ano                                                      */
 /* ------------------------------------------------------------------ */
 
-let athletesCache: { list: Athlete[]; index: Map<string, Athlete> } | null = null;
+let athletesCache: { list: Athlete[]; index: Map<string, Athlete>; sharedTm: Set<string> } | null = null;
 
 /** Todas as competições do ano compiladas por atleta (mesma regra do Elenco). */
-function athletes(): { list: Athlete[]; index: Map<string, Athlete> } {
+function athletes(): { list: Athlete[]; index: Map<string, Athlete>; sharedTm: Set<string> } {
   if (!athletesCache) {
     const rows: SourceRow[] = [];
     for (const league of LEAGUES) {
@@ -131,9 +131,30 @@ function athletes(): { list: Athlete[]; index: Map<string, Athlete> } {
       }
     }
     const list = compileAthleteRows(rows);
-    athletesCache = { list, index: compiledIndex(list) };
+    const tmCount = new Map<string, number>();
+    for (const athlete of list) {
+      const id = athlete.transfermarkt?.id;
+      if (id) tmCount.set(id, (tmCount.get(id) ?? 0) + 1);
+    }
+    const sharedTm = new Set([...tmCount].filter(([, count]) => count > 1).map(([id]) => id));
+    athletesCache = { list, index: compiledIndex(list), sharedTm };
   }
   return athletesCache;
+}
+
+/**
+ * Bloco TM confiável do atleta. Se o mesmo id TM caiu em dois atletas
+ * diferentes (match errado no pipeline), só fica com quem joga no clube que o
+ * TM registra — valor, contrato e seleção do outro seriam de outra pessoa.
+ */
+function trustedTm(athlete: Athlete): PlayerSummary["transfermarkt"] {
+  const tm = athlete.transfermarkt ?? null;
+  if (!tm?.id || !athletes().sharedTm.has(tm.id)) return tm;
+  const clubs = [tm.club, tm.on_loan_from].filter((c): c is string => Boolean(c)).map(normClub);
+  const own = normClub(athlete.club);
+  return clubs.some((club) => club === own || (club.length >= 6 && (club.startsWith(own) || own.startsWith(club))))
+    ? tm
+    : null;
 }
 
 let clubDivisionCache: Map<string, LeagueId> | null = null;
@@ -187,14 +208,17 @@ function serieAHistory(athleteId: string | null | undefined, tmId: string | null
   );
 }
 
-/** Posição final na tabela (0–1, 1 = lanterna) da temporada atual ou da anterior. */
-function tablePosition(club: string, division: LeagueId | null): number | null {
+/** Posição final na tabela da temporada atual (ou da anterior). */
+function tablePosition(
+  club: string,
+  division: LeagueId | null,
+): { rank: number; size: number; season: string } | null {
   if (!division) return null;
   const norm = normClub(club);
-  for (const season of [undefined, "2025"]) {
+  for (const season of ["2026", "2025"]) {
     const table = getStandings(division, season);
     const index = table.findIndex((name) => normClub(name) === norm);
-    if (index >= 0) return (index + 1) / table.length;
+    if (index >= 0) return { rank: index + 1, size: table.length, season };
   }
   return null;
 }
@@ -205,6 +229,8 @@ function tablePosition(club: string, division: LeagueId | null): number | null {
 
 type AthleteContext = {
   division: LeagueId | null;
+  /** Clube da competição que define a divisão (tabela e G12 vêm dele). */
+  club: string;
   age: number | null;
   contractYears: number | null;
   caps: number | null;
@@ -216,26 +242,38 @@ type AthleteContext = {
 };
 
 function athleteContext(athlete: Athlete): AthleteContext {
-  const tm = athlete.transfermarkt ?? null;
+  const tm = trustedTm(athlete);
   const profile = tm?.id ? tmProfiles()[tm.id] : undefined;
   const competitions = athlete.compiledFrom?.length
     ? athlete.compiledFrom.map((source) => ({ league: source.league, minutes: source.minutes }))
     : [{ league: athlete.sourceLeague, minutes: athlete.minutes }];
-  const division = NATIONAL.includes(athlete.sourceLeague)
-    ? athlete.sourceLeague
-    : clubDivision(athlete.club);
+  // Divisão: a mais alta em que o atleta jogou de fato (>=300 min ou 20% dos
+  // minutos nacionais); poucos minutos numa série acima não mudam a régua.
+  const sources = athlete.compiledFrom?.length
+    ? athlete.compiledFrom.map((source) => ({ league: source.league, club: source.club, minutes: source.minutes }))
+    : [{ league: athlete.sourceLeague, club: athlete.club, minutes: athlete.minutes }];
+  const national = sources
+    .filter((source) => NATIONAL.includes(source.league))
+    .sort((a, b) => DIVISION_LEVEL[a.league] - DIVISION_LEVEL[b.league]);
+  const nationalMinutes = national.reduce((sum, source) => sum + source.minutes, 0);
+  const main =
+    national.find((source) => source.minutes >= Math.min(300, 0.2 * nationalMinutes)) ??
+    [...national].sort((a, b) => b.minutes - a.minutes)[0];
+  const club = main?.club ?? athlete.club;
+  const division = main?.league ?? clubDivision(athlete.club);
   const from = profile?.move?.from_club ?? null;
   const region = from ? clubRegion(from) : null;
   const owner = tm?.on_loan_from ?? null;
   return {
     division,
+    club,
     age: athlete.birth_year ? REF_YEAR - athlete.birth_year : null,
     contractYears: contractYears(tm?.contract_until ?? null),
     caps: profile?.caps ?? null,
     capsTeam: profile?.caps_team ?? null,
     abroad: from && region !== "brasil" ? { club: from, europe: region === "europa" } : null,
     history: serieAHistory(athlete.athlete_id, tm?.id),
-    loanOwner: owner && isG12(owner) && !isG12(athlete.club) ? owner : null,
+    loanOwner: owner && isG12(owner) && !isG12(club) ? owner : null,
     competitions,
   };
 }
@@ -280,9 +318,10 @@ export function valorFeatures(athlete: Athlete, ctx: AthleteContext = athleteCon
   f["reput:veio_exterior"] = ctx.abroad && !ctx.abroad.europe ? 1 : 0;
   f["reput:estrangeiro"] = athlete.nationality && athlete.nationality !== "Brazil" ? 1 : 0;
 
-  f["clube:g12"] = isG12(athlete.club) ? 1 : 0;
+  f["clube:g12"] = isG12(ctx.club) ? 1 : 0;
   f["clube:dono_g12"] = ctx.loanOwner ? 1 : 0;
-  f["clube:tabela"] = tablePosition(athlete.club, ctx.division) ?? 0.6;
+  const table = tablePosition(ctx.club, ctx.division);
+  f["clube:tabela"] = table ? table.rank / table.size : 0.6;
 
   f["carreira:ln_min_a_recente"] = Math.log1p(ctx.history.recent);
   f["carreira:ln_min_a_total"] = Math.log1p(ctx.history.total);
@@ -293,12 +332,12 @@ export function valorFeatures(athlete: Athlete, ctx: AthleteContext = athleteCon
 export function valorFeatureRows() {
   return athletes().list.map((athlete) => ({
     playerId: athlete.player_id,
-    tmId: athlete.transfermarkt?.id ?? null,
+    tmId: trustedTm(athlete)?.id ?? null,
     name: athlete.name,
     club: athlete.club,
     minutes: athlete.minutes,
     family: athlete.position_family ?? null,
-    marketValueEur: athlete.transfermarkt?.market_value_eur ?? null,
+    marketValueEur: trustedTm(athlete)?.market_value_eur ?? null,
     features: valorFeatures(athlete),
   }));
 }
@@ -306,6 +345,77 @@ export function valorFeatureRows() {
 /* ------------------------------------------------------------------ */
 /* Valoração                                                           */
 /* ------------------------------------------------------------------ */
+
+const numberPt = new Intl.NumberFormat("pt-BR");
+const leagueName = (id: LeagueId | null) => (id ? (getLeague(id)?.name ?? id) : "sem divisão nacional");
+
+/** Texto curto do que o atleta tem em cada grupo — acompanha o fator na explicação. */
+function valorReasons(
+  athlete: Athlete,
+  ctx: AthleteContext,
+  features: Record<string, number>,
+): Record<ValorGroup, string> {
+  const join = (parts: (string | null | false | undefined)[], empty: string) =>
+    parts.filter(Boolean).join(" · ") || empty;
+  const estadualShare = Math.round((features["min:frac_estadual"] ?? 0) * 100);
+  const table = tablePosition(ctx.club, ctx.division);
+  const years = ctx.contractYears;
+  const nationality = athlete.nationality && athlete.nationality !== "Brazil" ? athlete.nationality : null;
+  const ownLeague = ctx.competitions.some((c) => NATIONAL.includes(c.league));
+  return {
+    liga: ctx.division
+      ? ownLeague
+        ? leagueName(ctx.division)
+        : `Clube na ${leagueName(ctx.division)}`
+      : "Clube sem divisão nacional",
+    nota: `Nota ${athlete.rating.toFixed(1).replace(".", ",")} · ${(features["nota:ga90"] ?? 0)
+      .toFixed(2)
+      .replace(".", ",")} G+A por 90`,
+    idade:
+      ctx.age == null
+        ? "Idade não registrada"
+        : `${ctx.age} anos${ctx.age < 26 && ctx.division !== "serie-a" ? " · jovem fora da Série A" : ""}`,
+    min: join(
+      [
+        `${numberPt.format(athlete.minutes)} min no ano`,
+        estadualShare >= 15 && `${estadualShare}% em estaduais`,
+      ],
+      "",
+    ),
+    pos: athlete.position,
+    perfil: athlete.profile || "Perfil não definido",
+    contrato:
+      years == null
+        ? "Contrato não registrado no TM"
+        : join(
+            [
+              years < 1 ? "Menos de 1 ano restante" : `${years.toFixed(1).replace(".", ",")} anos restantes`,
+              athlete.minutes < 900 && "pouco tempo de jogo reduz o peso",
+            ],
+            "",
+          ),
+    carreira:
+      ctx.history.total > 0
+        ? `${numberPt.format(ctx.history.total)} min de Série A em 2022–25`
+        : "Sem minutos de Série A em 2022–25",
+    reput: join(
+      [
+        ctx.caps ? `${ctx.caps} jogos por ${ctx.capsTeam ?? "seleção"}` : null,
+        ctx.abroad && `veio do ${ctx.abroad.club}`,
+        nationality && `estrangeiro (${nationality})`,
+      ],
+      "Sem seleção nem passagem pelo exterior",
+    ),
+    clube: join(
+      [
+        isG12(ctx.club) && `${ctx.club} é G12`,
+        ctx.loanOwner && `emprestado pelo ${ctx.loanOwner}`,
+        table && `${table.rank}º de ${table.size} na tabela ${table.season}`,
+      ],
+      "Fora do G12, sem posição na tabela",
+    ),
+  };
+}
 
 function groupOf(feature: string): ValorGroup {
   return feature.slice(0, feature.indexOf(":")) as ValorGroup;
@@ -342,7 +452,7 @@ function valueAthlete(athlete: Athlete): AthleteValue {
     if (group in factors) factors[group] += coef * (x - (model?.mean[name] ?? 0));
   }
   const sada = model ? Math.exp(logValue) : 0;
-  const tm = athlete.transfermarkt ?? null;
+  const tm = trustedTm(athlete);
   const market = tm?.market_value_eur ?? null;
   const { side, ratio } = sideFor(sada, market);
 
@@ -373,6 +483,7 @@ function valueAthlete(athlete: Athlete): AthleteValue {
     ratio,
     side,
     factors,
+    reasons: valorReasons(athlete, ctx, features),
   };
   athleteValueCache.set(athlete, value);
   return value;
@@ -407,6 +518,15 @@ function resaleScore(player: PlayerSummary, league: LeagueId, age: number | null
   return Math.round((1 / (1 + Math.exp(-z))) * 100);
 }
 
+/** Valor do atleta médio da base: exp(intercepto + Σ coef·média). */
+function baseValue(): number {
+  const model = valorModel();
+  if (!model) return 0;
+  let z = model.intercept;
+  for (const [name, coef] of Object.entries(model.coef)) z += coef * (model.mean[name] ?? 0);
+  return Math.exp(z);
+}
+
 const valoresCache = new Map<string, { players: ValorPlayer[]; summary: ValorSummary }>();
 
 /** Atletas que jogaram a liga no ano — cada um com o valor do atleta (ano inteiro). */
@@ -438,6 +558,7 @@ export function getValores(league: LeagueId): { players: ValorPlayer[]; summary:
     acima: players.filter((p) => p.side === "acima").length,
     abaixo: players.filter((p) => p.side === "abaixo").length,
     medianSada: sorted.length ? sorted[Math.floor(sorted.length / 2)].sadaValue : 0,
+    baseValue: baseValue(),
   };
 
   const result = { players, summary };

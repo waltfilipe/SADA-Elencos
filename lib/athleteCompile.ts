@@ -106,7 +106,19 @@ function compiledProfile(
  * ano inteiro.
  */
 export function compileAthleteRows<T extends Row>(rows: T[]): CompiledRow<T>[] {
+  // Union-find com restrição: cada linha é um nó `#i` que se liga às suas
+  // chaves de identidade. Um conjunto guarda a faixa de anos de nascimento das
+  // linhas que já contém; a junção é recusada se a faixa passar de 1 ano. Assim
+  // um athlete_id ou id TM trocado no pipeline (ex.: Lucas Santos 1993 com o id
+  // do Paulinho 1997) não encadeia duas pessoas.
   const parent = new Map<string, string>();
+  const years = new Map<string, [number, number] | null>();
+  const node = (key: string, year: number | null = null) => {
+    if (!parent.has(key)) {
+      parent.set(key, key);
+      years.set(key, year ? [year, year] : null);
+    }
+  };
   const find = (key: string): string => {
     let root = key;
     while (parent.get(root) !== root) root = parent.get(root)!;
@@ -118,21 +130,33 @@ export function compileAthleteRows<T extends Row>(rows: T[]): CompiledRow<T>[] {
     }
     return root;
   };
-  const union = (a: string, b: string) => {
+  const union = (a: string, b: string): void => {
     const ra = find(a);
     const rb = find(b);
-    if (ra !== rb) parent.set(ra, rb);
+    if (ra === rb) return;
+    const ya = years.get(ra) ?? null;
+    const yb = years.get(rb) ?? null;
+    let merged: [number, number] | null = ya ?? yb;
+    if (ya && yb) {
+      merged = [Math.min(ya[0], yb[0]), Math.max(ya[1], yb[1])];
+      if (merged[1] - merged[0] > 1) return;
+    }
+    parent.set(ra, rb);
+    years.set(rb, merged);
   };
 
-  const rowKeys = rows.map((row) => identityKeys(row));
-  for (const keys of rowKeys) {
-    for (const key of keys) if (!parent.has(key)) parent.set(key, key);
-    for (let i = 1; i < keys.length; i += 1) union(keys[0]!, keys[i]!);
-  }
+  rows.forEach((row, index) => {
+    const self = `#${index}`;
+    node(self, row.birth_year ?? null);
+    for (const key of identityKeys(row)) {
+      node(key);
+      union(self, key);
+    }
+  });
 
   const groups = new Map<string, T[]>();
   rows.forEach((row, index) => {
-    const root = find(rowKeys[index]![0]!);
+    const root = find(`#${index}`);
     const list = groups.get(root);
     if (list) list.push(row);
     else groups.set(root, [row]);
