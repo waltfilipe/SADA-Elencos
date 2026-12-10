@@ -138,7 +138,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       /* ignora */
     }
   }, []);
-  const lineupActive = mode === "elenco" ? lineupId : "panorama";
+  const lineupActive = mode === "elenco" && viewMode === "campo" ? lineupId : "panorama";
   const activeFormationId =
     lineupActive === "panorama" ? (state?.formationId ?? "4-3-3") : (lineupFormations[lineupActive] ?? "4-3-3");
   const activePhase = LINEUPS.find((item) => item.id === lineupActive)?.phase ?? null;
@@ -571,6 +571,78 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
   // Reservas no campo: cada um embaixo do titular da vaga. Quem só tem a
   // linha (sem vaga gravada) vai para a primeira vaga daquele rótulo; GOL/OUT
   // (sem vaga no esquema) ficam numa lista curta abaixo do campo.
+  const formationPicker = (
+    <div className="shadow-formation-picker" role="group" aria-label="Formação tática">
+              <span className="shadow-formation-label">Formação</span>
+              <div className="shadow-formation-chips">
+                {(mode === "elenco" && !activePhase ? FORMATIONS.slice(0, 6) : FORMATIONS.filter((f) => (activePhase ? (f.phases ?? []).includes(activePhase) : true))).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    className={`shadow-formation-chip${activeFormationId === f.id ? " active" : ""}`}
+                    onClick={() => {
+                      if (lineupActive === "panorama") changeFormation(f.id);
+                      else {
+                        const next = { ...lineupFormations, [lineupActive]: f.id };
+                        setLineupFormations(next);
+                        localStorage.setItem(LINEUP_FORMATIONS_KEY, JSON.stringify(next));
+                      }
+                      setSelectedSlotId(null);
+                      setPlacementPlayerId(null);
+                      setPicker(null);
+                    }}
+                    aria-pressed={activeFormationId === f.id}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+  );
+  const lineupPhase = lineupId === "panorama" ? "panorama" : lineupId.startsWith("com") ? "com" : "sem";
+  const lineupVariant = lineupId.endsWith("2") ? 2 : 1;
+  const chooseLineup = (next: LineupId) => {
+    setLineupId(next);
+    sessionStorage.setItem(LINEUP_KEY, next);
+    setSelectedSlotId(null);
+    setPlacementPlayerId(null);
+    setPicker(null);
+  };
+  const pitchPanel = (
+    <div className="pitch-panel">
+      <div className="pitch-panel-row">
+        <div className="seg" role="tablist" aria-label="Visualização">
+          {(["campo", "lista"] as const).map((v) => (
+            <button key={v} type="button" role="tab" aria-selected={viewMode === v} className={`seg-btn${viewMode === v ? " active" : ""}`}
+              onClick={() => { setViewMode(v); sessionStorage.setItem(VIEW_KEY, v); }}>
+              {v === "campo" ? "Campo" : "Lista"}
+            </button>
+          ))}
+        </div>
+        {viewMode === "campo" ? (
+          <div className="seg seg-phase" role="tablist" aria-label="Fase">
+            {(["panorama", "com", "sem"] as const).map((ph) => (
+              <button key={ph} type="button" role="tab" aria-selected={lineupPhase === ph} className={`seg-btn${lineupPhase === ph ? " active" : ""}`}
+                onClick={() => chooseLineup(ph === "panorama" ? "panorama" : (`${ph}-${lineupPhase === ph ? lineupVariant : 1}` as LineupId))}>
+                {ph === "panorama" ? "Panorama" : ph === "com" ? "Com bola" : "Sem bola"}
+              </button>
+            ))}
+          </div>
+        ) : null}
+        {viewMode === "campo" && lineupPhase !== "panorama" ? (
+          <div className="seg seg-variant" role="tablist" aria-label="Variação">
+            {[1, 2].map((n) => (
+              <button key={n} type="button" role="tab" aria-selected={lineupVariant === n} className={`seg-btn${lineupVariant === n ? " active" : ""}`}
+                onClick={() => chooseLineup(`${lineupPhase}-${n}` as LineupId)}>
+                Variação {n}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+      {viewMode === "campo" ? <div className="pitch-panel-row">{formationPicker}</div> : null}
+    </div>
+  );
   const pitchReserves: Record<string, string[]> = {};
   const reserveSlotOf = new Map<string, string>();
   for (const [slotId, ids] of Object.entries(viewReserves)) {
@@ -1015,74 +1087,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
               </div>
             ) : null}
 
-            {mode === "elenco" ? (
-              <div className="shadow-formation-picker" role="group" aria-label="Escalação">
-                <span className="shadow-formation-label">Escalação</span>
-                <div className="shadow-formation-chips">
-                  {LINEUPS.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`shadow-formation-chip${lineupId === item.id ? " active" : ""}`}
-                      aria-pressed={lineupId === item.id}
-                      onClick={() => {
-                        setLineupId(item.id);
-                        sessionStorage.setItem(LINEUP_KEY, item.id);
-                        setSelectedSlotId(null);
-                        setPlacementPlayerId(null);
-                        setPicker(null);
-                      }}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-                <div className="shadow-formation-chips shadow-view-toggle">
-                  {(["campo", "lista"] as const).map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      className={`shadow-formation-chip${viewMode === v ? " active" : ""}`}
-                      aria-pressed={viewMode === v}
-                      onClick={() => {
-                        setViewMode(v);
-                        sessionStorage.setItem(VIEW_KEY, v);
-                      }}
-                    >
-                      <i className={`fa-solid ${v === "campo" ? "fa-futbol" : "fa-list"}`} aria-hidden="true" />{" "}
-                      {v === "campo" ? "Campo" : "Lista"}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-
-            <div className="shadow-formation-picker" role="group" aria-label="Formação tática">
-              <span className="shadow-formation-label">Formação</span>
-              <div className="shadow-formation-chips">
-                {FORMATIONS.filter((f) => (activePhase ? (f.phases ?? []).includes(activePhase) : true)).map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    className={`shadow-formation-chip${activeFormationId === f.id ? " active" : ""}`}
-                    onClick={() => {
-                      if (lineupActive === "panorama") changeFormation(f.id);
-                      else {
-                        const next = { ...lineupFormations, [lineupActive]: f.id };
-                        setLineupFormations(next);
-                        localStorage.setItem(LINEUP_FORMATIONS_KEY, JSON.stringify(next));
-                      }
-                      setSelectedSlotId(null);
-                      setPlacementPlayerId(null);
-                      setPicker(null);
-                    }}
-                    aria-pressed={activeFormationId === f.id}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            {mode !== "elenco" ? formationPicker : null}
           </div>
         </header>
 
@@ -1128,6 +1133,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                 )}
               </div>
             ) : null}
+            {mode === "elenco" ? pitchPanel : null}
             <div className="shadow-pitch-stage">
               <div className="shadow-stage-pitch">
                 {mode === "elenco" && elencoOverride ? (
@@ -1160,7 +1166,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                   </p>
                 ) : null}
                 {mode === "elenco" && viewMode === "lista" ? (
-                  <SquadListView lines={lines} playersById={lookupById} onSelect={(id) => setDetailPlayerId(id)} />
+                  <SquadListView players={visibleClubPlayers} onSelect={(id) => setDetailPlayerId(id)} />
                 ) : (
                 <PitchView
                   formationId={activeFormationId}

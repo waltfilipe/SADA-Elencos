@@ -1,38 +1,39 @@
 "use client";
 
-import type { PositionLine } from "@/lib/clubLineup";
 import { ratingToLetterGrade } from "@/lib/scoutTheme";
-import type { PlayerSearchRow } from "@/lib/types";
+import type { PlayerSearchRow, PositionFamily } from "@/lib/types";
 
 type Props = {
-  lines: PositionLine[];
-  playersById: Map<string, PlayerSearchRow>;
+  players: PlayerSearchRow[];
   onSelect?: (playerId: string) => void;
 };
 
+const GROUPS: { family: PositionFamily; label: string }[] = [
+  { family: "zagueiros", label: "Zagueiros" },
+  { family: "laterais", label: "Laterais / Alas" },
+  { family: "meio-campistas", label: "Meio-campistas" },
+  { family: "extremos", label: "Meias-ofensivos / Extremos" },
+  { family: "atacantes", label: "Atacantes" },
+];
+
 const year = new Date().getFullYear();
+const avg = (nums: number[]) => (nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null);
 
-function avg(nums: number[]): number | null {
-  return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null;
-}
-
-/** Elenco em lista: um bloco por posição, titulares primeiro, com dados gerais. */
-export function SquadListView({ lines, playersById, onSelect }: Props) {
-  const visible = lines.filter((line) => line.entries.length > 0);
-  if (!visible.length) return <p className="shadow-club-prompt">Nenhum atleta escalado nesta escalação.</p>;
+/** Elenco em lista: só agrupa por posição (não depende de formação), por minutos. */
+export function SquadListView({ players, onSelect }: Props) {
+  if (!players.length) return <p className="shadow-club-prompt">Nenhum atleta no elenco.</p>;
   return (
     <div className="squad-list" data-testid="squad-list">
-      {visible.map((line) => {
-        const rows = line.entries.map((entry) => ({ entry, player: playersById.get(entry.playerId) }));
-        const ages = rows.flatMap(({ player }) => (player?.birth_year ? [year - player.birth_year] : []));
-        const heights = rows.flatMap(({ player }) => (player?.height ? [player.height] : []));
-        const minutes = rows.reduce((sum, { entry }) => sum + (entry.minutes ?? 0), 0);
-        const a = avg(ages);
-        const h = avg(heights);
+      {GROUPS.map(({ family, label }) => {
+        const rows = players.filter((p) => p.position_family === family).sort((a, b) => b.minutes - a.minutes);
+        if (!rows.length) return null;
+        const a = avg(rows.flatMap((p) => (p.birth_year ? [year - p.birth_year] : [])));
+        const h = avg(rows.flatMap((p) => (p.height && p.height > 100 ? [p.height] : [])));
+        const minutes = rows.reduce((sum, p) => sum + (p.minutes ?? 0), 0);
         return (
-          <section key={line.label} className="squad-list-block">
+          <section key={family} className="squad-list-block">
             <header className="squad-list-head">
-              <strong>{line.label}</strong>
+              <strong>{label}</strong>
               <span>
                 {rows.length} atleta{rows.length === 1 ? "" : "s"}
                 {a != null ? ` · ${a.toFixed(1).replace(".", ",")} anos` : ""}
@@ -44,7 +45,7 @@ export function SquadListView({ lines, playersById, onSelect }: Props) {
               <thead>
                 <tr>
                   <th>Atleta</th>
-                  <th>Função</th>
+                  <th>Posição</th>
                   <th>Idade</th>
                   <th>Altura</th>
                   <th>Pé</th>
@@ -52,28 +53,20 @@ export function SquadListView({ lines, playersById, onSelect }: Props) {
                   <th>Min</th>
                   <th>Letra</th>
                   <th>Valor TM</th>
-                  <th>Clube</th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map(({ entry, player }) => (
-                  <tr
-                    key={entry.playerId}
-                    className={entry.role === "titular" ? "is-starter" : ""}
-                    onClick={() => onSelect?.(entry.playerId)}
-                  >
-                    <td className="squad-list-name">{player?.name ?? entry.name}</td>
-                    <td>
-                      <span className={`squad-list-role ${entry.role}`}>{entry.role === "titular" ? "Titular" : "Reserva"}</span>
-                    </td>
-                    <td className="tabular">{player?.birth_year ? year - player.birth_year : "—"}</td>
-                    <td className="tabular">{player?.height ? `${player.height}` : "—"}</td>
-                    <td>{player?.foot ?? "—"}</td>
-                    <td>{player?.profile ?? "—"}</td>
-                    <td className="tabular">{(entry.minutes ?? player?.minutes ?? 0).toLocaleString("pt-BR")}</td>
-                    <td>{player ? ratingToLetterGrade(player.rating) : "—"}</td>
-                    <td className="tabular">{player?.transfermarkt?.market_value ?? "—"}</td>
-                    <td>{player?.club ?? "—"}</td>
+                {rows.map((p) => (
+                  <tr key={p.player_id} onClick={() => onSelect?.(p.player_id)}>
+                    <td className="squad-list-name">{p.name}</td>
+                    <td>{p.position || p.label}</td>
+                    <td className="tabular">{p.birth_year ? year - p.birth_year : "—"}</td>
+                    <td className="tabular">{p.height && p.height > 100 ? p.height : "—"}</td>
+                    <td>{p.foot ?? "—"}</td>
+                    <td>{p.profile ?? "—"}</td>
+                    <td className="tabular">{(p.minutes ?? 0).toLocaleString("pt-BR")}</td>
+                    <td>{ratingToLetterGrade(p.rating)}</td>
+                    <td className="tabular">{p.transfermarkt?.market_value ?? "—"}</td>
                   </tr>
                 ))}
               </tbody>
