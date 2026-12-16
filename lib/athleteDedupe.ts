@@ -9,11 +9,15 @@
  * estaduais contam como "só estadual" para o clube).
  */
 
-import type { LeagueId } from "./leagues";
+import { LATAM_LEAGUES, type LeagueId } from "./leagues";
+
+/** América Latina: primeira divisão antes da segunda (cada país tem as suas). */
+const LATAM_RANK = Object.fromEntries(LATAM_LEAGUES.map((league) => [league.id, (league.tier ?? 1) - 1]));
 import type { PlayerSearchRow } from "./types";
 
 /** Ordem para o ATLETA: nacional primeiro (inclui a D), depois estaduais. */
-export const PLAYER_LEAGUE_RANK: Record<LeagueId, number> = {
+export const PLAYER_LEAGUE_RANK: Partial<Record<LeagueId, number>> = {
+  ...LATAM_RANK,
   "serie-a": 0,
   "serie-b": 1,
   "serie-c": 2,
@@ -28,7 +32,8 @@ export const PLAYER_LEAGUE_RANK: Record<LeagueId, number> = {
  * Ordem para o CLUBE: A/B/C sempre; estadual para quem só joga estadual ou
  * Série D (a D fica por último — o clube aparece pelo estadual quando tem).
  */
-export const CLUB_LEAGUE_RANK: Record<LeagueId, number> = {
+export const CLUB_LEAGUE_RANK: Partial<Record<LeagueId, number>> = {
+  ...LATAM_RANK,
   "serie-a": 0,
   "serie-b": 1,
   "serie-c": 2,

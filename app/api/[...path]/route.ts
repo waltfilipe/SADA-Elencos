@@ -15,7 +15,8 @@ import { valorFeatureRows } from "@/lib/valores.server";
 import { athleteSeasonRows } from "@/lib/athleteRows.server";
 import { findPlayerInSeason } from "@/lib/playerSeasonMatch.server";
 import { rankCrossLeagueSimilarity } from "@/lib/crossLeagueSimilarity";
-import { isLeagueId, type LeagueId } from "@/lib/leagues";
+import { isLatamLeagueId, isLeagueId, type LeagueId } from "@/lib/leagues";
+import { fetchLatamClubIndex, fetchLatamSquadRows, LATAM_CACHE_HEADERS } from "@/lib/latamRemote.server";
 import { isShadowScope, readCloudShadow, shadowSyncEnabled, writeCloudShadow } from "@/lib/shadowSync.server";
 import type { ShadowTeamState } from "@/lib/shadowTeamStorage";
 import { ESTADUAIS_LEAGUE_IDS } from "@/lib/estaduaisHub";
@@ -83,6 +84,20 @@ export async function GET(request: Request, { params }: Params) {
       { family: id, players, total: players.length },
       { headers: archiveCacheHeaders(season) },
     );
+  }
+
+  // América Latina: linhas e índice de clubes vêm do site latam (lib/latamRemote.server).
+  if (resource === "club-index" && path.length === 1 && url.searchParams.get("site") === "latam") {
+    return NextResponse.json({ clubs: await fetchLatamClubIndex() }, { headers: LATAM_CACHE_HEADERS });
+  }
+
+  if (resource === "search-rows" && path.length === 1 && isLatamLeagueId(url.searchParams.get("league") ?? "")) {
+    try {
+      const players = await fetchLatamSquadRows(url.searchParams.get("league") as LeagueId);
+      return NextResponse.json({ players, total: players.length }, { headers: LATAM_CACHE_HEADERS });
+    } catch {
+      return NextResponse.json({ error: "latam_unavailable" }, { status: 502 });
+    }
   }
 
   if (resource === "search-rows" && path.length === 1) {

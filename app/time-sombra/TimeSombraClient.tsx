@@ -1,6 +1,6 @@
 "use client";
 
-import { BASE_PATH, SCOUT_APP_URL, scoutPath } from "@/lib/paths";
+import { BASE_PATH, scoutPath } from "@/lib/paths";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useLeague } from "@/components/LeagueProvider";
@@ -30,7 +30,8 @@ import {
   saveElencoOverrides,
   type ElencoOverrides,
 } from "@/lib/elencoOverrides";
-import { LEAGUES, BRASILEIRAO_LEAGUES, isLeagueId, leaguePath, type LeagueId } from "@/lib/leagues";
+import { LATAM_LEAGUES, BRASILEIRAO_LEAGUES, getLeague, leaguePath, leaguesForSite, type LeagueId } from "@/lib/leagues";
+import { shadowAllScope, type SiteId } from "@/lib/sites";
 import { BRASILEIRAO_SEASONS, CURRENT_SEASON, isBrasileiraoLeague } from "@/lib/seasons";
 import { ESTADUAIS_LEAGUE_IDS } from "@/lib/estaduaisHub";
 import { benchPlayerIds, boardAssignments, boardReserves, boardSquad, type ElencoSaved, type ShadowScope, type TeamBoard } from "@/lib/shadowTeamStorage";
@@ -60,11 +61,12 @@ function fold(value: string): string {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-function readSombraLeague(fallback: LeagueId | "estaduais"): LeagueId | "estaduais" {
+function readSombraLeague(fallback: LeagueId | "estaduais", site: SiteId): LeagueId | "estaduais" {
   if (typeof window === "undefined") return fallback;
   const value = sessionStorage.getItem(SOMBRA_LEAGUE_KEY) ?? "";
-  if (value === "estaduais") return value;
-  return isLeagueId(value) ? value : fallback;
+  if (value === "estaduais") return site === "br" ? value : fallback;
+  // A sessão é compartilhada entre os sites: só vale uma liga do site da página.
+  return leaguesForSite(site).some((league) => league.id === value) ? (value as LeagueId) : fallback;
 }
 
 type Props = {
@@ -74,6 +76,8 @@ type Props = {
   clubIndex: { leagueId: LeagueId; club: string; count: number }[];
   /** elenco = escalacao do clube real | previos = elencos de temporadas anteriores | sombra = times sombra. */
   board: "elenco" | "sombra" | "previos";
+  /** Site SADA das ligas do quadro (Brasil por padrão; "latam" em /latam/*). */
+  site?: SiteId;
 };
 
 type LineupId = "panorama" | "com-1" | "com-2" | "sem-1" | "sem-2";
@@ -94,7 +98,8 @@ const DEFAULT_LINEUP_FORMATIONS: Record<string, string> = {
   "sem-2": "5-4-1",
 };
 
-export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard }: Props) {
+export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard, site = "br" }: Props) {
+  const siteLeagues = leaguesForSite(site);
   const { href, leagueId } = useLeague();
   const isPrevios = viewBoard === "previos";
   const [savedMode, setSavedMode] = useState<SquadSource>("elenco");
@@ -111,14 +116,14 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
 
   useEffect(() => {
     setSavedMode(readSource());
-    setSombraLeague(readSombraLeague(leagueId));
+    setSombraLeague(readSombraLeague(leagueId, site));
     setClubKey(sessionStorage.getItem(CLUB_KEY));
     setPrevLeague(leagueId === "serie-d" || isBrasileiraoLeague(leagueId) ? leagueId : "serie-a");
-  }, [leagueId]);
+  }, [leagueId, site]);
   // A rota fixa o quadro: /elenco e /elencos-previos mostram escalação por
   // minutos; /time-sombra ignora um modo "elenco" salvo e cai no time sombra.
   const mode: SquadSource = viewBoard === "sombra" ? (savedMode === "elenco" ? "sombra" : savedMode) : "elenco";
-  const scope: ShadowScope = mode === "sombra-todas" ? "todas" : mode === "sombra" ? sombraLeague : leagueId;
+  const scope: ShadowScope = mode === "sombra-todas" ? shadowAllScope(site) : mode === "sombra" ? sombraLeague : leagueId;
   const board: TeamBoard = mode === "elenco" ? "proprio" : "sombra";
   const { state, ready, changeFormation, assign, dropOnSlot, reserve, removeFromSquad, removeFromWatchlist, saveElencoOverride } =
     useShadowTeam(scope);
@@ -192,7 +197,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
 
   const taggedPlayers = useMemo(() => {
     const rows: SquadPlayer[] = [];
-    for (const league of LEAGUES) {
+    for (const league of siteLeagues) {
       for (const player of mergedByLeague[league.id] ?? []) {
         rows.push({ ...player, sourceLeague: league.id });
       }
@@ -313,7 +318,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       dedupeClubOptions(
         clubIndex.map((entry) => ({
           ...entry,
-          leagueName: LEAGUES.find((league) => league.id === entry.leagueId)?.name ?? entry.leagueId,
+          leagueName: siteLeagues.find((league) => league.id === entry.leagueId)?.name ?? entry.leagueId,
         })),
       ).sort((a, b) => a.club.localeCompare(b.club, "pt")),
     [clubIndex],
@@ -336,7 +341,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
         counts.set(key, {
           club: player.club,
           leagueId: player.sourceLeague,
-          leagueName: LEAGUES.find((league) => league.id === player.sourceLeague)?.name ?? player.sourceLeague,
+          leagueName: siteLeagues.find((league) => league.id === player.sourceLeague)?.name ?? player.sourceLeague,
           count: 1,
         });
       }
@@ -358,14 +363,14 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
   useEffect(() => {
     const needed: LeagueId[] = [];
     if (searching || mode === "sombra-todas") {
-      needed.push(...LEAGUES.map((league) => league.id));
+      needed.push(...siteLeagues.map((league) => league.id));
     } else if (isPrevios) {
       if (prevSeason === CURRENT_SEASON) needed.push(prevLeague);
     } else if (mode === "sombra") {
       needed.push(...(sombraLeague === "estaduais" ? [...ESTADUAIS_LEAGUE_IDS] : [sombraLeague]));
     } else if (mode === "elenco") {
       // O compilado do ano precisa de todas as competições carregadas.
-      needed.push(...LEAGUES.map((league) => league.id));
+      needed.push(...siteLeagues.map((league) => league.id));
     }
     needed.forEach(ensureLeague);
   }, [searching, mode, isPrevios, prevSeason, prevLeague, sombraLeague, selectedClub, ensureLeague]);
@@ -487,7 +492,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       known.forEach(ensureLeague);
     } else {
       // Override antigo sem mapa — varre as ligas uma vez (requestedRef dedup).
-      LEAGUES.forEach((league) => ensureLeague(league.id));
+      siteLeagues.forEach((league) => ensureLeague(league.id));
     }
   }, [elencoOverride, lookupById, ensureLeague]);
 
@@ -540,7 +545,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
       .filter((player) => {
         if (taken.has(athleteRowKey(player))) return false;
         if (!searching) return families.includes(player.position_family);
-        const leagueName = LEAGUES.find((league) => league.id === player.sourceLeague)?.name ?? "";
+        const leagueName = siteLeagues.find((league) => league.id === player.sourceLeague)?.name ?? "";
         return fold(player.name).includes(query) || fold(player.club).includes(query) || fold(leagueName).includes(query);
       })
       .sort((a, b) => familyRank(a) - familyRank(b) || b.rating - a.rating);
@@ -998,7 +1003,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
           ? squadPlayers
           : [];
     return pool.filter((player) => {
-      const leagueName = LEAGUES.find((league) => league.id === player.sourceLeague)?.name ?? "";
+      const leagueName = siteLeagues.find((league) => league.id === player.sourceLeague)?.name ?? "";
       return fold(player.name).includes(q) || fold(player.club).includes(q) || fold(leagueName).includes(q);
     });
   })();
@@ -1095,7 +1100,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
           : "Elenco atual"
       : mode === "sombra-todas"
         ? "Time sombra · todas as competições"
-        : `Time sombra · ${sombraLeague === "estaduais" ? "Estaduais" : (LEAGUES.find((league) => league.id === sombraLeague)?.name ?? "")}`;
+        : `Time sombra · ${sombraLeague === "estaduais" ? "Estaduais" : (siteLeagues.find((league) => league.id === sombraLeague)?.name ?? "")}`;
   const rosterLabel = mode === "elenco" ? "Elenco" : mode === "sombra-todas" ? "Todas" : "Time sombra";
 
   return (
@@ -1213,7 +1218,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
               <div className="shadow-formation-picker">
               <span className="shadow-formation-label">Série</span>
               <div className="shadow-formation-chips" role="group" aria-label="Competição do time sombra">
-                {BRASILEIRAO_LEAGUES.map((league) => (
+                {(site === "latam" ? LATAM_LEAGUES : BRASILEIRAO_LEAGUES).map((league) => (
                   <button
                     key={league.id}
                     type="button"
@@ -1224,14 +1229,16 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                     {league.name}
                   </button>
                 ))}
-                <button
-                  type="button"
-                  className={`shadow-formation-chip${sombraLeague === "estaduais" ? " active" : ""}`}
-                  aria-pressed={sombraLeague === "estaduais"}
-                  onClick={() => chooseSombraLeague("estaduais")}
-                >
-                  Estaduais
-                </button>
+                {site === "br" ? (
+                  <button
+                    type="button"
+                    className={`shadow-formation-chip${sombraLeague === "estaduais" ? " active" : ""}`}
+                    aria-pressed={sombraLeague === "estaduais"}
+                    onClick={() => chooseSombraLeague("estaduais")}
+                  >
+                    Estaduais
+                  </button>
+                ) : null}
               </div>
               </div>
             ) : null}
@@ -1250,7 +1257,7 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                   <h3 className="section-label">Clubes</h3>
                   <span className="previos-similar-note">
                     {prevStandings?.length
-                      ? `ordem da tabela · ${LEAGUES.find((l) => l.id === prevLeague)?.name ?? ""} ${prevSeason}`
+                      ? `ordem da tabela · ${siteLeagues.find((l) => l.id === prevLeague)?.name ?? ""} ${prevSeason}`
                       : "ordem alfabética"}
                   </span>
                 </div>
@@ -1527,9 +1534,11 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                   null
                 }
                 role={selectedSlotId ? "titular" : reserveSlotOf.has(selectedPlayer.player_id) ? "reserva" : null}
-                profileHref={`${SCOUT_APP_URL}/${selectedPlayer.sourceLeague}/posicao/${selectedPlayer.position_family}?atleta=${selectedPlayer.player_id}${
-                  isPrevios && prevSeason !== CURRENT_SEASON ? `&temporada=${prevSeason}` : ""
-                }`}
+                profileHref={scoutPath(
+                  `/${selectedPlayer.sourceLeague}/posicao/${selectedPlayer.position_family}?atleta=${selectedPlayer.player_id}${
+                    isPrevios && prevSeason !== CURRENT_SEASON ? `&temporada=${prevSeason}` : ""
+                  }`,
+                )}
                 showShadowMenu={!isPrevios}
                 onClose={() => {
                   setSelectedSlotId(null);
@@ -1622,9 +1631,9 @@ export function TimeSombraClient({ playersByLeague, clubIndex, board: viewBoard 
                         : (
                           <>
                             Nenhum atleta neste time. Clique numa vaga do campo ou abra{" "}
-                            <a href={`${SCOUT_APP_URL}${href("/posicao/zagueiros")}`} target="_blank" rel="noopener noreferrer">Posições</a>{" "}
+                            <a href={scoutPath(href("/posicao/zagueiros"))} target="_blank" rel="noopener noreferrer">Posições</a>{" "}
                             e{" "}
-                            <a href={`${SCOUT_APP_URL}${href("/filtros")}`} target="_blank" rel="noopener noreferrer">Filtros</a>{" "}
+                            <a href={scoutPath(href("/filtros"))} target="_blank" rel="noopener noreferrer">Filtros</a>{" "}
                             para adicionar pelo perfil.
                           </>
                         )}
@@ -1752,7 +1761,7 @@ function PlayerDetailCard({
               return (
                 <li key={`${row.league}-${row.player_id}`}>
                   <span className="shadow-detail-compiled-name">
-                    {LEAGUES.find((league) => league.id === row.league)?.name ?? row.league}
+                    {getLeague(row.league)?.name ?? row.league}
                     <em>{row.club !== player.club ? ` · ${row.club}` : ""}</em>
                   </span>
                   <span className="shadow-detail-compiled-bar" aria-hidden="true">
@@ -1846,7 +1855,7 @@ function PreviosSimilarSection({
   }
 
   const targetName =
-    target === "estaduais" ? "Estaduais" : (LEAGUES.find((item) => item.id === target)?.name ?? "");
+    target === "estaduais" ? "Estaduais" : (getLeague(target ?? "")?.name ?? "");
 
   return (
     <>

@@ -11,7 +11,7 @@ import type { LeagueId } from "@/lib/leagues";
 import { BASE_PATH } from "@/lib/paths";
 import type { PositionFamily } from "@/lib/types";
 
-export type ShadowScope = LeagueId | "todas" | "estaduais";
+export type ShadowScope = LeagueId | "todas" | "estaduais" | "latam-todas";
 
 /** Elenco salvo de um clube (botão Salvar) — sincroniza junto do estado sombra. */
 export type ElencoSaved = ElencoOverrides & { formationId: string };

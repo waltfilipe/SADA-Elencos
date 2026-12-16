@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteLogo } from "@/components/SiteLogo";
 import { useLeagueOptional } from "@/components/LeagueProvider";
+import { useSite } from "@/components/SiteProvider";
+import { SITE_LABEL, sitePath, type SiteId } from "@/lib/sites";
 import { SALTO_LEAGUES } from "@/lib/saltos";
 
 /**
@@ -51,33 +53,57 @@ type Props = {
   hubMode?: boolean;
 };
 
+/** Seções que existem nos dois sites (Brasil e América Latina). */
+const SITE_SECTIONS: Partial<Record<ScoutSection, string>> = { elenco: "/elenco", "time-sombra": "/time-sombra" };
+
 export function ScoutTopbar({ active, subnav }: Props) {
   const league = useLeagueOptional();
+  const site = useSite();
   const env = environmentOf(active);
+  // LAB (prévios, saltos, valores) é estudo do Brasil: na América Latina só Elencos.
+  const envs = (Object.keys(ENV_HOME) as ScoutEnvironment[]).filter((key) => site === "br" || key === "elencos");
 
   return (
     <div className="scout-topbar-wrap">
       <header className={`scout-topbar scout-topbar-compact env-${env}`}>
         <div className="scout-topbar-left">
-          <Link href="/" className="scout-brand" aria-label="SADA | Elencos — início">
+          <Link href={sitePath(site, "/elenco")} className="scout-brand" aria-label="SADA | Elencos — início">
             <SiteLogo variant="stacked" className="scout-header-logo scout-header-logo-stacked" height={40} />
             <span className="scout-brand-app">Elencos</span>
           </Link>
 
           <nav className="env-switch" aria-label="Ambiente">
-            {(Object.keys(ENV_HOME) as ScoutEnvironment[]).map((key) => {
+            {envs.map((key) => {
               const item = ENV_HOME[key];
               const isActive = key === env;
               return (
                 <Link
                   key={key}
-                  href={item.path}
+                  href={sitePath(site, item.path)}
                   className={`env-switch-item env-${key}${isActive ? " active" : ""}`}
                   aria-current={isActive ? "true" : undefined}
                   title={item.hint}
                 >
                   <i className={`fa-solid ${item.icon}`} aria-hidden="true" />
                   <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <nav className="env-switch site-switch" aria-label="Site">
+            {(["br", "latam"] as SiteId[]).map((key) => {
+              const isActive = key === site;
+              return (
+                <Link
+                  key={key}
+                  href={sitePath(key, SITE_SECTIONS[active] ?? "/elenco")}
+                  className={`env-switch-item${isActive ? " active" : ""}`}
+                  aria-current={isActive ? "true" : undefined}
+                  title={key === "latam" ? "Ligas da América Latina" : "Brasileirão e estaduais"}
+                >
+                  <i className={`fa-solid ${key === "latam" ? "fa-earth-americas" : "fa-flag"}`} aria-hidden="true" />
+                  <span>{SITE_LABEL[key]}</span>
                 </Link>
               );
             })}
@@ -97,7 +123,7 @@ export function ScoutTopbar({ active, subnav }: Props) {
               return (
                 <Link
                   key={item.key}
-                  href={item.neutral || !league ? item.path : league.href(item.path)}
+                  href={site === "latam" ? sitePath(site, item.path) : item.neutral || !league ? item.path : league.href(item.path)}
                   className={isActive ? "active" : undefined}
                   aria-current={isActive ? "page" : undefined}
                 >

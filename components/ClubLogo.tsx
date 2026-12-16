@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 
-import { clubInitials, clubLogoSrc } from "@/lib/clubLogos";
+import { useSite } from "@/components/SiteProvider";
+import { clubInitials, clubLogoSrc, clubSlug } from "@/lib/clubLogos";
+import { LATAM_ORIGIN } from "@/lib/sites";
 
 type Props = {
   club: string;
@@ -12,7 +14,9 @@ type Props = {
 
 export function ClubLogo({ club, size = 18, className = "" }: Props) {
   const [failed, setFailed] = useState(false);
-  const src = clubLogoSrc(club);
+  const site = useSite();
+  // América Latina: escudos do próprio site latam (nomes coincidem com clubes daqui: Guaraní, Nacional…).
+  const src = site === "latam" ? `${LATAM_ORIGIN}/clubs/${clubSlug(club)}.png` : clubLogoSrc(club);
 
   return (
     <span

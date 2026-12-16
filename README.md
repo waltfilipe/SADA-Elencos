@@ -20,7 +20,19 @@ Dois ambientes:
   cache de perfis do Transfermarkt (`/{liga}/saltos`)
 - **Valores** — precificação própria (`/{liga}/valores`), modelo v5 por atleta (ver abaixo)
 
-Ligas: Série A–D do Brasileirão e Estaduais Nv1–Nv4.
+Ligas: Série A–D do Brasileirão e Estaduais Nv1–Nv4 (site Brasil) e as ligas da
+América Latina (site latam, rotas `/latam/elenco` e `/latam/time-sombra`).
+
+## América Latina (`/latam/*`)
+
+As ligas do [sada-latinoamerica](https://github.com/waltfilipe/sada-latinoamerica)
+não são copiadas para cá: `lib/latamRemote.server.ts` busca as linhas
+(`/api/search-rows?slim=1`) e o índice de clubes (`/api/club-index`) no site
+latam, com cache de 6 h na borda. Escudos e logos das ligas também vêm de lá.
+Origem: `NEXT_PUBLIC_SADA_LATAM_ORIGIN` (padrão `https://sada-latinoamerica.vercel.app`).
+Liga nova no latam = entrada em `LATAM_LEAGUE_IDS`/`LATAM_SOURCE` (`lib/leagues.ts`).
+O time sombra "Todas as competições" da América Latina usa o escopo `latam-todas`
+(o `todas` é do Brasil); LAB (prévios, saltos, valores) é só do Brasil.
 
 ## Rodar
 
