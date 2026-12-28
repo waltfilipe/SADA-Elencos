@@ -5,6 +5,13 @@ export const dynamic = "force-static";
 
 const TOOLS = [
   {
+    href: "/lab/big-board",
+    icon: "fa-list-ol",
+    kicker: "Alvos",
+    title: "Big Board",
+    text: "Atletas de todas as ligas numa lista só, por prioridade: nível, raridade, idade, custo e hierarquia, vistos pelo seu clube.",
+  },
+  {
     href: "/lab/elencos-previos",
     icon: "fa-clock-rotate-left",
     kicker: "Histórico",
@@ -38,7 +45,7 @@ export default function LabHome() {
           </span>
           <h1>Ambiente de estudo</h1>
           <p>
-            Separado do elenco e do time sombra: aqui ficam as análises para pesquisar o passado, entender
+            Separado do elenco e do time sombra: aqui ficam as análises para comparar alvos, pesquisar o passado, entender
             trajetórias e calibrar valores — nada do que você faz no LAB altera o elenco salvo.
           </p>
         </header>

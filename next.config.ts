@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "*": [
       "./data/heatmaps/**/*",
+      "./data/big-board/**/*",
       "./data/profiles/**/*",
       "./data/*/profiles/**/*",
       "./data/**/profiles/**/*",
@@ -19,6 +20,8 @@ const nextConfig: NextConfig = {
       "./node_modules/@img/**/*",
     ],
   },
+  // Endereço antigo do Big Board (mantém ?time=, ?pos= dos links salvos).
+  redirects: async () => [{ source: "/big-board", destination: "/lab/big-board", permanent: false }],
   allowedDevOrigins: ["*.agent.cvm.dev", "*.cvm.dev"],
   images: {
     remotePatterns: [

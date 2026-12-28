@@ -21,7 +21,7 @@ Nível = 6,7 + 0,3 × z. Lê os dados dos outros dois sites (clones ao lado):
     python scripts/build_big_board.py [--scout ../sada-test] [--latam ../sada-latinoamerica]
         [--sada-values http://localhost:3311]   # Valor SADA p/ quem não tem TM
 
-Saída: public/big-board/board.json (tela /big-board) e, nos outros sites,
+Saída: public/big-board/board.json (tela /lab/big-board) e, nos outros sites,
 data/big-board/ranks.json (posição do atleta na ficha).
 """
 from __future__ import annotations

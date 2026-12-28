@@ -12,10 +12,10 @@ Dois ambientes:
   como o *compilado do ano*: minutos/gols somados e nota/perfil ponderados por minutos entre as
   competições (ex.: Série A + estadual). Reservas ficam listados sob o titular de cada vaga.
 - **Time Sombra** — times sombra por liga ou combinados (`/time-sombra`)
-- **Big Board** — alvos de todas as ligas numa régua só, vistos por um clube das Séries A, B ou C (`/big-board`)
 
 **LAB** (estudo — `/lab`)
 
+- **Big Board** — alvos de todas as ligas numa régua só, vistos por um clube das Séries A, B ou C (`/lab/big-board`)
 - **Elencos Prévios** — elencos de temporadas anteriores (2022–2025) (`/lab/elencos-previos`)
 - **Saltos** — atletas que subiram de divisão ou foram ao exterior, com destino conferido no
   cache de perfis do Transfermarkt (`/{liga}/saltos`)
@@ -33,9 +33,9 @@ latam, com cache de 6 h na borda. Escudos e logos das ligas também vêm de lá.
 Origem: `NEXT_PUBLIC_SADA_LATAM_ORIGIN` (padrão `https://sada-latinoamerica.vercel.app`).
 Liga nova no latam = entrada em `LATAM_LEAGUE_IDS`/`LATAM_SOURCE` (`lib/leagues.ts`).
 O time sombra "Todas as competições" da América Latina usa o escopo `latam-todas`
-(o `todas` é do Brasil); LAB (prévios, saltos, valores) é só do Brasil.
+(o `todas` é do Brasil); LAB (big board, prévios, saltos, valores) é só do Brasil.
 
-## Big Board (`/big-board`)
+## Big Board (`/lab/big-board`)
 
 Escolha o time e veja os alvos no geral, por liga e por posição. Cada Série enxerga:
 

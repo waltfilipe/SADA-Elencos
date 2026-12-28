@@ -11,7 +11,7 @@ import { SALTO_LEAGUES } from "@/lib/saltos";
 /**
  * Dois ambientes:
  * - Elencos: o trabalho do dia a dia da comissão (elenco atual + time sombra).
- * - LAB: estudo — elencos de temporadas anteriores, saltos de divisão e valores.
+ * - LAB: estudo — big board, elencos de temporadas anteriores, saltos de divisão e valores.
  */
 export type ScoutEnvironment = "elencos" | "lab";
 
@@ -19,9 +19,9 @@ const NAV = {
   elencos: [
     { key: "elenco", path: "/elenco", label: "Elenco", icon: "fa-shirt", neutral: true },
     { key: "time-sombra", path: "/time-sombra", label: "Time Sombra", icon: "fa-chess-board", neutral: true },
-    { key: "big-board", path: "/big-board", label: "Big Board", icon: "fa-list-ol", neutral: true },
   ],
   lab: [
+    { key: "big-board", path: "/lab/big-board", label: "Big Board", icon: "fa-list-ol", neutral: true },
     { key: "elencos-previos", path: "/lab/elencos-previos", label: "Elencos Prévios", icon: "fa-clock-rotate-left", neutral: true },
     // Análises por competição: a liga faz parte do recorte, link mantém contexto.
     { key: "saltos", path: "/saltos", label: "Saltos", icon: "fa-arrow-trend-up", neutral: false },
@@ -30,8 +30,8 @@ const NAV = {
 } as const;
 
 const ENV_HOME: Record<ScoutEnvironment, { path: string; label: string; icon: string; hint: string }> = {
-  elencos: { path: "/elenco", label: "Elencos", icon: "fa-people-group", hint: "Elenco próprio, time sombra e big board" },
-  lab: { path: "/lab", label: "LAB", icon: "fa-flask", hint: "Estudo: elencos prévios, saltos e valores" },
+  elencos: { path: "/elenco", label: "Elencos", icon: "fa-people-group", hint: "Elenco próprio e time sombra" },
+  lab: { path: "/lab", label: "LAB", icon: "fa-flask", hint: "Estudo: big board, elencos prévios, saltos e valores" },
 };
 
 export type ScoutSection =
@@ -61,7 +61,7 @@ export function ScoutTopbar({ active, subnav }: Props) {
   const league = useLeagueOptional();
   const site = useSite();
   const env = environmentOf(active);
-  // LAB (prévios, saltos, valores) é estudo do Brasil: na América Latina só Elencos.
+  // LAB (big board, prévios, saltos, valores) é estudo do Brasil: na América Latina só Elencos.
   const envs = (Object.keys(ENV_HOME) as ScoutEnvironment[]).filter((key) => site === "br" || key === "elencos");
 
   return (
@@ -113,8 +113,6 @@ export function ScoutTopbar({ active, subnav }: Props) {
 
         <nav className="topbar-links topbar-links-squad" aria-label={env === "lab" ? "Seções do LAB" : "Seções de elenco"}>
           {NAV[env]
-            // Big Board: por enquanto só para clubes das Séries A, B e C.
-            .filter((item) => item.key !== "big-board" || site === "br")
             .filter(
               (item) =>
                 item.key !== "saltos" ||
