@@ -24,8 +24,12 @@ export type BoardPlayer = {
   /** gols e assistências em 2026, na competição */
   g?: number;
   a?: number;
-  /** percentil em cada bloco (ordem de `BoardData.blocks`), na liga e posição */
-  bl: (number | null)[];
+  /** percentil em cada medida da função (ordem de `BoardData.weights[ro]`), na liga e posição */
+  ms: (number | null)[];
+  /** sem mapa de ações: as medidas com `fallback` usam a equivalente do Wyscout */
+  nm?: 1;
+  /** constância: % de jogos acima do jogo mediano da posição na liga */
+  co?: number;
   /** nível na régua da Série A (2 casas; `s` = 3 casas, para ordenar) */
   lv: number;
   s: number;
@@ -44,6 +48,18 @@ export type BoardScope = "serie-a" | "serie-b" | "serie-c";
 
 export type BoardRole = "zagueiros" | "laterais" | "meio-campistas" | "meias" | "pontas" | "atacantes";
 
+/** Medidas de uma função por grupo, do grupo mais pesado ao mais leve. */
+export function measureGroups(data: BoardData, role: BoardRole) {
+  const groups = new Map<string, { measure: string; weight: number; index: number }[]>();
+  Object.entries(data.weights[role]).forEach(([measure, weight], index) => {
+    const name = data.measures[measure].group;
+    groups.set(name, [...(groups.get(name) ?? []), { measure, weight, index }]);
+  });
+  return [...groups]
+    .map(([name, items]) => ({ name, items, weight: items.reduce((sum, item) => sum + item.weight, 0) }))
+    .sort((a, b) => b.weight - a.weight);
+}
+
 export const ROLE_LABEL: Record<BoardRole, string> = {
   zagueiros: "Zagueiros",
   laterais: "Laterais",
@@ -53,22 +69,9 @@ export const ROLE_LABEL: Record<BoardRole, string> = {
   atacantes: "Atacantes",
 };
 
-export const BLOCK_LABEL: Record<string, { label: string; hint: string }> = {
-  finalizacao: { label: "Finalização", hint: "gols e xG sem pênalti, chutes no gol, toques na área" },
-  criacao: { label: "Criação", hint: "xA, assistências, passes para finalização, passes-chave e para a área" },
-  construcao: { label: "Construção", hint: "passes certos progressivos, para o terço final e longos, volume e precisão" },
-  conducao: { label: "Condução", hint: "corridas progressivas e, no mapa de ações, perigo e avanço das conduções" },
-  drible: { label: "Drible", hint: "dribles certos, % de acerto, faltas sofridas, acelerações, dribles no terço final" },
-  profundidade: { label: "Profundidade", hint: "passes em profundidade recebidos, toques na área, conduções para a área" },
-  defesa: { label: "Defesa", hint: "% de duelos ganhos, recuperações, interceptações ajustadas à posse, vezes driblado" },
-  aereo: { label: "Jogo aéreo", hint: "duelos aéreos ganhos e % de acerto" },
-  seguranca: { label: "Segurança", hint: "poucos erros que geram chute ou gol, poucas faltas, poucas vezes driblado" },
-  sofascore: { label: "Nota SofaScore", hint: "média das notas por jogo" },
-};
-
 export type BoardData = {
-  blocks: string[];
-  /** peso (%) de cada bloco por função */
+  measures: Record<string, { group: string; label: string; fallback?: string }>;
+  /** peso (%) de cada medida por função */
   weights: Record<BoardRole, Record<string, number>>;
   season: string;
   generated: string;

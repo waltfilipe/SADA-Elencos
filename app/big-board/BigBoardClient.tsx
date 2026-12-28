@@ -5,8 +5,8 @@ import { ClubLogo } from "@/components/ClubLogo";
 import { PlayerPhoto } from "@/components/PlayerPhoto";
 import { ScoutTopbar } from "@/components/ScoutTopbar";
 import {
-  BLOCK_LABEL,
   boardClubs,
+  measureGroups,
   rankBoard,
   ROLE_LABEL,
   squadNeeds,
@@ -81,33 +81,44 @@ function Identity({ player }: { player: RankedPlayer }) {
   );
 }
 
-/** Blocos que formam o nível, do mais pesado ao mais leve, com o percentil do atleta. */
+/** O que forma o nível: percentil do atleta em cada medida e o peso dela. */
 function Breakdown({ player, data }: { player: RankedPlayer; data: BoardData }) {
-  const weights = data.weights[player.ro];
   return (
     <div className="bb-why">
       <p>
-        {data.season} contra {ROLE_LABEL[player.ro] === "Meias" || ROLE_LABEL[player.ro] === "Pontas" ? "meias e pontas" : ROLE_LABEL[player.ro].toLowerCase()} da{" "}
-        {leagueName(player.lg)}: percentil em cada bloco e quanto ele pesa. O nível ainda soma as temporadas anteriores e a
-        força da liga.
+        {data.season}, contra {ROLE_LABEL[player.ro].toLowerCase()} da mesma liga: percentil em cada medida
+        (por 90 min, fora percentuais, velocidade e constância) e quanto ela pesa. O nível ainda soma as temporadas
+        anteriores e a força da liga.
+        {player.nm ? " Sem mapa de ações deste atleta: parte das medidas usa a equivalente do Wyscout." : ""}
       </p>
-      <ul>
-        {Object.entries(weights)
-          .sort((a, b) => b[1] - a[1])
-          .map(([block, weight]) => {
-            const pct = player.bl[data.blocks.indexOf(block)];
-            return (
-              <li key={block} title={BLOCK_LABEL[block].hint}>
-                <span>{BLOCK_LABEL[block].label}</span>
-                <span className="bb-why-weight tabular">peso {weight}%</span>
-                <span className="bb-why-track" aria-hidden="true">
-                  <span style={{ width: `${pct ?? 0}%` }} />
-                </span>
-                <strong className="tabular">{pct ?? "sem dado"}</strong>
-              </li>
-            );
-          })}
-      </ul>
+      <div className="bb-why-groups">
+        {measureGroups(data, player.ro).map((group) => (
+          <section key={group.name}>
+            <h4>
+              {group.name} <span className="tabular">{group.weight}%</span>
+            </h4>
+            <ul>
+              {group.items.map(({ measure, weight, index }) => {
+                const pct = player.ms[index];
+                const info = data.measures[measure];
+                return (
+                  <li key={measure}>
+                    <span>
+                      {(player.nm && info.fallback) || info.label}
+                      {measure === "constancia" && player.co != null ? ` (${player.co}%)` : ""}
+                    </span>
+                    <span className="bb-why-weight tabular">{weight}%</span>
+                    <span className="bb-why-track" aria-hidden="true">
+                      <span style={{ width: `${pct ?? 0}%` }} />
+                    </span>
+                    <strong className="tabular">{pct ?? "—"}</strong>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }
@@ -558,32 +569,40 @@ export function BigBoardClient() {
             <details className="bb-method">
               <summary>Como o nível é calculado</summary>
               <p>
-                Cada posição tem sua própria conta, com dados do Wyscout, do SofaScore e, onde existe, do mapa de ações. O
-                atleta é comparado com a posição na liga e no ano dele em cada bloco abaixo. Depois entram a força da liga e
-                as temporadas de 2024 a {data.season} (cada ano para trás vale metade), com uma puxada para a média quando há
-                poucos minutos. 6,70 é o atleta médio da Série A na posição. Só entram atletas com {data.min_minutes}+ minutos
-                em {data.season}; goleiros ficam fora.
+                Cada posição tem sua própria conta, com medidas por 90 minutos do Wyscout, do SofaScore e do mapa de ações,
+                mais GPS e constância. O atleta é comparado com a posição dele na liga e no ano. Depois entram a força da
+                liga e as temporadas de 2024 a {data.season} (cada ano para trás vale metade), com uma puxada para a média
+                quando há poucos minutos. 6,70 é o atleta médio da Série A na posição. Só entram atletas com{" "}
+                {data.min_minutes}+ minutos em {data.season}; goleiros ficam fora.
+              </p>
+              <p>
+                Constância é a % de jogos (45+ min) em que o atleta rende acima do jogo mediano da posição na liga. xKP, xPV,
+                xP, conduções e constância vêm do mapa de ações: em {data.season}, Séries A e B, Argentina, Chile, Colômbia e
+                Equador. Sem ele, entra a medida equivalente do Wyscout; o que falta sai da conta e o resto ocupa o peso.
               </p>
               <div className="bb-table-wrap">
                 <table className="bb-strength bb-weights">
                   <thead>
                     <tr>
-                      <th scope="col" className="bb-left">Peso de cada bloco</th>
+                      <th scope="col" className="bb-left">Peso de cada medida</th>
                       {(Object.keys(data.weights) as BoardRole[]).map((role) => (
                         <th key={role} scope="col">{ROLE_LABEL[role]}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {data.blocks.map((block) => (
-                      <tr key={block}>
+                    {Object.entries(data.measures).map(([measure, info]) => (
+                      <tr key={measure}>
                         <td className="bb-left">
-                          {BLOCK_LABEL[block].label}
-                          <span className="bb-sub">{BLOCK_LABEL[block].hint}</span>
+                          {info.label}
+                          <span className="bb-sub">
+                            {info.group}
+                            {info.fallback ? ` · sem mapa: ${info.fallback.toLowerCase()}` : ""}
+                          </span>
                         </td>
                         {(Object.keys(data.weights) as BoardRole[]).map((role) => (
                           <td key={role} className="tabular">
-                            {data.weights[role][block] ? `${data.weights[role][block]}%` : "—"}
+                            {data.weights[role][measure] ? `${data.weights[role][measure]}%` : "—"}
                           </td>
                         ))}
                       </tr>

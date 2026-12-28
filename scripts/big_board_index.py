@@ -1,9 +1,10 @@
-"""Índice do Big Board por posição: junta Wyscout, SofaScore e mapa de ações.
+"""Índice do Big Board por posição: medidas por 90 do Wyscout, do SofaScore e do mapa
+de ações (xPass, xPV, xKP, xT), GPS e constância jogo a jogo.
 
-Cada atleta-temporada recebe z por bloco (finalização, criação, defesa...) contra a
-própria liga + temporada + posição, e o índice é a média dos blocos com os pesos de
-``WEIGHTS``. Bloco sem dado na liga (ex.: SofaScore na Bolívia) sai e os outros
-ocupam o peso dele.
+Cada medida vira z contra a mesma liga + temporada + posição (meia só contra meia, ponta
+só contra ponta) e o índice é a média ponderada por ``WEIGHTS``. Sem mapa de ações, a
+medida usa a equivalente do Wyscout (``fallback`` em ``MEASURES``); sem equivalente ou
+sem GPS, sai da conta e as outras ocupam o peso. A nota SofaScore não entra.
 """
 from __future__ import annotations
 
@@ -18,51 +19,102 @@ import pandas as pd
 
 YEAR = 2026
 CLIP = 2.5
-MAP_MIN_MINUTES = 450
+MIN_TRACKED_MINUTES = 450  # mapa de ações e GPS
+MIN_GAME_MINUTES = 45
+MIN_GAMES = 8  # constância
+MIN_ROLE_GROUP = 12  # meia × ponta separadas só com 12+ de cada na liga e ano
 PENALTY_XG = 0.76
 PENALTY_CONVERSION = 0.78  # planilha histórica não traz pênaltis batidos, só convertidos
 
-# Medidas de cada bloco e peso dentro dele. Volume defensivo cru (cortes, interceptações)
-# fica fora ou com peso baixo: mede quanto o time é atacado, não a qualidade do atleta.
-BLOCKS: dict[str, dict[str, float]] = {
-    "finalizacao": {"npxg": 0.35, "npg": 0.35, "chutes_gol": 0.2, "toques_area": 0.1},
-    "criacao": {"xa": 0.3, "assist": 0.2, "ass_remate": 0.2, "passe_chave": 0.15, "passe_area": 0.15},
-    "construcao": {"prog_ok": 0.3, "terco_ok": 0.25, "passe_vol": 0.2, "longo_ok": 0.15, "passe_pct": 0.1},
-    "conducao": {"corrida_prog": 0.4, "map_carry_xt_p90": 0.3, "map_carry_prog_p90": 0.3},
-    "drible": {"drible_ok": 0.4, "drible_pct": 0.2, "falta_sofrida": 0.15, "map_drib_ft_p90": 0.15, "aceleracao": 0.1},
-    "profundidade": {"rec_prof": 0.6, "map_carry_box_p90": 0.2, "toques_area": 0.2},
-    "defesa": {"ddef_pct": 0.3, "recuperacao": 0.25, "inter_posse": 0.2, "driblado": 0.15, "ddef_ok": 0.1},
-    "aereo": {"aereo_ok": 0.5, "aereo_pct": 0.5},
-    "seguranca": {"erro": 0.4, "falta": 0.3, "driblado": 0.3},
-    "sofascore": {"ss_nota": 1.0},
+# medida: (grupo, rótulo, reserva sem mapa de ações, rótulo da reserva)
+MEASURES: dict[str, tuple[str, str, tuple[str, ...], str]] = {
+    "npg": ("Gol", "Gols sem pênalti", (), ""),
+    "npxg": ("Gol", "xG sem pênalti", (), ""),
+    "chutes_gol": ("Gol", "Chutes no gol", (), ""),
+    "toques_area": ("Gol", "Toques na área", (), ""),
+    "rec_prof": ("Gol", "Bolas recebidas em profundidade", (), ""),
+    "xkp": ("Criação", "Passes que viram finalização (xKP)", ("passe_chave", "ass_remate"), "Passes-chave e para finalização"),
+    "xa": ("Criação", "Assistências esperadas (xA)", (), ""),
+    "assist": ("Criação", "Assistências", (), ""),
+    "passe_area": ("Criação", "Passes certos para a área", (), ""),
+    "prof_ok": ("Criação", "Passes certos em profundidade", (), ""),
+    "prog_ok": ("Passe", "Passes progressivos certos", (), ""),
+    "terco_ok": ("Passe", "Passes certos para o terço final", (), ""),
+    "xpv_passe": ("Passe", "Valor por passe certo (xPV)", (), ""),
+    "xp_acima": ("Passe", "Acerto acima do esperado (xP)", ("passe_pct",), "% de passes certos"),
+    "dificil": ("Passe", "Passes difíceis que avançam 20 m+", ("longo_ok",), "Passes longos certos"),
+    "xt": ("Condução e drible", "Perigo gerado em conduções (xT)", ("corrida_prog",), "Corridas progressivas"),
+    "cond_campo": ("Condução e drible", "Conduções ao campo ofensivo", ("corrida_prog",), "Corridas progressivas"),
+    "cond_terco": ("Condução e drible", "Conduções ao terço final", ("corrida_prog",), "Corridas progressivas"),
+    "cond_area": ("Condução e drible", "Conduções para a área", ("toques_area",), "Toques na área"),
+    "drible_valor": ("Condução e drible", "Dribles certos em zona de perigo", ("drible_ok",), "Dribles certos"),
+    "falta_sofrida": ("Condução e drible", "Faltas sofridas", (), ""),
+    "ddef_pct": ("Defesa", "% de duelos defensivos ganhos", (), ""),
+    "recuperacao": ("Defesa", "Recuperações e desarmes", ("recuperacao_ss",), "Recuperações"),
+    "inter_posse": ("Defesa", "Interceptações ajustadas à posse", (), ""),
+    "driblado": ("Defesa", "Poucas vezes driblado", (), ""),
+    "falta": ("Defesa", "Poucas faltas cometidas", (), ""),
+    "aereo_ok": ("Jogo aéreo", "Duelos aéreos ganhos", (), ""),
+    "aereo_pct": ("Jogo aéreo", "% de duelos aéreos ganhos", (), ""),
+    "gps_vel": ("GPS", "Velocidade máxima", (), ""),
+    "gps_sprints": ("GPS", "Sprints", (), ""),
+    "gps_km": ("GPS", "Distância percorrida", (), ""),
+    "gps_alta": ("GPS", "Distância em alta intensidade", (), ""),
+    "constancia": ("Constância", "Jogos acima da mediana da posição", (), ""),
 }
 
-# Pesos (%) por posição. Meia central e ponta dividem a família "extremos" na
-# comparação, mas são cobrados por coisas diferentes.
+# Pesos (%) por função. Volume defensivo cru (cortes, bloqueios) fica fora: mede quanto o
+# time é atacado. xPV entra por passe: por 90 ele é quase o número de passes (r 0,92–0,96).
 WEIGHTS: dict[str, dict[str, int]] = {
-    "zagueiros": {"sofascore": 25, "defesa": 22, "construcao": 22, "aereo": 15, "conducao": 8, "seguranca": 5, "finalizacao": 3},
-    "laterais": {"sofascore": 25, "defesa": 17, "criacao": 15, "construcao": 15, "conducao": 10, "profundidade": 8,
-                 "finalizacao": 5, "aereo": 3, "seguranca": 2},
-    "meio-campistas": {"sofascore": 28, "construcao": 22, "criacao": 13, "defesa": 13, "finalizacao": 9, "conducao": 8,
-                       "seguranca": 5, "aereo": 2},
-    "meias": {"criacao": 29, "sofascore": 25, "finalizacao": 19, "construcao": 12, "profundidade": 6, "conducao": 4,
-              "drible": 3, "defesa": 2},
-    "pontas": {"finalizacao": 25, "sofascore": 25, "criacao": 21, "drible": 8, "conducao": 8, "profundidade": 7,
-               "construcao": 4, "defesa": 2},
-    "atacantes": {"finalizacao": 38, "sofascore": 22, "criacao": 10, "profundidade": 8, "aereo": 6, "drible": 5,
-                  "conducao": 4, "construcao": 4, "defesa": 3},
+    "zagueiros": {"ddef_pct": 10, "recuperacao": 8, "driblado": 6, "inter_posse": 5, "falta": 3, "aereo_pct": 8, "aereo_ok": 7,
+                  "xp_acima": 7, "prog_ok": 6, "terco_ok": 5, "xpv_passe": 4, "dificil": 4, "cond_campo": 7, "npxg": 2,
+                  "gps_vel": 5, "gps_sprints": 1, "constancia": 12},
+    "laterais": {"ddef_pct": 9, "driblado": 6, "recuperacao": 5, "inter_posse": 3, "xkp": 8, "xa": 5, "assist": 4,
+                 "passe_area": 2, "prof_ok": 1, "xp_acima": 5, "prog_ok": 3, "terco_ok": 3, "xpv_passe": 3, "xt": 8,
+                 "cond_terco": 4, "rec_prof": 5, "npxg": 3, "npg": 2, "gps_sprints": 5, "gps_vel": 4, "constancia": 12},
+    "meio-campistas": {"xp_acima": 6, "prog_ok": 5, "terco_ok": 5, "xpv_passe": 4, "dificil": 3, "xkp": 8, "xa": 5, "assist": 3,
+                       "prof_ok": 2, "passe_area": 1, "recuperacao": 7, "ddef_pct": 5, "driblado": 4, "inter_posse": 3,
+                       "falta": 2, "xt": 7, "cond_campo": 3, "npxg": 5, "npg": 5, "gps_km": 3, "gps_alta": 2, "constancia": 12},
+    "meias": {"xkp": 14, "assist": 10, "xa": 9, "passe_area": 2, "prof_ok": 2, "npg": 9, "npxg": 5, "chutes_gol": 2,
+              "rec_prof": 4, "xp_acima": 5, "terco_ok": 3, "xpv_passe": 3, "prog_ok": 2, "xt": 7, "cond_area": 4,
+              "drible_valor": 2, "recuperacao": 2, "gps_alta": 3, "constancia": 12},
+    "pontas": {"npg": 12, "npxg": 8, "chutes_gol": 3, "rec_prof": 5, "xkp": 8, "assist": 8, "xa": 6, "passe_area": 2,
+               "prof_ok": 1, "xt": 9, "cond_area": 6, "drible_valor": 5, "prog_ok": 2, "xpv_passe": 2, "xp_acima": 2,
+               "terco_ok": 1, "recuperacao": 2, "gps_vel": 3, "gps_sprints": 3, "constancia": 12},
+    "atacantes": {"npg": 22, "npxg": 16, "chutes_gol": 6, "rec_prof": 6, "toques_area": 4, "xkp": 5, "assist": 5, "xa": 3,
+                  "passe_area": 1, "prof_ok": 1, "cond_area": 4, "xt": 4, "falta_sofrida": 1, "aereo_pct": 3, "aereo_ok": 2,
+                  "gps_sprints": 3, "gps_vel": 2, "constancia": 12},
 }
-assert all(sum(w.values()) == 100 for w in WEIGHTS.values())
+assert all(sum(w.values()) == 100 and set(w) <= set(MEASURES) for w in WEIGHTS.values())
+
+# Constância: o que forma o rendimento de cada jogo (por 90, z na liga e posição).
+GAME_WEIGHTS: dict[str, dict[str, float]] = {
+    "zagueiros": {"steal": 0.3, "advance": 0.3, "above_xp": 0.25, "protect": 0.15},
+    "laterais": {"steal": 0.35, "advance": 0.2, "xkp": 0.15, "xt": 0.15, "above_xp": 0.15},
+    "meio-campistas": {"steal": 0.35, "advance": 0.3, "xkp": 0.15, "above_xp": 0.1, "xt": 0.1},
+    "meias": {"xkp": 0.35, "ga": 0.2, "advance": 0.2, "xt": 0.15, "steal": 0.1},
+    "pontas": {"xkp": 0.25, "xt": 0.25, "ga": 0.2, "drible_valor": 0.1, "cond_area": 0.1, "steal": 0.1},
+    "atacantes": {"ga": 0.35, "xt": 0.2, "xkp": 0.15, "cond_area": 0.15, "steal": 0.15},
+}
 
 CLUB_PERIOD = "Equipa dentro de um período de tempo seleccionado"
-SS_COLS = ["minutes_played", "ball_recovery", "challenge_lost", "error_lead_to_a_shot", "error_lead_to_a_goal"]
+SS_COLS = ["minutes_played", "ball_recovery", "challenge_lost"]
 BR_CSV = {"serie-a": "BRA", "serie-b": "BRB", "serie-c": "BRC", "serie-d": "BRD"}
+GAME_COLS = ["passes", "ok", "xp", "xpv", "xkp", "advance", "dificil", "xt", "cond_campo", "cond_terco", "cond_area",
+             "drible_valor", "dribles_ok", "tk", "int", "rec", "clr", "blk"]
 
 
 def role_of(family: str, position: object) -> str:
     if family != "extremos":
         return family
     return "pontas" if isinstance(position, str) and position.lower().startswith("extremo") else "meias"
+
+
+def comparison_group(d: pd.DataFrame, roles: pd.Series) -> pd.Series:
+    """Meia contra meia e ponta contra ponta; juntas quando a liga tem poucos de um lado."""
+    keys = [d.league, d.season]
+    fewest = pd.concat([roles.eq(r).groupby(keys).transform("sum") for r in ("meias", "pontas")], axis=1).min(axis=1)
+    return roles.where(~d.fam.eq("extremos") | fewest.ge(MIN_ROLE_GROUP), d.fam)
 
 
 def _norm(value: object) -> str:
@@ -80,6 +132,65 @@ def _sources(repo: Path, site: str, league: str, season: int) -> tuple[list[Path
     return [repo / f"wyscout/historical/{league}-{season}.xlsx"], csv
 
 
+def _goal_distance(x: float, y: float) -> float:
+    return float(np.hypot((100 - x) * 1.05, (50 - y) * 0.68))
+
+
+def _progressive(x: float, y: float, ex: float, ey: float) -> bool:
+    """Régua Wyscout: 30 m no próprio campo, 15 m cruzando o meio, 10 m no ataque."""
+    return _goal_distance(x, y) - _goal_distance(ex, ey) >= (30 if ex < 50 else 15 if x < 50 else 10)
+
+
+def _in_box(x: float, y: float) -> bool:
+    return x >= 84.3 and 20.4 <= y <= 79.6
+
+
+def _game_totals(actions: list[list]) -> dict[str, float]:
+    t = dict.fromkeys(GAME_COLS, 0.0)
+    for kind, x, y, ex, ey, flags, *extra in actions:
+        ok = flags & 1
+        if kind in ("p", "c") and ok and len(extra) > 2:
+            t["xkp"] += extra[2] or 0
+        if kind == "p" and extra and extra[0] is not None:
+            t["passes"] += 1
+            t["xp"] += extra[0]
+            t["ok"] += ok
+            if ok:
+                t["xpv"] += extra[1] or 0
+                if ex is not None:
+                    t["advance"] += _progressive(x, y, ex, ey) or x < 66.7 <= ex
+                    t["dificil"] += extra[0] < 0.85 and (ex - x) * 1.05 >= 20
+        elif kind == "bc" and ex is not None:
+            t["xt"] += max(extra[0] or 0, 0) if extra else 0
+            forward = _progressive(x, y, ex, ey)
+            t["cond_campo"] += forward and x < 50 <= ex
+            t["cond_terco"] += forward and x < 66.7 <= ex
+            t["cond_area"] += _in_box(ex, ey) and not _in_box(x, y)
+        elif kind == "dr" and ok:
+            t["dribles_ok"] += 1
+            t["drible_valor"] += (extra[0] or 0) if extra else 0
+        elif kind in ("tk", "int", "rec", "clr", "blk"):
+            t[kind] += 1
+    return t
+
+
+def _load_maps(repo: Path, league: str, season: int) -> pd.DataFrame:
+    """Uma linha por atleta e jogo, com gols e assistências do histórico por partida."""
+    folder = repo / f"data/action-maps/{league}-{season}"
+    rows = []
+    for path in folder.glob("*.json") if folder.exists() else []:
+        if not path.stem.isdigit():
+            continue
+        ratings = repo / f"data/match-ratings/{path.stem}.json"
+        scored = {g.get("ev"): g for g in json.loads(ratings.read_text(encoding="utf-8"))["games"]} if ratings.exists() else {}
+        for g in json.loads(path.read_text(encoding="utf-8"))["games"]:
+            if g.get("min") and not g.get("no_outcome"):
+                log = scored.get(g["e"], {})
+                rows.append({"ss": path.stem, "min": g["min"], "ga": (log.get("g") or 0) + 0.7 * (log.get("a") or 0),
+                             **_game_totals(g["a"])})
+    return pd.DataFrame(rows)
+
+
 def _load(job: tuple[Path, str, str, int]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     repo, site, league, season = job
     books, csv = _sources(repo, site, league, season)
@@ -91,14 +202,36 @@ def _load(job: tuple[Path, str, str, int]) -> tuple[pd.DataFrame, pd.DataFrame, 
         raw = pd.read_csv(csv)
         ss = raw.groupby("player_id")[[c for c in SS_COLS if c in raw]].sum()
         ss.index = ss.index.astype(str)
-    maps = {}
-    folder = repo / f"data/action-maps/{league}-{season}"
-    for path in folder.glob("*.json") if folder.exists() else []:
-        if path.stem.isdigit():
-            info = json.loads(path.read_text(encoding="utf-8"))["ins"]
-            if info["min"] >= MAP_MIN_MINUTES:
-                maps[path.stem] = {f"map_{k}": info.get(k) for k in ("carry_xt_p90", "carry_prog_p90", "carry_box_p90", "drib_ft_p90")}
-    return wy, ss, pd.DataFrame.from_dict(maps, orient="index")
+    return wy, ss, _load_maps(repo, league, season)
+
+
+def _map_measures(games: pd.DataFrame) -> pd.DataFrame:
+    t = games.groupby("ss")[["min", *GAME_COLS]].sum()
+    t = t[t["min"] >= MIN_TRACKED_MINUTES]
+    out = t[["xkp", "dificil", "xt", "cond_campo", "cond_terco", "cond_area", "drible_valor"]].div(t["min"] / 90, axis=0)
+    out["recuperacao"] = (t.rec + t.tk) / t["min"] * 90
+    out["xpv_passe"] = t.xpv / t.ok
+    out["xp_acima"] = (t.ok - t.xp) / t.passes
+    return out
+
+
+def _consistency(games: pd.DataFrame, group_of: pd.Series, role_of_ss: pd.Series) -> pd.Series:
+    """% de jogos (45+ min) em que o atleta rende acima do jogo mediano da posição na liga."""
+    g = games[games["min"].ge(MIN_GAME_MINUTES) & games.ss.isin(group_of.index)].copy()
+    g["steal"] = g.rec + g.int + g.tk
+    g["protect"] = g.clr + g.blk
+    g["above_xp"] = g.ok - g.xp
+    cols = ["steal", "protect", "above_xp", "advance", "xkp", "xt", "ga", "drible_valor", "cond_area"]
+    per90 = g[cols].div(g["min"] / 90, axis=0)
+    group, role = g.ss.map(group_of), g.ss.map(role_of_ss)
+    by = per90.groupby(group)
+    z = ((per90 - by.transform("mean")) / by.transform("std")).clip(-3, 3).fillna(0)
+    score = pd.Series(0.0, index=g.index)
+    for name, weights in GAME_WEIGHTS.items():
+        rows = role.eq(name)
+        score[rows] = (z.loc[rows, list(weights)] * pd.Series(weights)).sum(axis=1)
+    above = score.gt(score.groupby(group).transform("median")).groupby(g.ss)
+    return above.mean().where(above.size() >= MIN_GAMES)
 
 
 def _match_wyscout(rows: pd.DataFrame, wy: pd.DataFrame) -> pd.DataFrame:
@@ -141,23 +274,19 @@ def _measures(wy: pd.DataFrame, ss: pd.DataFrame) -> dict[str, pd.Series]:
         "ass_remate": w("Assistências para remate/90"),
         "passe_chave": w("Passes chave/90"),
         "passe_area": won("Passes para a área de penálti/90", "Passes precisos para a área de penálti, %"),
+        "prof_ok": won("Passes em profundidade/90", "Passes em profundidade certos, %"),
         "prog_ok": won("Passes progressivos/90", "Passes progressivos certos, %"),
         "terco_ok": won("Passes para terço final/90", "Passes certos para terço final, %"),
         "longo_ok": won("Passes longos/90", "Passes longos certos, %"),
-        "passe_vol": w("Passes/90"),
         "passe_pct": w("Passes certos, %"),
         "corrida_prog": w("Corridas progressivas/90"),
-        "aceleracao": w("Acelerações/90"),
         "drible_ok": won("Dribles/90", "Dribles com sucesso, %"),
-        "drible_pct": w("Dribles com sucesso, %"),
         "falta_sofrida": w("Faltas sofridas/90"),
         "rec_prof": w("Receção de passes em profundidade/90"),
-        "ddef_ok": won("Duelos defensivos/90", "Duelos defensivos ganhos, %"),
         "ddef_pct": w("Duelos defensivos ganhos, %"),
         "inter_posse": w("Interceções ajust. à posse"),
-        "recuperacao": s("ball_recovery"),
+        "recuperacao_ss": s("ball_recovery"),
         "driblado": -s("challenge_lost"),
-        "erro": -(s("error_lead_to_a_shot") + 2 * s("error_lead_to_a_goal")),
         "falta": -w("Faltas/90"),
         "aereo_ok": won("Duelos aérios/90", "Duelos aéreos ganhos, %"),
         "aereo_pct": w("Duelos aéreos ganhos, %"),
@@ -165,12 +294,15 @@ def _measures(wy: pd.DataFrame, ss: pd.DataFrame) -> dict[str, pd.Series]:
 
 
 def build_index(d: pd.DataFrame, repos: dict[str, Path]) -> pd.DataFrame:
-    """Devolve, no índice de ``d``: z (índice final), z de cada bloco, gols e assistências."""
-    groups = list(d.groupby(["site", "league", "season"]).groups.items())
-    jobs = [(repos[site], site, league, int(season)) for (site, league, season), _ in groups]
+    """No índice de ``d``: função, grupo, z final, percentil de cada medida (``pct_*``),
+    constância (%), gols, assistências e se a linha tem mapa de ações."""
+    roles = pd.Series([role_of(f, p) for f, p in zip(d.fam, d.pos)], index=d.index)
+    group = comparison_group(d, roles)
+    jobs_of = list(d.groupby(["site", "league", "season"]).groups.items())
+    jobs = [(repos[site], site, league, int(season)) for (site, league, season), _ in jobs_of]
     parts = []
     with ProcessPoolExecutor() as pool:
-        for (key, idx), (wy, ss, maps) in zip(groups, pool.map(_load, jobs)):
+        for (key, idx), (wy, ss, games) in zip(jobs_of, pool.map(_load, jobs)):
             rows = d.loc[idx]
             if wy.empty:
                 raise SystemExit(f"Sem planilha Wyscout para {key}")
@@ -181,34 +313,38 @@ def build_index(d: pd.DataFrame, repos: dict[str, Path]) -> pd.DataFrame:
             stats = ss.reindex(rows.ss.astype(str)) if len(ss) else pd.DataFrame(index=rows.index)
             stats.index = rows.index
             part = pd.DataFrame(_measures(sheet, stats), index=rows.index)
-            part["ss_nota"] = pd.to_numeric(rows.ss_rating, errors="coerce")
-            for col in ("map_carry_xt_p90", "map_carry_prog_p90", "map_carry_box_p90", "map_drib_ft_p90"):
-                part[col] = pd.to_numeric(maps[col].reindex(rows.ss.astype(str)), errors="coerce").to_numpy() if col in maps else np.nan
             part["goals"] = pd.to_numeric(sheet["Golos"], errors="coerce")
             part["assists"] = pd.to_numeric(sheet["Assistências"], errors="coerce")
+            if len(games):
+                known = rows[rows.ss.notna()].drop_duplicates("ss")
+                maps = _map_measures(games)
+                maps["constancia"] = _consistency(games, group[known.index].set_axis(known.ss), roles[known.index].set_axis(known.ss))
+                for col in maps:
+                    part[col] = rows.ss.map(maps[col])
             parts.append(part)
     x = pd.concat(parts).reindex(d.index)
+    for col, source in (("gps_vel", "top_speed"), ("gps_sprints", "sprints_p90"), ("gps_km", "kilometers_p90"), ("gps_alta", "high_speed_km_p90")):
+        x[col] = [g.get(source) if isinstance(g, dict) and (g.get("minutes") or 0) >= MIN_TRACKED_MINUTES else np.nan for g in d.gps]
 
-    keys = [d.league, d.season, d.fam]
+    keys = [d.league, d.season, group]
 
     def zscore(col: pd.Series) -> pd.Series:
         g = col.groupby(keys)
         return (col - g.transform("mean")) / g.transform("std")
 
-    z = x.drop(columns=["goals", "assists"]).apply(zscore).clip(-CLIP, CLIP)
+    z = x.drop(columns=["goals", "assists"]).astype(float).apply(zscore).clip(-CLIP, CLIP)
     out = x[["goals", "assists"]].copy()
-    for block, measures in BLOCKS.items():
-        out[block] = zscore(_weighted(z[list(measures)], pd.Series(measures)))
-    roles = pd.Series([role_of(f, p) for f, p in zip(d.fam, d.pos)], index=d.index)
+    out["role"], out["grp"] = roles, group
+    out["tracked"] = x["xkp"].notna()
+    out["steady"] = x["constancia"] * 100
+    final = pd.DataFrame({m: z[m].fillna(z[list(reserve)].mean(axis=1)) if reserve else z[m] for m, (_, _, reserve, _) in MEASURES.items()})
+    for m in MEASURES:
+        out[f"pct_{m}"] = final[m].groupby(keys).rank(pct=True) * 100
     total = pd.Series(np.nan, index=d.index)
     for role, weights in WEIGHTS.items():
         rows_of = roles.eq(role)
-        total[rows_of] = _weighted(out.loc[rows_of, list(weights)], pd.Series(weights, dtype=float))
-    out["role"] = roles
+        values = final.loc[rows_of, list(weights)]
+        weight = pd.Series(weights, dtype=float)
+        total[rows_of] = (values.fillna(0) * weight).sum(axis=1) / (values.notna() * weight).sum(axis=1)
     out["z"] = zscore(total)
     return out
-
-
-def _weighted(values: pd.DataFrame, weights: pd.Series) -> pd.Series:
-    have = (values.notna() * weights).sum(axis=1)
-    return (values.fillna(0) * weights).sum(axis=1) / have.where(have > 0)
