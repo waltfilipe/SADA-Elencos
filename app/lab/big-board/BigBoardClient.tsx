@@ -65,12 +65,81 @@ function contractMonths(iso?: string): number | null {
   return (year - now.getFullYear()) * 12 + (month - 1 - now.getMonth());
 }
 
+/**
+ * Destaques leves no atleta: contrato curto, valor acima do que o rendimento sustenta e
+ * pouca minutagem para o valor. Relativos à liga dele, nunca mudam a ordem do board.
+ */
+type FlagKey = "contrato" | "caro" | "minutos";
+const OVERPRICED = 2; // valor de mercado ≥ 2× o esperado para nível, idade e posição
+const FLAG_META: Record<FlagKey, { label: string; icon: string; tip: string }> = {
+  contrato: { label: "Contrato ≤ 1 ano", icon: "fa-hourglass-half", tip: "Contrato termina em até 12 meses" },
+  caro: {
+    label: "Valor acima do rendimento",
+    icon: "fa-arrow-trend-down",
+    tip: `Valor de mercado ${OVERPRICED}× ou mais o esperado para o nível, a idade e a posição`,
+  },
+  minutos: {
+    label: "Pouco minuto para o valor",
+    icon: "fa-stopwatch",
+    tip: "Valor entre os 25% mais altos da liga e minutagem entre os 25% mais baixos",
+  },
+};
+type MinuteRef = Map<string, { value: number; minutes: number }>;
+
+function quantile(values: number[], q: number): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  if (!sorted.length) return Number.NaN;
+  const pos = (sorted.length - 1) * q;
+  const lo = Math.floor(pos);
+  return sorted[lo] + (sorted[Math.min(lo + 1, sorted.length - 1)] - sorted[lo]) * (pos - lo);
+}
+
+/** Por liga: P75 do valor e P25 dos minutos entre os atletas do board. */
+function minuteReference(players: RankedPlayer[]): MinuteRef {
+  const byLeague = new Map<string, RankedPlayer[]>();
+  for (const player of players) byLeague.set(player.lg, [...(byLeague.get(player.lg) ?? []), player]);
+  return new Map(
+    [...byLeague].map(([lg, list]) => [
+      lg,
+      {
+        value: quantile(list.flatMap((p) => (p.v != null ? [p.v] : [])), 0.75),
+        minutes: quantile(list.map((p) => p.m), 0.25),
+      },
+    ]),
+  );
+}
+
+function flagsOf(player: RankedPlayer, ref: MinuteRef): FlagKey[] {
+  const out: FlagKey[] = [];
+  const months = contractMonths(player.ct);
+  if (months != null && months >= 0 && months <= 12) out.push("contrato");
+  const expected = player.priority.expected;
+  if (player.v && !player.ve && expected && player.v >= OVERPRICED * expected) out.push("caro");
+  const league = ref.get(player.lg);
+  if (league && player.v != null && player.v >= league.value && player.m <= league.minutes) out.push("minutos");
+  return out;
+}
+
+function Flags({ flags, compact = false }: { flags: FlagKey[]; compact?: boolean }) {
+  if (!flags.length) return null;
+  return (
+    <span className={`bb-flags${compact ? " is-compact" : ""}`}>
+      {flags.map((key) => (
+        <span key={key} className={`bb-flag is-${key}`} title={FLAG_META[key].tip}>
+          <i className={`fa-solid ${FLAG_META[key].icon}`} aria-hidden="true" />
+          {compact ? <span className="sr-only">{FLAG_META[key].label}</span> : FLAG_META[key].label}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 const profileNames = (player: RankedPlayer) =>
   coversOf(player).map(([profile]) => PROFILE_LABEL[profile] ?? profile).join(" + ") || player.pr;
 
 const profileUrl = (player: RankedPlayer) => scoutPath(`/${player.lg}/posicao/${player.f}?atleta=${player.id}`);
 
-function Identity({ player }: { player: RankedPlayer }) {
+function Identity({ player, flags, compactFlags = false }: { player: RankedPlayer; flags?: FlagKey[]; compactFlags?: boolean }) {
   return (
     <a className="bb-player" href={profileUrl(player)} target="_blank" rel="noopener noreferrer" title="Abrir a ficha no SADA Scout">
       <span className="bb-photo">
@@ -82,6 +151,7 @@ function Identity({ player }: { player: RankedPlayer }) {
           <ClubLogo club={player.c} size={14} site={siteOfLeague(player.lg)} />
           <span>{player.c}</span>
         </span>
+        {flags ? <Flags flags={flags} compact={compactFlags} /> : null}
       </span>
     </a>
   );
@@ -163,6 +233,7 @@ function TopList({
   players,
   rankOf,
   onOpen,
+  flagsFor,
 }: {
   title: string;
   logo?: string;
@@ -170,6 +241,7 @@ function TopList({
   players: RankedPlayer[];
   rankOf: (player: RankedPlayer) => number;
   onOpen: () => void;
+  flagsFor: (player: RankedPlayer) => FlagKey[];
 }) {
   return (
     <section className="bb-top">
@@ -189,7 +261,7 @@ function TopList({
           {players.slice(0, TOP).map((player) => (
             <li key={player.key} className={player.own ? "is-own" : undefined}>
               <span className="bb-rank tabular">{rankOf(player)}</span>
-              <Identity player={player} />
+              <Identity player={player} flags={flagsFor(player)} compactFlags />
               <span className="bb-top-side">
                 <strong className="tabular" title="Prioridade">{dec(player.priority.total)}</strong>
                 <span className="tabular" title="Colocação no Big Board">
@@ -360,6 +432,8 @@ export function BigBoardClient() {
     [data, target, needs, goal, career],
   );
   const board = useMemo(() => ranked?.players ?? [], [ranked]);
+  const minuteRef = useMemo(() => minuteReference(board), [board]);
+  const flagsFor = (player: RankedPlayer) => flagsOf(player, minuteRef);
   const scopeLeagues = useMemo(() => (data && target ? data.scopes[target.league] : []), [data, target]);
   const activeLeague = (scopeLeagues as string[]).includes(league) ? league : "";
 
@@ -614,6 +688,15 @@ export function BigBoardClient() {
 
             {view === "geral" ? (
               <>
+                <p className="bb-flags-legend" aria-label="Destaques">
+                  {(Object.keys(FLAG_META) as FlagKey[]).map((key) => (
+                    <span key={key} className={`bb-flag is-${key}`} title={FLAG_META[key].tip}>
+                      <i className={`fa-solid ${FLAG_META[key].icon}`} aria-hidden="true" />
+                      {FLAG_META[key].label}
+                    </span>
+                  ))}
+                  <span className="bb-flags-note">destaques, não mudam a ordem</span>
+                </p>
                 <div className="bb-table-wrap">
                   <table className="bb-table">
                     <thead>
@@ -642,7 +725,7 @@ export function BigBoardClient() {
                           <td className="tabular">{player.leagueRank}</td>
                           <td className="tabular">{player.famRank}</td>
                           <td className="bb-left">
-                            <Identity player={player} />
+                            <Identity player={player} flags={flagsFor(player)} />
                           </td>
                           <td className="bb-left">
                             {leagueName(player.lg)}
@@ -681,7 +764,7 @@ export function BigBoardClient() {
                           <td className="tabular" title={player.ve ? "Estimativa do modelo SADA (sem valor no Transfermarkt)" : undefined}>
                             {player.v == null ? "—" : `${euro(player.v)}${player.ve ? "*" : ""}`}
                           </td>
-                          <td className="tabular">
+                          <td className={`tabular${flagsFor(player).includes("contrato") ? " bb-ending" : ""}`}>
                             {contractLabel(player.ct)}
                             {player.ln ? <span className="bb-sub">emprestado</span> : null}
                           </td>
@@ -723,6 +806,7 @@ export function BigBoardClient() {
                     players={filtered.filter((player) => player.lg === id)}
                     rankOf={(player) => (family ? player.famLeagueRank : player.leagueRank)}
                     onOpen={() => openTable({ league: id })}
+                    flagsFor={flagsFor}
                   />
                 ))}
               </div>
@@ -738,6 +822,7 @@ export function BigBoardClient() {
                     players={filtered.filter((player) => player.f === item.key)}
                     rankOf={(player) => (activeLeague ? player.famLeagueRank : player.famRank)}
                     onOpen={() => openTable({ family: item.key })}
+                    flagsFor={flagsFor}
                   />
                 ))}
               </div>

@@ -130,3 +130,20 @@
   .bb-club-picker select { flex: 1; }
   .bb-filters > select, .bb-filters > input[type="search"] { flex: 1 1 44%; }
 }
+
+/* Destaques leves: contrato curto, valor acima do rendimento, pouco minuto para o valor */
+.bb-flags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.bb-flag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 7px; border-radius: 999px;
+  font-size: 0.66rem; font-weight: 600; line-height: 1.5; white-space: nowrap;
+  border: 1px solid transparent; cursor: help;
+}
+.bb-flag i { font-size: 0.6rem; opacity: 0.85; }
+.bb-flag.is-contrato { color: #f5c46b; background: rgba(245, 196, 107, 0.08); border-color: rgba(245, 196, 107, 0.22); }
+.bb-flag.is-caro { color: #f19a9a; background: rgba(241, 154, 154, 0.08); border-color: rgba(241, 154, 154, 0.22); }
+.bb-flag.is-minutos { color: #8cc8f0; background: rgba(140, 200, 240, 0.08); border-color: rgba(140, 200, 240, 0.22); }
+.bb-flags.is-compact .bb-flag { padding: 0; width: 16px; height: 16px; justify-content: center; }
+.bb-flags-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+.bb-flags-note { color: var(--text-3); font-size: 0.7rem; }
+td.bb-ending { color: #f5c46b; }
