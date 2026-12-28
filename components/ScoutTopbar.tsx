@@ -19,6 +19,7 @@ const NAV = {
   elencos: [
     { key: "elenco", path: "/elenco", label: "Elenco", icon: "fa-shirt", neutral: true },
     { key: "time-sombra", path: "/time-sombra", label: "Time Sombra", icon: "fa-chess-board", neutral: true },
+    { key: "big-board", path: "/big-board", label: "Big Board", icon: "fa-list-ol", neutral: true },
   ],
   lab: [
     { key: "elencos-previos", path: "/lab/elencos-previos", label: "Elencos Prévios", icon: "fa-clock-rotate-left", neutral: true },
@@ -29,7 +30,7 @@ const NAV = {
 } as const;
 
 const ENV_HOME: Record<ScoutEnvironment, { path: string; label: string; icon: string; hint: string }> = {
-  elencos: { path: "/elenco", label: "Elencos", icon: "fa-people-group", hint: "Elenco próprio e time sombra" },
+  elencos: { path: "/elenco", label: "Elencos", icon: "fa-people-group", hint: "Elenco próprio, time sombra e big board" },
   lab: { path: "/lab", label: "LAB", icon: "fa-flask", hint: "Estudo: elencos prévios, saltos e valores" },
 };
 
@@ -112,6 +113,8 @@ export function ScoutTopbar({ active, subnav }: Props) {
 
         <nav className="topbar-links topbar-links-squad" aria-label={env === "lab" ? "Seções do LAB" : "Seções de elenco"}>
           {NAV[env]
+            // Big Board: por enquanto só para clubes das Séries A, B e C.
+            .filter((item) => item.key !== "big-board" || site === "br")
             .filter(
               (item) =>
                 item.key !== "saltos" ||

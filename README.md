@@ -12,6 +12,7 @@ Dois ambientes:
   como o *compilado do ano*: minutos/gols somados e nota/perfil ponderados por minutos entre as
   competições (ex.: Série A + estadual). Reservas ficam listados sob o titular de cada vaga.
 - **Time Sombra** — times sombra por liga ou combinados (`/time-sombra`)
+- **Big Board** — alvos de todas as ligas numa régua só, vistos por um clube das Séries A, B ou C (`/big-board`)
 
 **LAB** (estudo — `/lab`)
 
@@ -33,6 +34,32 @@ Origem: `NEXT_PUBLIC_SADA_LATAM_ORIGIN` (padrão `https://sada-latinoamerica.ver
 Liga nova no latam = entrada em `LATAM_LEAGUE_IDS`/`LATAM_SOURCE` (`lib/leagues.ts`).
 O time sombra "Todas as competições" da América Latina usa o escopo `latam-todas`
 (o `todas` é do Brasil); LAB (prévios, saltos, valores) é só do Brasil.
+
+## Big Board (`/big-board`)
+
+Escolha o time e veja os alvos no geral, por liga e por posição. Cada Série enxerga:
+
+- **Série A**: Séries A, B e C + primeiras divisões sul-americanas
+- **Série B**: Séries B e C + primeiras divisões sul-americanas + segundas de Argentina e Colômbia
+- **Série C**: Séries B e C + segundas divisões sul-americanas
+
+`python scripts/build_big_board.py` lê os clones de `sada-test` e `sada-latinoamerica` ao lado
+deste e grava `public/big-board/board.json` (tela) e `data/big-board/ranks.json` nos outros dois
+sites (colocação na ficha). Rode depois de rebuild de dados e publique os **três** repositórios.
+Com o sada-test rodando local, `--sada-values http://localhost:3311` preenche o valor de quem não
+tem Transfermarkt (marcado com `*`).
+
+O **nível** é a nota SADA levada para a régua da Série A (6,70 = atleta médio da posição):
+z da nota na liga/ano/posição, 2024–26 ponderado por minutos (0,7 por ano), mais a força da liga,
+encolhido para a média da liga (900 min). Só atletas com 600+ min em 2026; goleiros não têm nota.
+
+**Força da liga = 75% ponte + 25% mercado.** Ponte: 2,2 mil atletas que jogaram em 2+ ligas (efeito
+fixo por atleta). Mercado: valor mediano. O peso de 25% é escolha, não estimativa: prevendo a nota
+de 2026 de quem mudou de liga, sem ajuste erra 0,92 desvio, só ponte 0,96, com 25% de mercado 1,03
+(correlações 0,33 / 0,35 / 0,32). Esse teste só vê quem mudou E jogou 600+ min, por isso favorece
+desconto pequeno. O contraponto são os minutos: de quem está na Série A no ano seguinte, viram
+regulares (1.200+ min) 61% dos que já estavam nela, 43% dos vindos da B e 20% dos vindos de Colômbia
+e Uruguai (10 e 15 casos). Ligas com menos de 200 atletas de ponte aparecem como "ajuste incerto".
 
 ## Rodar
 

@@ -11,6 +11,7 @@ import "./time-sombra.css";
 import "./zag-v2.css";
 import "./posicoes.css";
 import "./elenco-sombra.css";
+import "./big-board.css";
 
 export const metadata: Metadata = {
   title: "SADA | Elencos",
