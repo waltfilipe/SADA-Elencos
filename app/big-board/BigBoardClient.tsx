@@ -7,6 +7,7 @@ import { ScoutTopbar } from "@/components/ScoutTopbar";
 import {
   boardClubs,
   measureGroups,
+  playerWeights,
   rankBoard,
   ROLE_LABEL,
   squadNeeds,
@@ -17,18 +18,20 @@ import {
   type BoardScope,
   type RankedPlayer,
 } from "@/lib/bigBoard";
+import { coversOf, GOALS, GOOD_LEVEL, PRICE_FLOOR, PROFILE_LABEL, type BoardGoal, type Supply } from "@/lib/boardPriority";
 import { getLeague, siteOfLeague } from "@/lib/leagues";
 import { appPath, scoutPath } from "@/lib/paths";
 import { POSITION_FAMILIES } from "@/lib/positions";
 import { playerInitials } from "@/lib/scoutTheme";
 import type { PositionFamily } from "@/lib/types";
 
-type View = "geral" | "liga" | "posicao";
+type View = "geral" | "liga" | "posicao" | "raridade";
 
 const VIEWS: { key: View; label: string }[] = [
   { key: "geral", label: "Big Board" },
   { key: "liga", label: "Por liga" },
   { key: "posicao", label: "Por posição" },
+  { key: "raridade", label: "Raridade" },
 ];
 const SCOPE_LABEL: Record<BoardScope, string> = { "serie-a": "Série A", "serie-b": "Série B", "serie-c": "Série C" };
 const PAGE = 50;
@@ -39,7 +42,7 @@ const STORAGE_KEY = "sada-big-board-clube";
 
 const dec = (value: number, digits = 2) =>
   value.toLocaleString("pt-BR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-const signed = (value: number) => `${value > 0 ? "+" : value < 0 ? "−" : ""}${dec(Math.abs(value))}`;
+const signed = (value: number) => `${value >= 0.005 ? "+" : value <= -0.005 ? "−" : ""}${dec(Math.abs(value))}`;
 const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const familyInfo = (family: PositionFamily) => POSITION_FAMILIES.find((item) => item.key === family)!;
 const leagueName = (id: string) => getLeague(id)?.name ?? id;
@@ -62,6 +65,9 @@ function contractMonths(iso?: string): number | null {
   return (year - now.getFullYear()) * 12 + (month - 1 - now.getMonth());
 }
 
+const profileNames = (player: RankedPlayer) =>
+  coversOf(player).map(([profile]) => PROFILE_LABEL[profile] ?? profile).join(" + ") || player.pr;
+
 const profileUrl = (player: RankedPlayer) => scoutPath(`/${player.lg}/posicao/${player.f}?atleta=${player.id}`);
 
 function Identity({ player }: { player: RankedPlayer }) {
@@ -81,21 +87,48 @@ function Identity({ player }: { player: RankedPlayer }) {
   );
 }
 
-/** O que forma o nível: percentil do atleta em cada medida e o peso dela. */
+/** O que forma a prioridade e o nível: percentil do atleta em cada medida e o peso dela. */
 function Breakdown({ player, data }: { player: RankedPlayer; data: BoardData }) {
+  const { priority } = player;
+  const parts: [string, string, string][] = [
+    ["Nível", dec(player.s), `${player.levelRank}º só pelo nível`],
+    ["Raridade", signed(priority.rarity), `${priority.similar} do mesmo perfil no nível dele`],
+    ["Idade", signed(priority.age), player.b ? `${Number(data.season) - player.b} anos` : "sem idade"],
+    [
+      "Custo",
+      signed(priority.cost),
+      player.v && !player.ve && priority.expected ? `esperado ${euro(priority.expected)}` : "sem valor de mercado",
+    ],
+    ["Hierarquia", signed(priority.career), player.hc?.map(([name, games]) => `${name} (${games})`).join(", ") || "sem liga de elite na carreira"],
+  ];
   return (
     <div className="bb-why">
+      <dl className="bb-parts">
+        {parts.map(([label, value, note]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd className="tabular">{value}</dd>
+            <dd>{note}</dd>
+          </div>
+        ))}
+        <div className="is-total">
+          <dt>Prioridade</dt>
+          <dd className="tabular">{dec(priority.total)}</dd>
+          <dd>{player.rank}º geral</dd>
+        </div>
+      </dl>
       <p>
+        O que forma o nível:{" "}
         {data.season}, contra {ROLE_LABEL[player.ro].toLowerCase()} da mesma liga: percentil em cada medida
         (por 90 min, fora percentuais, velocidade e constância) e quanto ela pesa. O nível ainda soma as temporadas
         anteriores e a força da liga.
         {player.nm ? " Sem mapa de ações deste atleta: parte das medidas usa a equivalente do Wyscout." : ""}
       </p>
       <div className="bb-why-groups">
-        {measureGroups(data, player.ro).map((group) => (
+        {measureGroups(data, playerWeights(data, player)).map((group) => (
           <section key={group.name}>
             <h4>
-              {group.name} <span className="tabular">{group.weight}%</span>
+              {group.name} <span className="tabular">{Math.round(group.weight)}%</span>
             </h4>
             <ul>
               {group.items.map(({ measure, weight, index }) => {
@@ -107,7 +140,7 @@ function Breakdown({ player, data }: { player: RankedPlayer; data: BoardData }) 
                       {(player.nm && info.fallback) || info.label}
                       {measure === "constancia" && player.co != null ? ` (${player.co}%)` : ""}
                     </span>
-                    <span className="bb-why-weight tabular">{weight}%</span>
+                    <span className="bb-why-weight tabular">{dec(weight, 1)}%</span>
                     <span className="bb-why-track" aria-hidden="true">
                       <span style={{ width: `${pct ?? 0}%` }} />
                     </span>
@@ -158,7 +191,7 @@ function TopList({
               <span className="bb-rank tabular">{rankOf(player)}</span>
               <Identity player={player} />
               <span className="bb-top-side">
-                <strong className="tabular">{dec(player.lv)}</strong>
+                <strong className="tabular" title="Prioridade">{dec(player.priority.total)}</strong>
                 <span className="tabular" title="Colocação no Big Board">
                   {player.rank}º geral
                 </span>
@@ -173,11 +206,111 @@ function TopList({
   );
 }
 
+/** Quantos atletas bons existem em cada perfil e quanto se perde ao trocar o melhor pelo 15º. */
+function RarityTable({ supply, family, onOpen }: { supply: Supply; family: PositionFamily | ""; onOpen: (family: PositionFamily, profile: string) => void }) {
+  const roles = Object.keys(ROLE_LABEL) as BoardRole[];
+  const rows = supply.list
+    .filter((item) => !family || item.players[0].f === family)
+    .sort((a, b) => roles.indexOf(a.role) - roles.indexOf(b.role) || a.good - b.good);
+  return (
+    <>
+      <p className="bb-note">
+        Nível bom = {dec(GOOD_LEVEL)} ou mais. Queda = distância do melhor até o 15º do perfil: quanto maior, mais difícil repor.
+        Quem cobre dois perfis (35%+ em cada) conta nos dois.
+      </p>
+      <div className="bb-table-wrap">
+        <table className="bb-table">
+          <thead>
+            <tr>
+              <th scope="col" className="bb-left">Perfil</th>
+              <th scope="col">Atletas</th>
+              <th scope="col">Nível bom</th>
+              <th scope="col">Melhor</th>
+              <th scope="col">Queda até o 15º</th>
+              <th scope="col" className="bb-left">Cinco melhores pelo nível</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((item) => (
+              <tr key={`${item.role}|${item.profile}`}>
+                <td className="bb-left">
+                  <button type="button" className="bb-link" onClick={() => onOpen(item.players[0].f, PROFILE_LABEL[item.profile])}>
+                    {PROFILE_LABEL[item.profile]}
+                  </button>
+                  <span className="bb-sub">{ROLE_LABEL[item.role]}</span>
+                </td>
+                <td className="tabular">{item.players.length}</td>
+                <td className="tabular bb-level">{item.good}</td>
+                <td className="tabular">{dec(item.players[0].s)}</td>
+                <td className="tabular">{dec(item.drop)}</td>
+                <td className="bb-left bb-names">
+                  {item.players.slice(0, 5).map((player) => `${player.n} ${dec(player.s)}`).join(" · ")}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+/** Peso de cada medida na função, por perfil onde ele muda. */
+function WeightsTable({ data }: { data: BoardData }) {
+  const [role, setRole] = useState<BoardRole>("atacantes");
+  const profiles = data.profile_weights[role];
+  const columns = profiles
+    ? Object.entries(profiles).map(([key, weights]) => ({ label: PROFILE_LABEL[key], weights }))
+    : [{ label: "Todos os perfis", weights: data.weights[role] }];
+  const measures = Object.keys(data.weights[role]).sort((a, b) => data.weights[role][b] - data.weights[role][a]);
+  return (
+    <>
+      <label className="bb-weights-role">
+        Peso de cada medida em{" "}
+        <select value={role} onChange={(event) => setRole(event.target.value as BoardRole)}>
+          {(Object.keys(ROLE_LABEL) as BoardRole[]).map((key) => (
+            <option key={key} value={key}>{ROLE_LABEL[key]}</option>
+          ))}
+        </select>
+      </label>
+      <div className="bb-table-wrap">
+        <table className="bb-strength">
+          <thead>
+            <tr>
+              <th scope="col" className="bb-left">Medida</th>
+              {columns.map((column) => <th key={column.label} scope="col">{column.label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {measures.map((measure) => {
+              const info = data.measures[measure];
+              return (
+                <tr key={measure}>
+                  <td className="bb-left">
+                    {info.label}
+                    <span className="bb-sub">
+                      {info.group}
+                      {info.fallback ? ` · sem mapa: ${info.fallback.toLowerCase()}` : ""}
+                    </span>
+                  </td>
+                  {columns.map((column) => <td key={column.label} className="tabular">{dec(column.weights[measure], 1)}%</td>)}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
 export function BigBoardClient() {
   const [data, setData] = useState<BoardData | null>(null);
   const [failed, setFailed] = useState(false);
   const [target, setTarget] = useState<BoardClub | null>(null);
   const [view, setView] = useState<View>("geral");
+  const [goal, setGoal] = useState<BoardGoal>("equilibrio");
+  const [career, setCareer] = useState(true);
   const [family, setFamily] = useState<PositionFamily | "">("");
   const [league, setLeague] = useState("");
   const [profile, setProfile] = useState("");
@@ -212,6 +345,9 @@ export function BigBoardClient() {
         const wantedFamily = POSITION_FAMILIES.find((item) => item.key === params.get("pos"));
         if (wantedFamily) setFamily(wantedFamily.key);
         setLeague(params.get("liga") ?? "");
+        const wantedGoal = params.get("objetivo");
+        if (wantedGoal && wantedGoal in GOALS) setGoal(wantedGoal as BoardGoal);
+        if (params.get("hierarquia") === "0") setCareer(false);
         setData(payload);
       })
       .catch(() => setFailed(true));
@@ -219,7 +355,11 @@ export function BigBoardClient() {
 
   const clubs = useMemo(() => (data ? boardClubs(data) : []), [data]);
   const needs = useMemo(() => (data && target ? squadNeeds(data, target, clubs) : []), [data, target, clubs]);
-  const board = useMemo(() => (data && target ? rankBoard(data, target, needs) : []), [data, target, needs]);
+  const ranked = useMemo(
+    () => (data && target ? rankBoard(data, target, needs, goal, career) : null),
+    [data, target, needs, goal, career],
+  );
+  const board = useMemo(() => ranked?.players ?? [], [ranked]);
   const scopeLeagues = useMemo(() => (data && target ? data.scopes[target.league] : []), [data, target]);
   const activeLeague = (scopeLeagues as string[]).includes(league) ? league : "";
 
@@ -229,18 +369,22 @@ export function BigBoardClient() {
     if (view !== "geral") params.set("ver", view);
     if (family) params.set("pos", family);
     if (activeLeague) params.set("liga", activeLeague);
+    if (goal !== "equilibrio") params.set("objetivo", goal);
+    if (!career) params.set("hierarquia", "0");
     window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
     try {
       window.localStorage.setItem(STORAGE_KEY, `${target.league}|${target.club}`);
     } catch {
       // sem armazenamento: só não lembra o clube
     }
-  }, [target, view, family, activeLeague]);
+  }, [target, view, family, activeLeague, goal, career]);
 
-  useEffect(() => setLimit(PAGE), [target, view, family, league, profile, query, maxAge, maxValue, nationality, ending, upgrade, showOwn]);
+  useEffect(() => setLimit(PAGE), [target, view, goal, career, family, league, profile, query, maxAge, maxValue, nationality, ending, upgrade, showOwn]);
 
   const profiles = useMemo(
-    () => (family ? [...new Set(board.filter((p) => p.f === family && p.pr).map((p) => p.pr!))].sort() : []),
+    () => (family
+      ? [...new Set(board.filter((p) => p.f === family).flatMap((p) => coversOf(p).map(([key]) => PROFILE_LABEL[key])))].sort()
+      : []),
     [board, family],
   );
   const activeProfile = profiles.includes(profile) ? profile : "";
@@ -253,7 +397,7 @@ export function BigBoardClient() {
       // Na visão por liga/posição o próprio recorte vira coluna.
       if (family && view !== "posicao" && player.f !== family) return false;
       if (activeLeague && view !== "liga" && player.lg !== activeLeague) return false;
-      if (activeProfile && view !== "posicao" && player.pr !== activeProfile) return false;
+      if (activeProfile && view !== "posicao" && !coversOf(player).some(([key]) => PROFILE_LABEL[key] === activeProfile)) return false;
       if (maxAge && (!player.b || year - player.b > maxAge)) return false;
       if (maxValue && (player.v == null || player.v > maxValue)) return false;
       if (nationality && (player.nt === "Brazil") !== (nationality === "br")) return false;
@@ -267,7 +411,8 @@ export function BigBoardClient() {
     });
   }, [board, data, view, family, activeLeague, activeProfile, query, maxAge, maxValue, nationality, ending, upgrade, showOwn]);
 
-  const openTable = (next: { family?: PositionFamily; league?: string }) => {
+  const openTable = (next: { family?: PositionFamily; league?: string; profile?: string }) => {
+    if (next.profile) setProfile(next.profile);
     if (next.family) setFamily(next.family);
     if (next.league) setLeague(next.league);
     setView("geral");
@@ -361,6 +506,32 @@ export function BigBoardClient() {
               ))}
             </div>
 
+            {view !== "raridade" ? (
+            <div className="bb-goal">
+              <span className="bb-goal-options" role="group" aria-label="Objetivo do clube">
+                {(Object.keys(GOALS) as BoardGoal[]).map((key) => (
+                  <button key={key} type="button" aria-pressed={goal === key} onClick={() => setGoal(key)}>
+                    {GOALS[key].label}
+                  </button>
+                ))}
+              </span>
+              <label title="Bônus pequeno (até +0,05) para quem jogou em ligas e torneios de elite">
+                <input type="checkbox" checked={career} onChange={(event) => setCareer(event.target.checked)} />
+                Contar hierarquia
+              </label>
+              <span className="bb-goal-note">{GOALS[goal].label}: {GOALS[goal].note}.</span>
+            </div>
+            ) : null}
+
+            {view === "raridade" && ranked ? (
+              <RarityTable
+                supply={ranked.supply}
+                family={family}
+                onOpen={(nextFamily, nextProfile) => openTable({ family: nextFamily, profile: nextProfile })}
+              />
+            ) : null}
+
+            {view !== "raridade" ? (
             <div className="bb-filters" aria-label="Filtros">
               <input
                 type="search"
@@ -439,6 +610,7 @@ export function BigBoardClient() {
                 Mostrar meu elenco
               </label>
             </div>
+            ) : null}
 
             {view === "geral" ? (
               <>
@@ -455,7 +627,8 @@ export function BigBoardClient() {
                         <th scope="col">Idade</th>
                         <th scope="col" title="Gols na competição em 2026">Gols</th>
                         <th scope="col" title="Assistências na competição em 2026">Assist.</th>
-                        <th scope="col" title="Índice da posição ajustado pela força da liga">Nível</th>
+                        <th scope="col" title="Nível + raridade + idade + custo + hierarquia">Prioridade</th>
+                        <th scope="col" title="Quanto ele joga hoje: índice da posição ajustado pela força da liga">Nível</th>
                         <th scope="col" title={`Nível − média dos titulares do ${target.club} na posição`}>vs titulares</th>
                         <th scope="col">Valor</th>
                         <th scope="col">Contrato</th>
@@ -481,7 +654,7 @@ export function BigBoardClient() {
                           </td>
                           <td className="bb-left">
                             {player.p ?? familyInfo(player.f).label}
-                            {player.pr ? <span className="bb-sub">{player.pr}</span> : null}
+                            <span className="bb-sub">{profileNames(player)}</span>
                           </td>
                           <td className="tabular">{player.b ? year - player.b : "—"}</td>
                           <td className="tabular">{player.g ?? "—"}</td>
@@ -490,13 +663,17 @@ export function BigBoardClient() {
                             <button
                               type="button"
                               aria-expanded={open === player.key}
-                              aria-label={`Nível ${dec(player.lv)}: ver como foi formado`}
-                              title={`Acima de ${player.pa}% da posição na Série A. Clique para ver o que forma o nível.`}
+                              aria-label={`Prioridade ${dec(player.priority.total)}: ver como foi formada`}
+                              title="Clique para ver o que forma a prioridade e o nível"
                               onClick={() => setOpen(open === player.key ? null : player.key)}
                             >
-                              {dec(player.lv)}
+                              {dec(player.priority.total)}
                               <i className={`fa-solid fa-chevron-${open === player.key ? "up" : "down"}`} aria-hidden="true" />
                             </button>
+                          </td>
+                          <td className="tabular" title={`Acima de ${player.pa}% da posição na Série A`}>
+                            {dec(player.lv)}
+                            <span className="bb-sub">{player.levelRank}º</span>
                           </td>
                           <td className={`tabular${player.gain == null ? "" : player.gain > 0 ? " bb-up" : " bb-down"}`}>
                             {player.gain == null ? "—" : signed(player.gain)}
@@ -511,7 +688,7 @@ export function BigBoardClient() {
                         </tr>
                         {open === player.key ? (
                           <tr className="bb-why-row">
-                            <td colSpan={13}>
+                            <td colSpan={14}>
                               <Breakdown player={player} data={data} />
                             </td>
                           </tr>
@@ -567,49 +744,32 @@ export function BigBoardClient() {
             ) : null}
 
             <details className="bb-method">
-              <summary>Como o nível é calculado</summary>
+              <summary>Como a prioridade é calculada</summary>
               <p>
-                Cada posição tem sua própria conta, com medidas por 90 minutos do Wyscout, do SofaScore e do mapa de ações,
-                mais GPS e constância. O atleta é comparado com a posição dele na liga e no ano. Depois entram a força da
-                liga e as temporadas de 2024 a {data.season} (cada ano para trás vale metade), com uma puxada para a média
-                quando há poucos minutos. 6,70 é o atleta médio da Série A na posição. Só entram atletas com{" "}
-                {data.min_minutes}+ minutos em {data.season}; goleiros ficam fora.
+                Prioridade = nível + raridade + idade + custo + hierarquia, tudo na escala do nível. Raridade: quanto ele está
+                acima de quem o substituiria (15º do mesmo perfil, com peso dois, e 30º da posição). Idade: mudança média de
+                rendimento nos próximos anos e, conforme o objetivo, no valor de revenda. Custo: valor de mercado contra o
+                esperado para nível, idade e posição; para este clube, diferenças abaixo de {euro(PRICE_FLOOR[target.league])} não
+                contam. Hierarquia: bônus de até 0,05 pelo nível das competições da carreira, com os últimos anos pesando mais.
+                Os pesos são escolha da comissão; no teste, a carreira não melhorou a previsão do ano seguinte.
+              </p>
+              <p>
+                Nível é quanto ele joga hoje. Cada posição tem sua conta, com medidas por 90 minutos do Wyscout, do SofaScore e
+                do mapa de ações, mais GPS e constância, contra a mesma posição na liga e no ano. Depois entram a força da liga e
+                as temporadas de 2024 a {data.season} (cada ano para trás vale metade, e metade de novo se foi em outra
+                posição), com uma puxada para a média quando há poucos minutos. 6,70 é o atleta médio da Série A na posição. Só
+                entram atletas com {data.min_minutes}+ minutos em {data.season}; goleiros ficam fora.
               </p>
               <p>
                 Constância é a % de jogos (45+ min) em que o atleta rende acima do jogo mediano da posição na liga. xKP, xPV,
                 xP, conduções e constância vêm do mapa de ações: em {data.season}, Séries A e B, Argentina, Chile, Colômbia e
                 Equador. Sem ele, entra a medida equivalente do Wyscout; o que falta sai da conta e o resto ocupa o peso.
               </p>
-              <div className="bb-table-wrap">
-                <table className="bb-strength bb-weights">
-                  <thead>
-                    <tr>
-                      <th scope="col" className="bb-left">Peso de cada medida</th>
-                      {(Object.keys(data.weights) as BoardRole[]).map((role) => (
-                        <th key={role} scope="col">{ROLE_LABEL[role]}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {Object.entries(data.measures).map(([measure, info]) => (
-                      <tr key={measure}>
-                        <td className="bb-left">
-                          {info.label}
-                          <span className="bb-sub">
-                            {info.group}
-                            {info.fallback ? ` · sem mapa: ${info.fallback.toLowerCase()}` : ""}
-                          </span>
-                        </td>
-                        {(Object.keys(data.weights) as BoardRole[]).map((role) => (
-                          <td key={role} className="tabular">
-                            {data.weights[role][measure] ? `${data.weights[role][measure]}%` : "—"}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <p>
+                Os pesos do nível são a média entre os escolhidos pela comissão e os aprendidos com o valor de mercado (nos meias,
+                só os da comissão). Em atacantes, meias e pontas, o peso do gol muda com o perfil.
+              </p>
+              <WeightsTable data={data} />
               <p>
                 A força da liga vem 85% de atletas que jogaram em duas ou mais ligas e 15% do valor de mercado. É uma
                 estimativa: use a ordem para montar a lista, não para decidir por centésimos. Titulares são os de mais

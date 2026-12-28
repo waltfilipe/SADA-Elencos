@@ -1,3 +1,4 @@
+import { boardSupply, priorityOf, type BoardGoal, type Priority } from "./boardPriority";
 import type { LeagueId } from "./leagues";
 import type { PositionFamily } from "./types";
 
@@ -42,16 +43,32 @@ export type BoardPlayer = {
   /** fim de contrato (AAAA-MM-DD) e clube dono, em empréstimo */
   ct?: string;
   ln?: string;
+  /** perfis que cobre (parcela de 35%+), somando 1 */
+  cv?: Record<string, number>;
+  /** bônus de hierarquia (carreira) e as competições de elite: [nome, jogos] */
+  h?: number;
+  hc?: [string, number][];
 };
 
 export type BoardScope = "serie-a" | "serie-b" | "serie-c";
 
 export type BoardRole = "zagueiros" | "laterais" | "meio-campistas" | "meias" | "pontas" | "atacantes";
 
-/** Medidas de uma função por grupo, do grupo mais pesado ao mais leve. */
-export function measureGroups(data: BoardData, role: BoardRole) {
+/** Pesos do atleta: os da função ou, onde há peso por perfil, a mistura dos perfis que ele cobre. */
+export function playerWeights(data: BoardData, player: BoardPlayer): Record<string, number> {
+  const base = data.weights[player.ro];
+  const profiles = data.profile_weights[player.ro];
+  if (!profiles || !player.cv) return base;
+  const covers = Object.entries(player.cv);
+  return Object.fromEntries(
+    Object.keys(base).map((measure) => [measure, covers.reduce((sum, [profile, share]) => sum + share * profiles[profile][measure], 0)]),
+  );
+}
+
+/** Medidas por grupo, do grupo mais pesado ao mais leve. */
+export function measureGroups(data: BoardData, weights: Record<string, number>) {
   const groups = new Map<string, { measure: string; weight: number; index: number }[]>();
-  Object.entries(data.weights[role]).forEach(([measure, weight], index) => {
+  Object.entries(weights).forEach(([measure, weight], index) => {
     const name = data.measures[measure].group;
     groups.set(name, [...(groups.get(name) ?? []), { measure, weight, index }]);
   });
@@ -73,6 +90,10 @@ export type BoardData = {
   measures: Record<string, { group: string; label: string; fallback?: string }>;
   /** peso (%) de cada medida por função */
   weights: Record<BoardRole, Record<string, number>>;
+  /** idem por perfil, nas funções em que o peso do gol muda com o perfil */
+  profile_weights: Partial<Record<BoardRole, Record<string, Record<string, number>>>>;
+  /** ln(valor) esperado por nível, idade e posição */
+  value_model: { roles: BoardRole[]; coef: number[] };
   season: string;
   generated: string;
   min_minutes: number;
@@ -83,7 +104,10 @@ export type BoardData = {
 
 export type RankedPlayer = BoardPlayer & {
   key: string;
-  /** posição no board, na liga, e na posição (board / liga) */
+  priority: Priority;
+  /** colocação só pelo nível */
+  levelRank: number;
+  /** colocação pela prioridade no board, na liga, e na posição (board / liga) */
   rank: number;
   leagueRank: number;
   famRank: number;
@@ -167,8 +191,8 @@ export function squadNeeds(data: BoardData, target: BoardClub, clubs: BoardClub[
   });
 }
 
-/** Board da Série do clube, com as colocações fixas (filtros da tela não mudam os números). */
-export function rankBoard(data: BoardData, target: BoardClub, needs: SquadNeed[]): RankedPlayer[] {
+/** Board da Série do clube, por prioridade, com as colocações fixas (filtros da tela não mudam os números). */
+export function rankBoard(data: BoardData, target: BoardClub, needs: SquadNeed[], goal: BoardGoal, career: boolean) {
   const leagues = new Set<string>(data.scopes[target.league]);
   const levels = new Map(needs.map((need) => [need.family, need.level]));
   const seen = new Map<string, number>();
@@ -178,13 +202,18 @@ export function rankBoard(data: BoardData, target: BoardClub, needs: SquadNeed[]
     return value;
   };
   // O arquivo já vem ordenado por nível (desempate: minutos).
-  return data.players
-    .filter((player) => leagues.has(player.lg))
-    .map((player, index) => {
+  const pool = data.players.filter((player) => leagues.has(player.lg));
+  const supply = boardSupply(pool, target.league);
+  const players = pool
+    .map((player, index) => ({ player, levelRank: index + 1, priority: priorityOf(data, supply, goal, career, player) }))
+    .sort((a, b) => b.priority.total - a.priority.total)
+    .map(({ player, levelRank, priority }, index): RankedPlayer => {
       const base = levels.get(player.f) ?? null;
       return {
         ...player,
         key: `${player.lg}|${player.id}`,
+        priority,
+        levelRank,
         rank: index + 1,
         leagueRank: next(player.lg),
         famRank: next(player.f),
@@ -193,4 +222,5 @@ export function rankBoard(data: BoardData, target: BoardClub, needs: SquadNeed[]
         own: playsFor(player, target.club),
       };
     });
+  return { players, supply };
 }

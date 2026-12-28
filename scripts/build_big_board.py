@@ -9,7 +9,12 @@
    subestima a distância: só entra nela quem mudou de liga E jogou 600+ min.
    O peso do mercado é uma escolha, não um número estimado (ver README).
 3. Média de 2024–26 ponderada por minutos (cada ano para trás vale 50%),
-   encolhida para a média da liga (900 minutos de peso).
+   encolhida para a média da liga (900 minutos de peso). Temporada passada em outra
+   posição vale metade.
+
+A prioridade (raridade, idade, custo e hierarquia) é somada ao nível na tela
+(``lib/bigBoard.ts``); daqui saem os insumos: perfis que o atleta cobre, valor esperado
+e bônus de carreira (data/big-board/careers.json, de ``fetch_careers.py``).
 
 Nível = 6,7 + 0,3 × z. Lê os dados dos outros dois sites (clones ao lado):
 
@@ -33,7 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from big_board_index import MEASURES, WEIGHTS, build_index
+from big_board_index import MEASURES, PROFILE_WEIGHTS, WEIGHTS, build_index, covered_profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 YEAR = 2026
@@ -45,6 +50,32 @@ FIRST_SEASON = 2024
 RIDGE = 0.5
 MIN_VALUES = 15
 LOW_CONFIDENCE_PAIRS = 200
+OTHER_ROLE = 0.5  # temporada passada em outra posição: prevê menos (r 0,24 contra 0,42)
+
+# Hierarquia: nível médio das competições da carreira (minutos; meia-vida de 6 anos). Bônus
+# pequeno, decisão da comissão: no teste a carreira não melhorou a previsão do ano seguinte.
+CAREERS = ROOT / "data/big-board/careers.json"
+CAREER_HALF_LIFE = 6
+CAREER_SHRINK = 1500  # minutos na régua 0,3
+CAREER_FLOOR, CAREER_TOP = 0.55, 0.80  # Séries A/B em sequência ≈ 0,55; elite ≈ 0,80
+CAREER_BONUS = 0.05
+COMPETITION_LEVEL = {comp: level for level, comps in {
+    1.0: "GB1 ES1 IT1 L1 FR1 CL FIWC EURO",
+    0.8: "PO1 NL1 EL BE1 TR1 RU1 COPA WMQ4 KLUB BRA1 CLI",
+    0.65: "CLQ ELQ AR1N ARG1 ARGC ARCA TDeC TDeA MEX1 MEXA POMX MLS1 GB2 ES2 SA1 GR1 UKR1 A1P1 A1P2 CS CCL IT2 L2 "
+          "SC1 A1 C1 DK1 SER1 TS1 KR1 PL1 UAE1 CIT CDR FAC DFB BRC UCOL SCIN",
+    0.5: "BRA2 CLPD COLP COL1 COLF CDLP EC1N PR1A PR1C URU1 URUC PO2 JAP1 RSK1 CSL QSL RO1 CDCA MEXB FR2 CB20 BCP1 BRCG",
+    0.35: "BRA3 BO1A BO1C VZ1A VZ1C ARG2 CLPI CL2B CO2T CO22 EC2L PAR2 URU2 PO3 BRPR BRCM BRRS BRSC BRNE BRGO BRPE "
+          "BRCB BRCE CHL1 EL1S EL1A COPO COLO ECUP",
+}.items() for comp in comps.split()}
+OTHER_COMPETITION = 0.25
+FRIENDLY = "FS"
+ELITE_LABEL = {
+    "GB1": "Premier League", "ES1": "LaLiga", "IT1": "Serie A da Itália", "L1": "Bundesliga", "FR1": "Ligue 1",
+    "CL": "Champions League", "FIWC": "Copa do Mundo", "EURO": "Eurocopa", "PO1": "Liga Portugal", "NL1": "Eredivisie",
+    "EL": "Liga Europa", "BE1": "Liga da Bélgica", "TR1": "Liga da Turquia", "RU1": "Liga da Rússia", "COPA": "Copa América",
+    "WMQ4": "Eliminatórias", "KLUB": "Mundial de Clubes", "BRA1": "Brasileirão", "CLI": "Libertadores",
+}
 
 BR = ["serie-a", "serie-b", "serie-c"]
 LATAM_1 = ["arg-primera", "uru-primera", "chi-primera", "col-primera", "ecu-primera",
@@ -74,11 +105,14 @@ def load_rows(site_dirs: dict[str, Path]) -> pd.DataFrame:
             files = [(YEAR, data / league / "players.json")]
             files += [(int(Path(f).parent.name), Path(f)) for f in glob.glob(str(data / league / "seasons/*/players.json"))]
             for season, path in files:
-                gps = {}  # o GPS só existe nos arquivos por posição
+                gps, shares = {}, {}  # GPS e parcelas de perfil só existem nos arquivos por posição
                 for family in path.parent.glob("family-*.json"):
                     for p in json.loads(family.read_text(encoding="utf-8"))["players"]:
                         if p.get("physical_run"):
                             gps[p["player_id"]] = p["physical_run"]
+                        cluster = p.get("cluster") or {}
+                        if cluster.get("shares"):
+                            shares[(p["player_id"], cluster.get("family"))] = cluster["shares"]
                 for p in json.loads(path.read_text(encoding="utf-8"))["players"]:
                     if (p.get("minutes") or 0) < MIN_MINUTES or p.get("rating") is None or p.get("position_family") not in FAMILIES:
                         continue
@@ -87,6 +121,7 @@ def load_rows(site_dirs: dict[str, Path]) -> pd.DataFrame:
                         "site": site, "league": league, "season": season, "pid": p["player_id"],
                         "name": p.get("name_display") or p["name"], "raw_name": p["name"], "club": p.get("club"),
                         "fam": p["position_family"], "pos": p.get("position"), "profile": p.get("profile"),
+                        "covers": covered_profiles(shares.get((p["player_id"], p["position_family"]))),
                         "minutes": p["minutes"], "rating": p["rating"], "gps": gps.get(p["player_id"]), "birth": p.get("birth_year"),
                         "foot": p.get("foot"), "nat": p.get("nationality"),
                         "ath": f"{site}:{p['athlete_id']}" if p.get("athlete_id") else None,
@@ -158,6 +193,35 @@ def market_strength(d: pd.DataFrame, leagues: list[str]) -> np.ndarray:
     return np.array([out.get(lg, second) for lg in leagues])
 
 
+def career_bonus(career: dict | None) -> tuple[float, list[list]]:
+    """Bônus de hierarquia (em nível) e as competições de elite da carreira: [nome, jogos]."""
+    if not career:
+        return 0.0, []
+    total = points = 0.0
+    games: dict[str, int] = {}
+    for comp, years in career.items():
+        if comp == FRIENDLY:
+            continue
+        for year, (played, minutes) in years.items():
+            w = minutes * 0.5 ** ((YEAR - int(year)) / CAREER_HALF_LIFE)
+            total += w
+            points += w * COMPETITION_LEVEL.get(comp, OTHER_COMPETITION)
+            if comp in ELITE_LABEL:
+                games[comp] = games.get(comp, 0) + played
+    rate = (points + 0.3 * CAREER_SHRINK) / (total + CAREER_SHRINK)
+    bonus = CAREER_BONUS * min(1.0, max(0.0, (rate - CAREER_FLOOR) / (CAREER_TOP - CAREER_FLOOR)))
+    best = sorted(games, key=lambda c: (-COMPETITION_LEVEL[c], -games[c]))[:4]
+    return round(bonus, 3), [[ELITE_LABEL[c], games[c]] for c in best]
+
+
+def value_model(rows: pd.DataFrame) -> dict:
+    """ln(valor) esperado por nível, idade e posição. Sem a liga: um atleta bom de liga barata sai como oportunidade."""
+    c = rows[rows.value.notna() & (rows.value > 0) & rows.birth.notna()]
+    roles, e, a = list(WEIGHTS), c.level - 6.7, YEAR - c.birth - 26
+    X = np.c_[np.ones(len(c)), e, e**2, a, a**2, *[c.role.eq(r).astype(float) for r in roles[1:]]]
+    return {"roles": roles, "coef": np.linalg.lstsq(X.astype(float), np.log(c.value.astype(float)), rcond=None)[0].round(5).tolist()}
+
+
 def fetch_sada_values(base: str | None) -> dict[tuple[str, str], float]:
     values: dict[tuple[str, str], float] = {}
     for league in BR if base else []:
@@ -192,7 +256,9 @@ def main() -> None:
 
     h = d[d.season >= FIRST_SEASON].copy()
     h["s"] = h.league.map(strength)
-    h["w"] = h.minutes * DECAY ** (YEAR - h.season)
+    now = h.who.map(main_row.role)
+    other = (h.season < YEAR) & now.notna() & h.role.ne(now)
+    h["w"] = h.minutes * DECAY ** (YEAR - h.season) * np.where(other, OTHER_ROLE, 1)
     h["wz"] = h.w * (h.z + h.s)
     agg = h.groupby("who")[["w", "wz"]].sum()
     prior = main_row.league.map(strength)
@@ -201,12 +267,14 @@ def main() -> None:
     main_row = main_row.sort_values(["level", "minutes"], ascending=False)
 
     sada = fetch_sada_values(args.sada_values)
+    careers = json.loads(CAREERS.read_text(encoding="utf-8")) if CAREERS.exists() else {}
     ref = {f: np.sort(main_row[(main_row.league == "serie-a") & (main_row.fam == f)].level.to_numpy()) for f in FAMILIES}
 
     players = []
     for r in main_row.to_dict("records"):
         est = None if r["value"] == r["value"] and r["value"] else sada.get((r["league"], r["pid"]))
         value = r["value"] if r["value"] == r["value"] else None
+        bonus, elite = career_bonus(careers.get(r["tm"]))
         clean = {
             "id": r["pid"], "lg": r["league"], "n": r["name"], "c": r["club"], "f": r["fam"], "p": r["pos"],
             "pr": r["profile"], "b": int(r["birth"]) if r["birth"] == r["birth"] and r["birth"] else None,
@@ -218,6 +286,7 @@ def main() -> None:
             "pa": int(round(100 * np.searchsorted(ref[r["fam"]], r["level"]) / len(ref[r["fam"]]))),
             "ph": r["photo"], "v": int(value) if value else (int(round(est, -4)) if est else None),
             "ve": 1 if est and not value else None, "ct": r["contract"], "ln": r["loan"],
+            "cv": {k: round(x, 2) for k, x in r["covers"].items()} or None, "h": bonus or None, "hc": elite or None,
         }
         players.append({k: v for k, v in clean.items() if v is not None and v == v})
 
@@ -227,7 +296,7 @@ def main() -> None:
     today = datetime.date.today().isoformat()
     out = ROOT / "public/big-board/board.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    board = {"season": str(YEAR), "generated": today, "min_minutes": MIN_MINUTES, "scopes": SCOPES, "measures": {m: {"group": g, "label": label, **({"fallback": alt} if alt else {})} for m, (g, label, _, alt) in MEASURES.items()}, "weights": WEIGHTS, "leagues": info, "players": players}
+    board = {"season": str(YEAR), "generated": today, "min_minutes": MIN_MINUTES, "scopes": SCOPES, "measures": {m: {"group": g, "label": label, **({"fallback": alt} if alt else {})} for m, (g, label, _, alt) in MEASURES.items()}, "weights": WEIGHTS, "profile_weights": {r: {p: {m: round(x, 1) for m, x in w.items()} for p, w in ps.items()} for r, ps in PROFILE_WEIGHTS.items()}, "value_model": value_model(main_row), "leagues": info, "players": players}
     out.write_text(json.dumps(board, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # Posições na ficha: [nível, board, liga, posição no board, posição na liga]
@@ -255,7 +324,7 @@ def main() -> None:
         target.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print(pd.DataFrame({"ponte": bridge, "mercado": market, "força": [strength[x] for x in leagues], "atletas ponte": [pairs.get(x, 0) for x in leagues]}, index=leagues).round(2).sort_values("força", ascending=False).to_string())
-    print(len(players), "atletas ·", {k: v["n"] for k, v in totals.items()}, "· valor estimado:", sum("ve" in p for p in players), "· sem valor:", sum("v" not in p for p in players))
+    print(len(players), "atletas ·", {k: v["n"] for k, v in totals.items()}, "· valor estimado:", sum("ve" in p for p in players), "· sem valor:", sum("v" not in p for p in players), "· sem carreira:", sum(t not in careers for t in main_row.tm))
 
 
 if __name__ == "__main__":

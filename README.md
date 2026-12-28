@@ -49,16 +49,37 @@ sites (colocação na ficha). Rode depois de rebuild de dados e publique os **tr
 Com o sada-test rodando local, `--sada-values http://localhost:3311` preenche o valor de quem não
 tem Transfermarkt (marcado com `*`).
 
+A ordem do board é a **prioridade** = nível + raridade + idade + custo + hierarquia, na escala do nível
+(`lib/boardPriority.ts`; roda no navegador porque depende da Série do clube e do objetivo):
+
+- **Raridade**: quanto o atleta está acima de quem o substituiria: 15º do mesmo perfil (peso 2) e 30º da
+  posição (peso 1), × 0,5 (0,35 em Revenda). Quem cobre dois perfis (35%+ em cada) mistura os dois. Trocar
+  os cortes (20º/10º, 45º/25º) muda no máximo 3 dos 50 primeiros.
+- **Idade**: mudança média de rendimento por idade nos próximos 1, 3 ou 4 anos (Ganhar agora, Equilíbrio,
+  Revenda), de 7.947 pares de temporadas 2022–26 (uma curva só: por posição ela oscila demais), mais parte
+  da mudança esperada no valor de revenda.
+- **Custo**: ln(valor) contra o esperado para nível, idade e posição (`value_model`; sem a liga, para um
+  atleta bom de liga barata sair como oportunidade). Preço abaixo de € 2 mi / 500 mil / 200 mil (clube da
+  Série A / B / C) conta como esse piso. Sem valor de mercado, ou com valor estimado, não há custo.
+- **Hierarquia**: até +0,05 pelo nível médio das competições da carreira (`COMPETITION_LEVEL`, minutos com
+  meia-vida de 6 anos), do Transfermarkt. É decisão da comissão e dá para desligar na tela: em 888 atletas,
+  saber a carreira não melhorou a previsão de 2026 (r 0,656 contra 0,657 sem ela).
+  `python scripts/fetch_careers.py` busca quem falta → `data/big-board/careers.json`; rode antes do build.
+
 O **nível** não usa a nota SADA (ela mede volume e estilo: não conta gols, xG, assistências nem
 passes-chave). `scripts/big_board_index.py` calcula um índice por posição:
 
 1. Cada medida (`MEASURES`: por 90, % de acerto, GPS, constância) vira z contra a mesma liga, ano e
    posição (600+ min, limite ±2,5; meia só contra meia, ponta só contra ponta quando há 12+ de cada).
-2. Cada função tem um peso por medida (`WEIGHTS`, soma 100). xKP, xPV, xP, conduções e constância vêm
+2. Cada função tem um peso por medida (`WEIGHTS`, soma 100): média entre os da comissão (`MANUAL_WEIGHTS`)
+   e os aprendidos com o valor de mercado de 2026 (`scripts/learn_big_board_weights.py`, 4.984 atletas dos
+   dois sites); nos meias, só os da comissão. Em atacantes, meias e pontas o peso do grupo Gol muda com o
+   perfil (`GOAL_SHARE`): mais em Finalizador e Ruptura, menos em Meia Ponta. xKP, xPV, xP, conduções e constância vêm
    do mapa de ações (2026: Séries A e B, Argentina, Chile, Colômbia, Equador). Sem ele entra a
    equivalente do Wyscout (`fallback`); o que falta sai e as outras medidas ocupam o peso.
    GPS: Séries A e B, Argentina, Chile, Colômbia, Equador e Uruguai (lido dos `family-*.json`).
-3. 2024–26 ponderado por minutos (cada ano para trás vale metade), mais a força da liga, encolhido
+3. 2024–26 ponderado por minutos (cada ano para trás vale metade; temporada passada em outra posição, metade
+   de novo, porque prevê menos: r 0,24 contra 0,42), mais a força da liga, encolhido
    para a média da liga (900 min). Nível = 6,7 + 0,3 × z. Goleiros ficam fora.
 
 - **Constância** = % de jogos (45+ min, 8+ jogos) acima do jogo mediano da posição na liga, com o
@@ -71,9 +92,11 @@ passes-chave). `scripts/big_board_index.py` calcula um índice por posição:
 - O CSV defensivo da Série A 2026 no sada-test para em 17/08 e o da B em 13/10; as recuperações vêm do
   mapa (temporada completa) e só "vezes driblado" ainda usa esse CSV.
 
-Os pesos são escolha de futebol. Correlação com o valor de mercado (descontada a idade) dentro da
-liga, índice × nota SADA: zagueiros 0,35 × 0,15, laterais 0,39 × 0,21, meio-campistas 0,33 × 0,15,
-meias 0,28 × 0,14, pontas 0,34 × 0,22, atacantes 0,36 × 0,28. Leia como coerência, não como prova.
+Correlação com o valor de mercado fora da amostra (descontados idade, liga e companheiros de clube), pesos
+da comissão × média: zagueiros 0,249 × 0,256, laterais 0,275 × 0,291, meio-campistas 0,212 × 0,217, pontas
+0,165 × 0,202, atacantes 0,225 × 0,232. Aprender pesos por perfil não melhorou. Os aprendidos puros acertam
+um pouco mais, mas premiam potencial e velocidade e derrubam quem decide jogo. Leia como coerência, não
+como prova.
 
 **Força da liga = 85% ponte + 15% mercado.** Ponte: 2,2 mil atletas que jogaram em 2+ ligas (efeito
 fixo por atleta). Mercado: valor mediano. O peso de 15% é escolha. Prevendo o índice de 2026 de 1.137

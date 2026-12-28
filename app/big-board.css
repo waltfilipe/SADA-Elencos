@@ -82,8 +82,28 @@
 .bb-method summary { color: var(--text); font-weight: 600; cursor: pointer; }
 .bb-method p { max-width: 78ch; }
 .bb-strength { max-width: 640px; }
-.bb-weights { max-width: 1100px; }
-.bb-weights td.bb-left { white-space: normal; }
+.bb-weights-role { display: block; margin: 0.6rem 0; font-size: 0.84rem; }
+
+.bb-goal { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.8rem; font-size: 0.8rem; }
+.bb-goal-options { display: inline-flex; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; }
+.bb-goal-options button { padding: 0.45rem 0.8rem; border: 0; border-left: 1px solid var(--line-2); background: none; color: var(--text-2); font-size: 0.82rem; cursor: pointer; }
+.bb-goal-options button:first-child { border-left: 0; }
+.bb-goal-options button:hover { color: var(--text); }
+.bb-goal-options button[aria-pressed="true"] { background: rgba(27, 231, 255, 0.12); color: var(--text); font-weight: 600; }
+.bb-goal-options button:focus-visible { outline-offset: -2px; }
+.bb-goal label { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--text-2); font-size: 0.8rem; cursor: pointer; }
+.bb-goal input { accent-color: var(--select); }
+.bb-goal-note, .bb-note { color: var(--text-3); }
+.bb-note { max-width: 78ch; margin: 0 0 0.8rem; font-size: 0.82rem; line-height: 1.5; }
+.bb-link { padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.bb-link:hover { text-decoration: underline; }
+.bb-table td.bb-names { min-width: 22rem; white-space: normal; }
+
+.bb-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem 1.4rem; margin: 0 0 1rem; }
+.bb-parts dt { color: var(--text-2); font-size: 0.76rem; font-weight: 600; }
+.bb-parts dd { margin: 0; color: var(--text-3); font-size: 0.74rem; line-height: 1.4; }
+.bb-parts dt + dd { color: var(--text); font-size: 1.05rem; font-weight: 650; }
+.bb-parts .is-total dt + dd { color: var(--select); }
 
 .bb-level button { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.5rem; border: 1px solid var(--line-2); border-radius: 6px; background: none; color: inherit; font-weight: inherit; cursor: pointer; }
 .bb-level button:hover, .bb-level button[aria-expanded="true"] { border-color: var(--select); }

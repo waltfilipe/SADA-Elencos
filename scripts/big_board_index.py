@@ -63,9 +63,9 @@ MEASURES: dict[str, tuple[str, str, tuple[str, ...], str]] = {
     "constancia": ("Constância", "Jogos acima da mediana da posição", (), ""),
 }
 
-# Pesos (%) por função. Volume defensivo cru (cortes, bloqueios) fica fora: mede quanto o
+# Pesos (%) escolhidos pela comissão, por função: ponto de partida do aprendizado. Volume defensivo cru (cortes, bloqueios) fica fora: mede quanto o
 # time é atacado. xPV entra por passe: por 90 ele é quase o número de passes (r 0,92–0,96).
-WEIGHTS: dict[str, dict[str, int]] = {
+MANUAL_WEIGHTS: dict[str, dict[str, float]] = {
     "zagueiros": {"ddef_pct": 10, "recuperacao": 8, "driblado": 6, "inter_posse": 5, "falta": 3, "aereo_pct": 8, "aereo_ok": 7,
                   "xp_acima": 7, "prog_ok": 6, "terco_ok": 5, "xpv_passe": 4, "dificil": 4, "cond_campo": 7, "npxg": 2,
                   "gps_vel": 5, "gps_sprints": 1, "constancia": 12},
@@ -85,7 +85,70 @@ WEIGHTS: dict[str, dict[str, int]] = {
                   "passe_area": 1, "prof_ok": 1, "cond_area": 4, "xt": 4, "falta_sofrida": 1, "aereo_pct": 3, "aereo_ok": 2,
                   "gps_sprints": 3, "gps_vel": 2, "constancia": 12},
 }
-assert all(sum(w.values()) == 100 and set(w) <= set(MEASURES) for w in WEIGHTS.values())
+
+# Pesos usados: média entre os manuais e os aprendidos com o valor de mercado de 2026
+# (scripts/learn_big_board_weights.py). Meias ficam com os manuais: ali aprender não ajudou.
+WEIGHTS: dict[str, dict[str, float]] = {
+    "zagueiros": {"ddef_pct": 9.1, "recuperacao": 6.5, "driblado": 4.1, "inter_posse": 3.3, "falta": 4.4, "aereo_pct": 7.7,
+                  "aereo_ok": 5.6, "xp_acima": 7.8, "prog_ok": 6.2, "terco_ok": 6.2, "xpv_passe": 4, "dificil": 3.4,
+                  "cond_campo": 7.4, "npxg": 4.2, "gps_vel": 7.5, "gps_sprints": 1.8, "constancia": 10.8},
+    "laterais": {"ddef_pct": 9.9, "driblado": 5, "recuperacao": 3.9, "inter_posse": 1.5, "xkp": 6.3, "xa": 4.3,
+                 "assist": 5, "passe_area": 1, "prof_ok": 2.1, "xp_acima": 5.4, "prog_ok": 2.3, "terco_ok": 2.4,
+                 "xpv_passe": 1.6, "xt": 7.4, "cond_terco": 3.4, "rec_prof": 6.3, "npxg": 4.4, "npg": 4.5,
+                 "gps_sprints": 5.7, "gps_vel": 7.3, "constancia": 10.3},
+    "meio-campistas": {"xp_acima": 5.7, "prog_ok": 5.2, "terco_ok": 4.4, "xpv_passe": 3.8, "dificil": 1.9, "xkp": 6.5,
+                       "xa": 4.2, "assist": 4.1, "prof_ok": 1.8, "passe_area": 2.6, "recuperacao": 8, "ddef_pct": 2.5,
+                       "driblado": 4.9, "inter_posse": 1.5, "falta": 3.9, "xt": 7, "cond_campo": 1.9, "npxg": 8.2,
+                       "npg": 6.7, "gps_km": 1.5, "gps_alta": 1, "constancia": 12.7},
+    "meias": {"xkp": 14, "assist": 10, "xa": 9, "passe_area": 2, "prof_ok": 2, "npg": 9, "npxg": 5, "chutes_gol": 2,
+              "rec_prof": 4, "xp_acima": 5, "terco_ok": 3, "xpv_passe": 3, "prog_ok": 2, "xt": 7, "cond_area": 4,
+              "drible_valor": 2, "recuperacao": 2, "gps_alta": 3, "constancia": 12},
+    "pontas": {"npg": 14.1, "npxg": 4.1, "chutes_gol": 3.2, "rec_prof": 7.2, "xkp": 8, "assist": 6.8, "xa": 6.9,
+               "passe_area": 1, "prof_ok": 2.7, "xt": 4.5, "cond_area": 3.4, "drible_valor": 2.5, "prog_ok": 4,
+               "xpv_passe": 3.1, "xp_acima": 3, "terco_ok": 4.1, "recuperacao": 1, "gps_vel": 5.9, "gps_sprints": 2,
+               "constancia": 12.5},
+    "atacantes": {"npg": 20.7, "npxg": 14, "chutes_gol": 7.9, "rec_prof": 5.6, "toques_area": 2, "xkp": 2.5, "assist": 4.3,
+                  "xa": 3.1, "passe_area": 2.9, "prof_ok": 2.6, "cond_area": 2.8, "xt": 5.6, "falta_sofrida": 1.9,
+                  "aereo_pct": 3.3, "aereo_ok": 1, "gps_sprints": 4, "gps_vel": 3.8, "constancia": 12},
+}
+assert all(abs(sum(w.values()) - 100) < 0.01 and set(w) <= set(MEASURES) for x in (MANUAL_WEIGHTS, WEIGHTS) for w in x.values())
+
+# Peso (%) do grupo Gol por perfil (escolha da comissão). O resto se reparte na proporção de
+# WEIGHTS; no meia ponta, o que sai do gol vai só para criação e passe.
+GOAL_SHARE: dict[str, dict[str, float]] = {
+    "atacantes": {"finalizador": 62, "movel": 57, "alvo": 55},
+    "meias": {"meia_ponta": 12, "driblador": 15, "ruptura": 28},
+    "pontas": {"meia_ponta": 22, "driblador": 24, "ruptura": 36},
+}
+COVER_SHARE = 35  # parcela (%) a partir da qual o atleta "cobre" um perfil
+
+
+def _shift_goal(weights: dict[str, float], goal: float, creative: bool) -> dict[str, float]:
+    group = {m: MEASURES[m][0] for m in weights}
+    now = sum(w for m, w in weights.items() if group[m] == "Gol")
+    takes = {m for m in weights if (group[m] in ("Criação", "Passe") if creative else group[m] != "Gol")}
+    pool = sum(weights[m] for m in takes)
+    return {m: w * goal / now if group[m] == "Gol" else w * (pool + now - goal) / pool if m in takes else w for m, w in weights.items()}
+
+
+PROFILE_WEIGHTS = {role: {p: _shift_goal(WEIGHTS[role], goal, p == "meia_ponta") for p, goal in shares.items()} for role, shares in GOAL_SHARE.items()}
+
+
+def covered_profiles(shares: object) -> dict[str, float]:
+    """Perfis que o atleta cobre (parcela de 35%+; o maior sempre entra), somando 1."""
+    if not isinstance(shares, dict) or not shares:
+        return {}
+    top = max(shares.values())
+    kept = {k: v for k, v in shares.items() if v >= COVER_SHARE or v == top}
+    return {k: v / sum(kept.values()) for k, v in kept.items()}
+
+
+def weights_of(role: str, covers: dict[str, float]) -> dict[str, float]:
+    by_profile = PROFILE_WEIGHTS.get(role)
+    if not by_profile or not covers:
+        return WEIGHTS[role]
+    return {m: sum(share * by_profile[p][m] for p, share in covers.items()) for m in WEIGHTS[role]}
+
 
 # Constância: o que forma o rendimento de cada jogo (por 90, z na liga e posição).
 GAME_WEIGHTS: dict[str, dict[str, float]] = {
@@ -339,12 +402,10 @@ def build_index(d: pd.DataFrame, repos: dict[str, Path]) -> pd.DataFrame:
     out["steady"] = x["constancia"] * 100
     final = pd.DataFrame({m: z[m].fillna(z[list(reserve)].mean(axis=1)) if reserve else z[m] for m, (_, _, reserve, _) in MEASURES.items()})
     for m in MEASURES:
+        out[f"z_{m}"] = final[m]
         out[f"pct_{m}"] = final[m].groupby(keys).rank(pct=True) * 100
-    total = pd.Series(np.nan, index=d.index)
-    for role, weights in WEIGHTS.items():
-        rows_of = roles.eq(role)
-        values = final.loc[rows_of, list(weights)]
-        weight = pd.Series(weights, dtype=float)
-        total[rows_of] = (values.fillna(0) * weight).sum(axis=1) / (values.notna() * weight).sum(axis=1)
+    weight = pd.DataFrame([weights_of(r, c) for r, c in zip(roles, d.covers)], index=d.index).reindex(columns=list(MEASURES)).fillna(0)
+    known = final[list(MEASURES)].notna()
+    total = (final[list(MEASURES)].fillna(0) * weight).sum(axis=1) / (known * weight).sum(axis=1)
     out["z"] = zscore(total)
     return out
