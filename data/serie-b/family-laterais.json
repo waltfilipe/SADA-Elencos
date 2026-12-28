@@ -89,7 +89,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 64.6,
@@ -104,7 +104,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 64.6,
         "display_value": "+0,3"
        }
@@ -6193,7 +6193,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0402,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -6416,7 +6416,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 97.7,
@@ -6431,7 +6431,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 97.7,
         "display_value": "+1,8"
        }
@@ -13276,7 +13276,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0357,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -13499,7 +13499,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 1.5,
@@ -13514,7 +13514,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 1.5,
         "display_value": "-2,5"
        }
@@ -16523,12 +16523,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0265,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.9163,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -16751,7 +16751,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 99.2,
@@ -16766,7 +16766,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 99.2,
         "display_value": "+2,4"
        }
@@ -23007,7 +23007,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0408,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -23230,7 +23230,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 71.5,
@@ -23245,7 +23245,7 @@
         "display_value": "3"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 71.5,
         "display_value": "+0,5"
        }
@@ -30212,7 +30212,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.034,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -30435,7 +30435,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 55.4,
@@ -30450,7 +30450,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 55.4,
         "display_value": "+0,1"
        }
@@ -36527,7 +36527,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0298,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -36750,7 +36750,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 42.3,
@@ -36765,7 +36765,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 42.3,
         "display_value": "-0,1"
        }
@@ -42256,7 +42256,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0356,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -42479,7 +42479,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 0.0,
@@ -42494,7 +42494,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 0.0,
         "display_value": "-3,7"
        }
@@ -42893,12 +42893,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0286,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8943,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -43121,7 +43121,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 100.0,
@@ -43136,7 +43136,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 100.0,
         "display_value": "+2,7"
        }
@@ -49045,7 +49045,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0269,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -49268,7 +49268,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 95.4,
@@ -49283,7 +49283,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 95.4,
         "display_value": "+1,7"
        }
@@ -54890,7 +54890,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0317,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -55113,7 +55113,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 82.3,
@@ -55128,7 +55128,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 82.3,
         "display_value": "+0,9"
        }
@@ -60859,7 +60859,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0281,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -61082,7 +61082,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 93.8,
@@ -61097,7 +61097,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 93.8,
         "display_value": "+1,4"
        }
@@ -65600,7 +65600,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0308,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -65823,7 +65823,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 63.8,
@@ -65838,7 +65838,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 63.8,
         "display_value": "+0,2"
        }
@@ -71433,7 +71433,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 50.0,
@@ -71448,7 +71448,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 50.0,
         "display_value": "-0,0"
        }
@@ -76539,7 +76539,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0303,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -76762,7 +76762,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 98.5,
@@ -76777,7 +76777,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 98.5,
         "display_value": "+2,2"
        }
@@ -82236,7 +82236,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0286,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -82459,7 +82459,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 86.9,
@@ -82474,7 +82474,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 86.9,
         "display_value": "+1,1"
        }
@@ -87247,7 +87247,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.031,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -87470,7 +87470,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 23.1,
@@ -87485,7 +87485,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 23.1,
         "display_value": "-0,6"
        }
@@ -92538,12 +92538,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0341,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8829,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -92766,7 +92766,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 24.6,
@@ -92781,7 +92781,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 24.6,
         "display_value": "-0,5"
        }
@@ -97566,7 +97566,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.031,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -97789,7 +97789,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 96.2,
@@ -97804,7 +97804,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 96.2,
         "display_value": "+1,8"
        }
@@ -101853,7 +101853,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0301,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -102076,7 +102076,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 92.3,
@@ -102091,7 +102091,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 92.3,
         "display_value": "+1,3"
        }
@@ -106988,7 +106988,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.029,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -107211,7 +107211,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 18.5,
@@ -107226,7 +107226,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 18.5,
         "display_value": "-0,8"
        }
@@ -111947,12 +111947,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0293,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8782,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -112175,7 +112175,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 94.6,
@@ -112190,7 +112190,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 94.6,
         "display_value": "+1,6"
        }
@@ -117809,7 +117809,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0325,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -118032,7 +118032,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 40.0,
@@ -118047,7 +118047,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 40.0,
         "display_value": "-0,2"
        }
@@ -123328,12 +123328,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0311,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.9118,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -123556,7 +123556,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 6.2,
@@ -123571,7 +123571,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 6.2,
         "display_value": "-1,5"
        }
@@ -128278,12 +128278,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0286,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.9131,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -128506,7 +128506,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 3.1,
@@ -128521,7 +128521,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 3.1,
         "display_value": "-1,7"
        }
@@ -133526,7 +133526,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0282,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -133749,7 +133749,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 79.2,
@@ -133764,7 +133764,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 79.2,
         "display_value": "+0,9"
        }
@@ -138949,7 +138949,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0308,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -139172,7 +139172,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 6.9,
@@ -139187,7 +139187,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 6.9,
         "display_value": "-1,4"
        }
@@ -143220,7 +143220,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 60.8,
@@ -143235,7 +143235,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 60.8,
         "display_value": "+0,2"
        }
@@ -147198,7 +147198,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0355,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -147421,7 +147421,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 73.1,
@@ -147436,7 +147436,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 73.1,
         "display_value": "+0,6"
        }
@@ -151333,7 +151333,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0303,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -151556,7 +151556,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 19.2,
@@ -151571,7 +151571,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 19.2,
         "display_value": "-0,8"
        }
@@ -156094,7 +156094,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0322,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -156317,7 +156317,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 80.8,
@@ -156332,7 +156332,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 80.8,
         "display_value": "+0,9"
        }
@@ -160603,7 +160603,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 22.3,
@@ -160618,7 +160618,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 22.3,
         "display_value": "-0,6"
        }
@@ -165129,12 +165129,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0318,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8701,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -165357,7 +165357,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 90.0,
@@ -165372,7 +165372,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 90.0,
         "display_value": "+1,2"
        }
@@ -169405,7 +169405,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0311,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -169628,7 +169628,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 93.1,
@@ -169643,7 +169643,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 93.1,
         "display_value": "+1,4"
        }
@@ -173548,7 +173548,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0313,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -173771,7 +173771,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 2.3,
@@ -173786,7 +173786,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 2.3,
         "display_value": "-2,0"
        }
@@ -178257,12 +178257,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.032,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8819,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -178485,7 +178485,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 73.8,
@@ -178500,7 +178500,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 73.8,
         "display_value": "+0,7"
        }
@@ -182193,7 +182193,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 17.7,
@@ -182208,7 +182208,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 17.7,
         "display_value": "-0,8"
        }
@@ -186103,7 +186103,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 56.2,
@@ -186118,7 +186118,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 56.2,
         "display_value": "+0,1"
        }
@@ -190425,7 +190425,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0294,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -190649,7 +190649,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 96.9,
@@ -190664,7 +190664,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 96.9,
         "display_value": "+1,8"
        }
@@ -191239,7 +191239,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0347,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -191462,7 +191462,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 87.7,
@@ -191477,7 +191477,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 87.7,
         "display_value": "+1,1"
        }
@@ -195256,7 +195256,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0286,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -195480,7 +195480,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 50.8,
@@ -195495,7 +195495,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 50.8,
         "display_value": "-0,0"
        }
@@ -195974,7 +195974,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 13.8,
@@ -195989,7 +195989,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 13.8,
         "display_value": "-1,0"
        }
@@ -199372,12 +199372,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0298,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8942,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -199604,7 +199604,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 69.2,
@@ -199619,7 +199619,7 @@
         "display_value": "5"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 69.2,
         "display_value": "+0,4"
        }
@@ -203470,7 +203470,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.032,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -203693,7 +203693,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 29.2,
@@ -203708,7 +203708,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 29.2,
         "display_value": "-0,5"
        }
@@ -207779,7 +207779,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0299,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -208003,7 +208003,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 30.0,
@@ -208018,7 +208018,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 30.0,
         "display_value": "-0,5"
        }
@@ -211301,12 +211301,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0285,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.9133,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -211509,7 +211509,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 77.7,
@@ -211524,7 +211524,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 77.7,
         "display_value": "+0,8"
        }
@@ -214899,7 +214899,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0289,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -215123,7 +215123,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 58.5,
@@ -215138,7 +215138,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 58.5,
         "display_value": "+0,1"
        }
@@ -218247,7 +218247,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 66.2,
@@ -218262,7 +218262,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 66.2,
         "display_value": "+0,3"
        }
@@ -221491,7 +221491,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0341,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -221714,7 +221714,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 4.6,
@@ -221729,7 +221729,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 4.6,
         "display_value": "-1,7"
        }
@@ -225130,12 +225130,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0456,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.9244,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -225358,7 +225358,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 13.1,
@@ -225373,7 +225373,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 13.1,
         "display_value": "-1,0"
        }
@@ -228824,12 +228824,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0399,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.87,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -229053,7 +229053,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 16.2,
@@ -229068,7 +229068,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 16.2,
         "display_value": "-0,9"
        }
@@ -232555,12 +232555,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0314,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8893,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -232784,7 +232784,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 20.8,
@@ -232799,7 +232799,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 20.8,
         "display_value": "-0,6"
        }
@@ -235924,7 +235924,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 0.8,
@@ -235939,7 +235939,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 0.8,
         "display_value": "-2,6"
        }
@@ -238196,7 +238196,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 85.4,
@@ -238211,7 +238211,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 85.4,
         "display_value": "+1,0"
        }
@@ -241606,7 +241606,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 32.3,
@@ -241621,7 +241621,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 32.3,
         "display_value": "-0,4"
        }
@@ -244331,7 +244331,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0278,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -244554,7 +244554,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 86.2,
@@ -244569,7 +244569,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 86.2,
         "display_value": "+1,0"
        }
@@ -247644,7 +247644,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0317,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -247867,7 +247867,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 83.8,
@@ -247882,7 +247882,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 83.8,
         "display_value": "+1,0"
        }
@@ -251003,7 +251003,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0295,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -251226,7 +251226,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 84.6,
@@ -251241,7 +251241,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 84.6,
         "display_value": "+1,0"
        }
@@ -254486,7 +254486,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0329,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -254709,7 +254709,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 7.7,
@@ -254724,7 +254724,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 7.7,
         "display_value": "-1,2"
        }
@@ -257761,12 +257761,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0303,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.891,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -257989,7 +257989,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 90.8,
@@ -258004,7 +258004,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 90.8,
         "display_value": "+1,2"
        }
@@ -260707,7 +260707,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0339,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -260931,7 +260931,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 78.5,
@@ -260946,7 +260946,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 78.5,
         "display_value": "+0,8"
        }
@@ -263547,7 +263547,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.029,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -263770,7 +263770,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 88.5,
@@ -263785,7 +263785,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 88.5,
         "display_value": "+1,1"
        }
@@ -266764,7 +266764,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0297,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -266987,7 +266987,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 27.7,
@@ -267002,7 +267002,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 27.7,
         "display_value": "-0,5"
        }
@@ -269517,12 +269517,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0315,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8718,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -269745,7 +269745,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 91.5,
@@ -269760,7 +269760,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 91.5,
         "display_value": "+1,3"
        }
@@ -272779,7 +272779,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.029,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -273002,7 +273002,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 54.6,
@@ -273017,7 +273017,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 54.6,
         "display_value": "+0,1"
        }
@@ -275486,7 +275486,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0294,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -275711,7 +275711,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 23.8,
@@ -275726,7 +275726,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 23.8,
         "display_value": "-0,6"
        }
@@ -276201,7 +276201,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 62.3,
@@ -276216,7 +276216,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 62.3,
         "display_value": "+0,2"
        }
@@ -279077,7 +279077,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0307,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -279300,7 +279300,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 28.5,
@@ -279315,7 +279315,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 28.5,
         "display_value": "-0,5"
        }
@@ -282072,12 +282072,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.032,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8906,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -282302,7 +282302,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 70.8,
@@ -282317,7 +282317,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 70.8,
         "display_value": "+0,5"
        }
@@ -285240,7 +285240,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0286,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -285390,7 +285390,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 15.4,
@@ -285405,7 +285405,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 15.4,
         "display_value": "-0,9"
        }
@@ -287559,12 +287559,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0291,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.901,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -287788,7 +287788,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 48.5,
@@ -287803,7 +287803,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 48.5,
         "display_value": "-0,1"
        }
@@ -290590,12 +290590,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.035,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8973,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -290818,7 +290818,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 59.2,
@@ -290833,7 +290833,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 59.2,
         "display_value": "+0,1"
        }
@@ -293102,7 +293102,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0315,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -293325,7 +293325,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 21.5,
@@ -293340,7 +293340,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 21.5,
         "display_value": "-0,6"
        }
@@ -295615,7 +295615,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0307,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -295839,7 +295839,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 33.1,
@@ -295854,7 +295854,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 33.1,
         "display_value": "-0,4"
        }
@@ -298267,12 +298267,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0334,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8915,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -298496,7 +298496,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 16.9,
@@ -298511,7 +298511,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 16.9,
         "display_value": "-0,8"
        }
@@ -300467,12 +300467,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0332,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8816,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -300695,7 +300695,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 67.7,
@@ -300710,7 +300710,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 67.7,
         "display_value": "+0,3"
        }
@@ -301185,7 +301185,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 68.5,
@@ -301200,7 +301200,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 68.5,
         "display_value": "+0,4"
        }
@@ -303399,7 +303399,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 3.8,
@@ -303414,7 +303414,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 3.8,
         "display_value": "-1,7"
        }
@@ -303870,12 +303870,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0278,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8834,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -304099,7 +304099,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 56.9,
@@ -304114,7 +304114,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 56.9,
         "display_value": "+0,1"
        }
@@ -306601,7 +306601,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0321,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -306824,7 +306824,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 75.4,
@@ -306839,7 +306839,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 75.4,
         "display_value": "+0,7"
        }
@@ -309030,7 +309030,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.035,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -309254,7 +309254,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 61.5,
@@ -309269,7 +309269,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 61.5,
         "display_value": "+0,2"
        }
@@ -311502,7 +311502,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0544,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -311726,7 +311726,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 39.2,
@@ -311741,7 +311741,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 39.2,
         "display_value": "-0,2"
        }
@@ -313994,12 +313994,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0273,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.9034,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -314222,7 +314222,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 33.8,
@@ -314237,7 +314237,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 33.8,
         "display_value": "-0,4"
        }
@@ -316511,7 +316511,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0294,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -316734,7 +316734,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 83.1,
@@ -316749,7 +316749,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 83.1,
         "display_value": "+0,9"
        }
@@ -318894,7 +318894,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0543,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -319118,7 +319118,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 34.6,
@@ -319133,7 +319133,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 34.6,
         "display_value": "-0,3"
        }
@@ -321016,12 +321016,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0294,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8778,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -321244,7 +321244,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 10.8,
@@ -321259,7 +321259,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 10.8,
         "display_value": "-1,1"
        }
@@ -323064,7 +323064,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 14.6,
@@ -323079,7 +323079,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 14.6,
         "display_value": "-0,9"
        }
@@ -324640,12 +324640,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0261,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.9268,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -324868,7 +324868,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 43.8,
@@ -324883,7 +324883,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 43.8,
         "display_value": "-0,1"
        }
@@ -326204,12 +326204,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0342,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.864,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -326433,7 +326433,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 60.0,
@@ -326448,7 +326448,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 60.0,
         "display_value": "+0,1"
        }
@@ -328478,7 +328478,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0294,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -328701,7 +328701,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 26.9,
@@ -328716,7 +328716,7 @@
         "display_value": "2"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 26.9,
         "display_value": "-0,5"
        }
@@ -329193,7 +329193,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 81.5,
@@ -329208,7 +329208,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 81.5,
         "display_value": "+0,9"
        }
@@ -331275,7 +331275,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 25.4,
@@ -331290,7 +331290,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 25.4,
         "display_value": "-0,5"
        }
@@ -332263,7 +332263,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 76.9,
@@ -332278,7 +332278,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 76.9,
         "display_value": "+0,7"
        }
@@ -333971,7 +333971,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0365,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -334194,7 +334194,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 63.1,
@@ -334209,7 +334209,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 63.1,
         "display_value": "+0,2"
        }
@@ -336028,7 +336028,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0273,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -336253,7 +336253,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 74.6,
@@ -336268,7 +336268,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 74.6,
         "display_value": "+0,7"
        }
@@ -338083,7 +338083,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 36.2,
@@ -338098,7 +338098,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 36.2,
         "display_value": "-0,3"
        }
@@ -339677,12 +339677,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0294,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8698,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -339905,7 +339905,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 40.8,
@@ -339920,7 +339920,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 40.8,
         "display_value": "-0,2"
        }
@@ -341469,12 +341469,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0256,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.9154,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -341670,7 +341670,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 35.4,
@@ -341685,7 +341685,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 35.4,
         "display_value": "-0,3"
        }
@@ -343264,7 +343264,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 8.5,
@@ -343279,7 +343279,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 8.5,
         "display_value": "-1,2"
        }
@@ -344530,7 +344530,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 31.5,
@@ -344545,7 +344545,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 31.5,
         "display_value": "-0,4"
        }
@@ -345441,7 +345441,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B-",
       "percentile": 57.7,
@@ -345456,7 +345456,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 57.7,
         "display_value": "+0,1"
        }
@@ -346831,7 +346831,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0303,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -347056,7 +347056,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 5.4,
@@ -347071,7 +347071,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 5.4,
         "display_value": "-1,5"
        }
@@ -347772,7 +347772,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 80.0,
@@ -347787,7 +347787,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 80.0,
         "display_value": "+0,9"
        }
@@ -348857,7 +348857,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0269,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -349005,7 +349005,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 20.0,
@@ -349020,7 +349020,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 20.0,
         "display_value": "-0,7"
        }
@@ -350565,7 +350565,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 11.5,
@@ -350580,7 +350580,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 11.5,
         "display_value": "-1,1"
        }
@@ -352097,7 +352097,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 72.3,
@@ -352112,7 +352112,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 72.3,
         "display_value": "+0,6"
        }
@@ -353477,7 +353477,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0313,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -353704,7 +353704,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 36.9,
@@ -353719,7 +353719,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 36.9,
         "display_value": "-0,3"
        }
@@ -355014,7 +355014,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 30.8,
@@ -355029,7 +355029,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 30.8,
         "display_value": "-0,5"
        }
@@ -356130,7 +356130,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B+",
       "percentile": 76.2,
@@ -356145,7 +356145,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 76.2,
         "display_value": "+0,7"
        }
@@ -357480,7 +357480,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 10.0,
@@ -357495,7 +357495,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 10.0,
         "display_value": "-1,1"
        }
@@ -357897,12 +357897,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0387,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8736,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -358126,7 +358126,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 12.3,
@@ -358141,7 +358141,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 12.3,
         "display_value": "-1,1"
        }
@@ -359066,7 +359066,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 53.8,
@@ -359081,7 +359081,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 53.8,
         "display_value": "+0,0"
        }
@@ -359544,7 +359544,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 47.7,
@@ -359559,7 +359559,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 47.7,
         "display_value": "-0,1"
        }
@@ -360626,7 +360626,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C-",
       "percentile": 26.2,
@@ -360641,7 +360641,7 @@
         "display_value": "5"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 26.2,
         "display_value": "-0,5"
        }
@@ -361118,7 +361118,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "D",
       "percentile": 9.2,
@@ -361133,7 +361133,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 9.2,
         "display_value": "-1,2"
        }
@@ -361854,7 +361854,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 66.9,
@@ -361869,7 +361869,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 66.9,
         "display_value": "+0,3"
        }
@@ -362902,7 +362902,7 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0387,
       "resid_sd": 0.0604,
       "train_n90": 21.19
@@ -363133,7 +363133,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 38.5,
@@ -363148,7 +363148,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 38.5,
         "display_value": "-0,2"
        }
@@ -363849,7 +363849,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 45.4,
@@ -363864,7 +363864,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 45.4,
         "display_value": "-0,1"
        }
@@ -364474,12 +364474,12 @@
       "resid_sd": 0.1688,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.0336,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.8486,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -364707,7 +364707,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 70.0,
@@ -364722,7 +364722,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 70.0,
         "display_value": "+0,4"
        }
@@ -365479,7 +365479,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 37.7,
@@ -365494,7 +365494,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 37.7,
         "display_value": "-0,2"
        }
@@ -365914,7 +365914,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "B",
       "percentile": 65.4,
@@ -365929,7 +365929,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 65.4,
         "display_value": "+0,3"
        }
@@ -366391,7 +366391,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 41.5,
@@ -366406,7 +366406,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 41.5,
         "display_value": "-0,1"
        }
@@ -366872,7 +366872,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 43.1,
@@ -366887,7 +366887,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 43.1,
         "display_value": "-0,1"
        }
@@ -367445,7 +367445,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C",
       "percentile": 44.6,
@@ -367460,7 +367460,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 44.6,
         "display_value": "-0,1"
        }
@@ -367880,7 +367880,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 46.9,
@@ -367895,7 +367895,7 @@
         "display_value": "3"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 46.9,
         "display_value": "-0,1"
        }
@@ -368359,7 +368359,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 51.5,
@@ -368374,7 +368374,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 51.5,
         "display_value": "-0,0"
        }
@@ -368932,7 +368932,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 52.3,
@@ -368947,7 +368947,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 52.3,
         "display_value": "+0,0"
        }
@@ -369409,7 +369409,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "A",
       "percentile": 89.2,
@@ -369424,7 +369424,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 89.2,
         "display_value": "+1,1"
        }
@@ -369898,7 +369898,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 49.2,
@@ -369913,7 +369913,7 @@
         "display_value": "1"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 49.2,
         "display_value": "-0,1"
        }
@@ -370363,7 +370363,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 46.2,
@@ -370378,7 +370378,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 46.2,
         "display_value": "-0,1"
        }
@@ -370763,12 +370763,12 @@
       "resid_sd": 0.8873,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Erros Totais": {
+     "Saldo Defensivo::Erros Totais": {
       "predicted": 0.029,
       "resid_sd": 0.0604,
       "train_n90": 21.19
      },
-     "Eficiência Defensiva::Índice de Eficiência": {
+     "Saldo Defensivo::Índice do Saldo": {
       "predicted": -0.9214,
       "resid_sd": 0.6461,
       "train_n90": 20.13
@@ -371009,7 +371009,7 @@
       "stats": []
      },
      {
-      "label": "Eficiência Defensiva",
+      "label": "Saldo Defensivo",
       "kind": "def_efficiency_group",
       "grade": "C+",
       "percentile": 53.1,
@@ -371024,7 +371024,7 @@
         "display_value": "0"
        },
        {
-        "label": "Índice de Eficiência",
+        "label": "Índice do Saldo",
         "percentile": 53.1,
         "display_value": "+0,0"
        }

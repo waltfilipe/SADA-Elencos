@@ -91,7 +91,7 @@ export function certosFeaturesForLabel(
   const item = findAspect(flattenAspects(player), label);
   if (!item) return [];
 
-  const subSkip = new Set(["Erros Totais", "Eficiência Defensiva", "Eficiência", "Eficiência de finalização"]);
+  const subSkip = new Set(["Erros Totais", "Saldo Defensivo", "Eficiência", "Eficiência de finalização"]);
 
   if (item.kind === "pass_certos" && item.certos_per90 != null) {
     return [{ key: "certos/90", value: item.certos_per90 }];
@@ -173,7 +173,7 @@ export function buildCertosModel(
     // a % daquele stat, não uma média do bloco inteiro.
     for (const section of sections) {
       for (const label of section.labels) {
-        if (label === "Eficiência Defensiva") continue;
+        if (label === "Saldo Defensivo") continue;
         if (!metricLabels.has(label)) continue;
         const collected = new Set<string>();
         for (const player of pool) {
@@ -191,7 +191,7 @@ export function buildCertosModel(
     for (const section of sections) {
       const collected = new Set<string>();
       for (const label of section.labels) {
-        if (label === "Eficiência Defensiva") continue;
+        if (label === "Saldo Defensivo") continue;
         for (const player of pool) {
           for (const f of certosFeaturesForLabel(player, label)) {
             collected.add(`${label} · ${f.key}`);

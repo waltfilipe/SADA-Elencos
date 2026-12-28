@@ -2623,7 +2623,7 @@
     "n": 386,
     "y_sd": 5.823013605456155
   },
-  "laterais|Eficiência Defensiva::Erros Totais": {
+  "laterais|Saldo Defensivo::Erros Totais": {
     "mean": [
       0.008385177088295242,
       0.005214791216941163,
@@ -2655,7 +2655,7 @@
     "n": 386,
     "y_sd": 0.06062810168997546
   },
-  "laterais|Eficiência Defensiva::Índice de Eficiência": {
+  "laterais|Saldo Defensivo::Índice do Saldo": {
     "mean": [
       -0.9452830188679243,
       -0.9641509433962259,
@@ -3711,7 +3711,7 @@
     "n": 398,
     "y_sd": 5.414796133861694
   },
-  "meio-campistas|Eficiência Defensiva::Erros Totais": {
+  "meio-campistas|Saldo Defensivo::Erros Totais": {
     "mean": [
       0.010246313564035487,
       0.008172579554225455,
@@ -3743,7 +3743,7 @@
     "n": 398,
     "y_sd": 0.05615600588304808
   },
-  "meio-campistas|Eficiência Defensiva::Índice de Eficiência": {
+  "meio-campistas|Saldo Defensivo::Índice do Saldo": {
     "mean": [
       -0.9014184397163121,
       -0.870921985815603,
@@ -4607,7 +4607,7 @@
     "n": 391,
     "y_sd": 6.204959897671823
   },
-  "zagueiros|Eficiência Defensiva::Erros Totais": {
+  "zagueiros|Saldo Defensivo::Erros Totais": {
     "mean": [
       0.014143213517779621,
       0.009924730734925658,
@@ -4639,7 +4639,7 @@
     "n": 391,
     "y_sd": 0.06586132282792535
   },
-  "zagueiros|Eficiência Defensiva::Índice de Eficiência": {
+  "zagueiros|Saldo Defensivo::Índice do Saldo": {
     "mean": [
       -0.9190909090909087,
       -0.9445454545454542,

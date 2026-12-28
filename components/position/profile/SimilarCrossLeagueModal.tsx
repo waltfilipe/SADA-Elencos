@@ -134,9 +134,9 @@ export function SimilarCrossLeagueModal({
 
   const referencePhoto = player.transfermarkt?.photo;
   const positionSections = useMemo(() => statSectionsForFamily(family), [family]);
-  // "Eficiência Defensiva" never enters the distance model (z-score, not per-90 volume).
+  // "Saldo Defensivo" never enters the distance model (z-score, not per-90 volume).
   const allMetricLabels = useMemo(
-    () => positionSections.flatMap((section) => section.labels).filter((label) => label !== "Eficiência Defensiva"),
+    () => positionSections.flatMap((section) => section.labels).filter((label) => label !== "Saldo Defensivo"),
     [positionSections],
   );
   const [pickedMetrics, setPickedMetrics] = useState<ReadonlySet<string>>(() => new Set(allMetricLabels));
@@ -326,7 +326,7 @@ export function SimilarCrossLeagueModal({
                 </div>
                 <div className="similar-metric-groups">
                   {positionSections.map((section) => {
-                    const labels = section.labels.filter((label) => label !== "Eficiência Defensiva");
+                    const labels = section.labels.filter((label) => label !== "Saldo Defensivo");
                     if (!labels.length) return null;
                     return (
                       <div key={section.title} className={`similar-metric-group tone-${section.tone}`}>

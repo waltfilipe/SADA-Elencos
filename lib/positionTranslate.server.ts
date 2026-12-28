@@ -167,7 +167,7 @@ export function positionViewFor(
   const poolFeatures = (labels: string[]) => {
     const ids = new Set<string>();
     for (const label of labels) {
-      if (label === "Eficiência Defensiva") continue;
+      if (label === "Saldo Defensivo") continue;
       for (const player of pool) {
         for (const feature of certosFeaturesForLabel(player, label)) ids.add(`${label} · ${feature.key}`);
       }

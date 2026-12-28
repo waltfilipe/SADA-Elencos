@@ -19,7 +19,7 @@ const ZAG_STAT_SECTIONS: StatSectionSpec[] = [
   {
     title: "Defensivos",
     tone: "defensivos",
-    labels: ["Duelos Defensivos", "Ações Defensivas e Recuperações", "Eficiência Defensiva"],
+    labels: ["Duelos Defensivos", "Ações Defensivas e Recuperações", "Saldo Defensivo"],
   },
   {
     title: "Aéreo",
@@ -42,7 +42,7 @@ const LAT_STAT_SECTIONS: StatSectionSpec[] = [
   {
     title: "Defensivos",
     tone: "defensivos",
-    labels: ["Duelos Defensivos", "Ações Defensivas e Recuperações", "Eficiência Defensiva", "Duelos Aéreos"],
+    labels: ["Duelos Defensivos", "Ações Defensivas e Recuperações", "Saldo Defensivo", "Duelos Aéreos"],
   },
   {
     title: "Passes",
@@ -70,7 +70,7 @@ const MC_STAT_SECTIONS: StatSectionSpec[] = [
   {
     title: "Defensivos",
     tone: "defensivos",
-    labels: ["Duelos Defensivos", "Ações Defensivas e Recuperações", "Eficiência Defensiva", "Duelos Aéreos"],
+    labels: ["Duelos Defensivos", "Ações Defensivas e Recuperações", "Saldo Defensivo", "Duelos Aéreos"],
   },
   {
     title: "Passes",
