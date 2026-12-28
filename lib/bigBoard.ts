@@ -19,8 +19,13 @@ export type BoardPlayer = {
   nt?: string;
   /** minutos em 2026 */
   m: number;
-  /** nota SADA na própria liga */
-  r: number;
+  /** função usada nos pesos (a família "extremos" se divide em meias e pontas) */
+  ro: BoardRole;
+  /** gols e assistências em 2026, na competição */
+  g?: number;
+  a?: number;
+  /** percentil em cada bloco (ordem de `BoardData.blocks`), na liga e posição */
+  bl: (number | null)[];
   /** nível na régua da Série A (2 casas; `s` = 3 casas, para ordenar) */
   lv: number;
   s: number;
@@ -37,7 +42,34 @@ export type BoardPlayer = {
 
 export type BoardScope = "serie-a" | "serie-b" | "serie-c";
 
+export type BoardRole = "zagueiros" | "laterais" | "meio-campistas" | "meias" | "pontas" | "atacantes";
+
+export const ROLE_LABEL: Record<BoardRole, string> = {
+  zagueiros: "Zagueiros",
+  laterais: "Laterais",
+  "meio-campistas": "Meio-campistas",
+  meias: "Meias",
+  pontas: "Pontas",
+  atacantes: "Atacantes",
+};
+
+export const BLOCK_LABEL: Record<string, { label: string; hint: string }> = {
+  finalizacao: { label: "Finalização", hint: "gols e xG sem pênalti, chutes no gol, toques na área" },
+  criacao: { label: "Criação", hint: "xA, assistências, passes para finalização, passes-chave e para a área" },
+  construcao: { label: "Construção", hint: "passes certos progressivos, para o terço final e longos, volume e precisão" },
+  conducao: { label: "Condução", hint: "corridas progressivas e, no mapa de ações, perigo e avanço das conduções" },
+  drible: { label: "Drible", hint: "dribles certos, % de acerto, faltas sofridas, acelerações, dribles no terço final" },
+  profundidade: { label: "Profundidade", hint: "passes em profundidade recebidos, toques na área, conduções para a área" },
+  defesa: { label: "Defesa", hint: "% de duelos ganhos, recuperações, interceptações ajustadas à posse, vezes driblado" },
+  aereo: { label: "Jogo aéreo", hint: "duelos aéreos ganhos e % de acerto" },
+  seguranca: { label: "Segurança", hint: "poucos erros que geram chute ou gol, poucas faltas, poucas vezes driblado" },
+  sofascore: { label: "Nota SofaScore", hint: "média das notas por jogo" },
+};
+
 export type BoardData = {
+  blocks: string[];
+  /** peso (%) de cada bloco por função */
+  weights: Record<BoardRole, Record<string, number>>;
   season: string;
   generated: string;
   min_minutes: number;

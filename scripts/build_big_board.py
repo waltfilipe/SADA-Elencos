@@ -1,16 +1,14 @@
 """Big Board: um nível único por atleta, na régua da Série A.
 
-A nota SADA é relativa à liga e à posição (mediana 6,7 em todas). Aqui ela vira
-"nível na régua da Série A" em três passos:
-
-1. z da nota na liga + temporada + posição (600+ minutos).
-2. Força da liga em desvios, com a Série A em zero = 75% ponte (atletas que
-   jogaram em 2+ ligas, efeito fixo por atleta) + 25% mercado (diferença de
-   ln do valor mediano / desvio do ln do valor dentro da liga). A ponte sozinha
+1. Índice da temporada por posição (``big_board_index.py``): blocos de Wyscout,
+   SofaScore e mapa de ações, em desvios contra liga + ano + posição (600+ min).
+2. Força da liga em desvios, com a Série A em zero = 85% ponte (atletas que
+   jogaram em 2+ ligas, efeito fixo por atleta) + 15% mercado (diferença de ln do
+   valor mediano / desvio do ln do valor dentro da liga). A ponte sozinha
    subestima a distância: só entra nela quem mudou de liga E jogou 600+ min.
-   O peso é uma escolha, não um número estimado (ver README).
-3. Média das temporadas 2024–26 ponderada por minutos (cada ano para trás vale
-   70%), encolhida para a média da liga (900 minutos de peso).
+   O peso do mercado é uma escolha, não um número estimado (ver README).
+3. Média de 2024–26 ponderada por minutos (cada ano para trás vale 50%),
+   encolhida para a média da liga (900 minutos de peso).
 
 Nível = 6,7 + 0,3 × z. Lê os dados dos outros dois sites (clones ao lado):
 
@@ -34,11 +32,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from big_board_index import BLOCKS, WEIGHTS, build_index
+
 ROOT = Path(__file__).resolve().parents[1]
 YEAR = 2026
 MIN_MINUTES = 600
-MARKET_WEIGHT = 0.25
-DECAY = 0.7
+MARKET_WEIGHT = 0.15
+DECAY = 0.5
 SHRINK_MIN = 900
 FIRST_SEASON = 2024
 RIDGE = 0.5
@@ -79,9 +79,9 @@ def load_rows(site_dirs: dict[str, Path]) -> pd.DataFrame:
                     tm = p.get("transfermarkt") or {}
                     rows.append({
                         "site": site, "league": league, "season": season, "pid": p["player_id"],
-                        "name": p.get("name_display") or p["name"], "club": p.get("club"),
+                        "name": p.get("name_display") or p["name"], "raw_name": p["name"], "club": p.get("club"),
                         "fam": p["position_family"], "pos": p.get("position"), "profile": p.get("profile"),
-                        "minutes": p["minutes"], "rating": p["rating"], "birth": p.get("birth_year"),
+                        "minutes": p["minutes"], "rating": p["rating"], "ss_rating": (p.get("sofascore_rating") or {}).get("avg"), "birth": p.get("birth_year"),
                         "foot": p.get("foot"), "nat": p.get("nationality"),
                         "ath": f"{site}:{p['athlete_id']}" if p.get("athlete_id") else None,
                         "tm": str(tm["id"]) if tm.get("id") else None,
@@ -172,8 +172,10 @@ def main() -> None:
 
     d = load_rows({"br": args.scout / "data", "latam": args.latam / "data"})
     d["who"] = link_people(d)
-    g = d.groupby(["league", "season", "fam"]).rating
-    d["z"] = (d.rating - g.transform("mean")) / g.transform("std")
+    d = d.join(build_index(d, {"br": args.scout, "latam": args.latam}))
+    in_group = d.groupby(["league", "season", "fam"])
+    for block in BLOCKS:
+        d[f"pct_{block}"] = in_group[block].rank(pct=True) * 100
     leagues = sorted(d.league.unique())
     bridge, pairs = bridge_strength(d, leagues)
     market = market_strength(d, leagues)
@@ -205,7 +207,9 @@ def main() -> None:
         clean = {
             "id": r["pid"], "lg": r["league"], "n": r["name"], "c": r["club"], "f": r["fam"], "p": r["pos"],
             "pr": r["profile"], "b": int(r["birth"]) if r["birth"] == r["birth"] and r["birth"] else None,
-            "ft": r["foot"], "nt": r["nat"], "m": int(r["minutes"]), "r": r["rating"], "lv": round(r["level"], 2),
+            "ft": r["foot"], "nt": r["nat"], "m": int(r["minutes"]), "ro": r["role"],
+            "g": int(r["goals"]) if r["goals"] == r["goals"] else None, "a": int(r["assists"]) if r["assists"] == r["assists"] else None,
+            "bl": [int(round(r[f"pct_{b}"])) if r[f"pct_{b}"] == r[f"pct_{b}"] else None for b in BLOCKS], "lv": round(r["level"], 2),
             "s": round(r["level"], 3),
             "pa": int(round(100 * np.searchsorted(ref[r["fam"]], r["level"]) / len(ref[r["fam"]]))),
             "ph": r["photo"], "v": int(value) if value else (int(round(est, -4)) if est else None),
@@ -219,7 +223,7 @@ def main() -> None:
     today = datetime.date.today().isoformat()
     out = ROOT / "public/big-board/board.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    board = {"season": str(YEAR), "generated": today, "min_minutes": MIN_MINUTES, "scopes": SCOPES, "leagues": info, "players": players}
+    board = {"season": str(YEAR), "generated": today, "min_minutes": MIN_MINUTES, "scopes": SCOPES, "blocks": list(BLOCKS), "weights": WEIGHTS, "leagues": info, "players": players}
     out.write_text(json.dumps(board, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # Posições na ficha: [nível, board, liga, posição no board, posição na liga]

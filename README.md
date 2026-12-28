@@ -49,17 +49,29 @@ sites (colocação na ficha). Rode depois de rebuild de dados e publique os **tr
 Com o sada-test rodando local, `--sada-values http://localhost:3311` preenche o valor de quem não
 tem Transfermarkt (marcado com `*`).
 
-O **nível** é a nota SADA levada para a régua da Série A (6,70 = atleta médio da posição):
-z da nota na liga/ano/posição, 2024–26 ponderado por minutos (0,7 por ano), mais a força da liga,
-encolhido para a média da liga (900 min). Só atletas com 600+ min em 2026; goleiros não têm nota.
+O **nível** não usa a nota SADA (ela mede volume e estilo: não conta gols, xG, assistências nem
+passes-chave). `scripts/big_board_index.py` calcula um índice por posição:
 
-**Força da liga = 75% ponte + 25% mercado.** Ponte: 2,2 mil atletas que jogaram em 2+ ligas (efeito
-fixo por atleta). Mercado: valor mediano. O peso de 25% é escolha, não estimativa: prevendo a nota
-de 2026 de quem mudou de liga, sem ajuste erra 0,92 desvio, só ponte 0,96, com 25% de mercado 1,03
-(correlações 0,33 / 0,35 / 0,32). Esse teste só vê quem mudou E jogou 600+ min, por isso favorece
-desconto pequeno. O contraponto são os minutos: de quem está na Série A no ano seguinte, viram
-regulares (1.200+ min) 61% dos que já estavam nela, 43% dos vindos da B e 20% dos vindos de Colômbia
-e Uruguai (10 e 15 casos). Ligas com menos de 200 atletas de ponte aparecem como "ajuste incerto".
+1. Planilhas Wyscout + CSV defensivo e nota média do SofaScore + mapa de ações viram z contra a mesma
+   liga, ano e posição (600+ min, limite ±2,5) e são somados em 10 blocos (`BLOCKS`).
+2. Cada função tem seus pesos (`WEIGHTS`: zagueiros, laterais, meio-campistas, meias, pontas,
+   atacantes). Bloco sem dado sai e os outros ocupam o peso (SofaScore não existe na Bolívia; mapa de
+   ações só nas Séries A e B, Argentina, Chile, Colômbia e Equador em 2026).
+3. 2024–26 ponderado por minutos (cada ano para trás vale metade), mais a força da liga, encolhido
+   para a média da liga (900 min). Nível = 6,7 + 0,3 × z. Goleiros ficam fora.
+
+Os pesos são escolha de futebol guiada por dados: estabilidade de um ano para o outro, relação com o
+valor de mercado (descontada a idade) e com a nota SofaScore do ano seguinte. Volume defensivo cru
+(cortes, interceptações) ficou fora ou leve: tem relação negativa com o valor, porque mede quanto o
+time é atacado. Correlação com o valor dentro da liga, índice novo × nota SADA: zagueiros 0,37 × 0,15,
+laterais 0,42 × 0,21, meio-campistas 0,39 × 0,15, meias 0,32 × 0,14, pontas 0,39 × 0,22, atacantes
+0,40 × 0,28. Como o valor ajudou a escolher os pesos, leia como coerência, não como prova.
+
+**Força da liga = 85% ponte + 15% mercado.** Ponte: 2,2 mil atletas que jogaram em 2+ ligas (efeito
+fixo por atleta). Mercado: valor mediano. O peso de 15% é escolha. Prevendo o índice de 2026 de 1.137
+atletas que mudaram de liga, só com dados até 2025: correlação 0,25 sem ajuste, 0,38 com a ponte, 0,40
+com os 15% de mercado (erro 0,97 / 1,01 / 1,01 desvio; quem muda é selecionado, o que achata a
+diferença entre ligas). Ligas com menos de 200 atletas de ponte aparecem como "ajuste incerto".
 
 ## Rodar
 

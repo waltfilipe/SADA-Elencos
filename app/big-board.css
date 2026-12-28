@@ -82,6 +82,21 @@
 .bb-method summary { color: var(--text); font-weight: 600; cursor: pointer; }
 .bb-method p { max-width: 78ch; }
 .bb-strength { max-width: 640px; }
+.bb-weights { max-width: 1100px; }
+.bb-weights td.bb-left { white-space: normal; }
+
+.bb-level button { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.5rem; border: 1px solid var(--line-2); border-radius: 6px; background: none; color: inherit; font-weight: inherit; cursor: pointer; }
+.bb-level button:hover, .bb-level button[aria-expanded="true"] { border-color: var(--select); }
+.bb-level button i { color: var(--text-3); font-size: 0.6rem; }
+.bb-table .bb-why-row td { padding: 0.8rem 1rem 1rem; background: rgba(186, 204, 224, 0.04); text-align: left; white-space: normal; }
+.bb-why { max-width: min(860px, calc(100vw - 4rem)); }
+.bb-why p { margin: 0 0 0.6rem; color: var(--text-3); }
+.bb-why ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.4rem 2rem; margin: 0; padding: 0; list-style: none; }
+.bb-why li { display: grid; grid-template-columns: 7.5rem 4.6rem minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; }
+.bb-why-weight { color: var(--text-3); font-size: 0.74rem; }
+.bb-why-track { height: 5px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
+.bb-why-track > span { display: block; height: 100%; background: var(--select); }
+.bb-why strong { min-width: 1.8rem; color: var(--text); text-align: right; }
 
 @media (max-width: 860px) {
   .bb-body { padding: 1rem 0.8rem 2.5rem; }

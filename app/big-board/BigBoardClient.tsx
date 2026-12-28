@@ -1,16 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { ClubLogo } from "@/components/ClubLogo";
 import { PlayerPhoto } from "@/components/PlayerPhoto";
 import { ScoutTopbar } from "@/components/ScoutTopbar";
 import {
+  BLOCK_LABEL,
   boardClubs,
   rankBoard,
+  ROLE_LABEL,
   squadNeeds,
   STARTERS,
   type BoardClub,
   type BoardData,
+  type BoardRole,
   type BoardScope,
   type RankedPlayer,
 } from "@/lib/bigBoard";
@@ -75,6 +78,37 @@ function Identity({ player }: { player: RankedPlayer }) {
         </span>
       </span>
     </a>
+  );
+}
+
+/** Blocos que formam o nível, do mais pesado ao mais leve, com o percentil do atleta. */
+function Breakdown({ player, data }: { player: RankedPlayer; data: BoardData }) {
+  const weights = data.weights[player.ro];
+  return (
+    <div className="bb-why">
+      <p>
+        {data.season} contra {ROLE_LABEL[player.ro] === "Meias" || ROLE_LABEL[player.ro] === "Pontas" ? "meias e pontas" : ROLE_LABEL[player.ro].toLowerCase()} da{" "}
+        {leagueName(player.lg)}: percentil em cada bloco e quanto ele pesa. O nível ainda soma as temporadas anteriores e a
+        força da liga.
+      </p>
+      <ul>
+        {Object.entries(weights)
+          .sort((a, b) => b[1] - a[1])
+          .map(([block, weight]) => {
+            const pct = player.bl[data.blocks.indexOf(block)];
+            return (
+              <li key={block} title={BLOCK_LABEL[block].hint}>
+                <span>{BLOCK_LABEL[block].label}</span>
+                <span className="bb-why-weight tabular">peso {weight}%</span>
+                <span className="bb-why-track" aria-hidden="true">
+                  <span style={{ width: `${pct ?? 0}%` }} />
+                </span>
+                <strong className="tabular">{pct ?? "sem dado"}</strong>
+              </li>
+            );
+          })}
+      </ul>
+    </div>
   );
 }
 
@@ -144,6 +178,7 @@ export function BigBoardClient() {
   const [upgrade, setUpgrade] = useState(false);
   const [showOwn, setShowOwn] = useState(false);
   const [limit, setLimit] = useState(PAGE);
+  const [open, setOpen] = useState<string | null>(null);
 
   useEffect(() => {
     fetch(appPath("/big-board/board.json"))
@@ -407,8 +442,9 @@ export function BigBoardClient() {
                         <th scope="col" className="bb-left">Competição</th>
                         <th scope="col" className="bb-left">Função</th>
                         <th scope="col">Idade</th>
-                        <th scope="col" title="Nota SADA dentro da própria liga">Nota</th>
-                        <th scope="col" title="Nota ajustada pela força da liga">Nível</th>
+                        <th scope="col" title="Gols na competição em 2026">Gols</th>
+                        <th scope="col" title="Assistências na competição em 2026">Assist.</th>
+                        <th scope="col" title="Índice da posição ajustado pela força da liga">Nível</th>
                         <th scope="col" title={`Nível − média dos titulares do ${target.club} na posição`}>vs titulares</th>
                         <th scope="col">Valor</th>
                         <th scope="col">Contrato</th>
@@ -416,7 +452,8 @@ export function BigBoardClient() {
                     </thead>
                     <tbody>
                       {filtered.slice(0, limit).map((player) => (
-                        <tr key={player.key} className={player.own ? "is-own" : undefined}>
+                        <Fragment key={player.key}>
+                        <tr className={player.own ? "is-own" : undefined}>
                           <td className="bb-rank tabular">{player.rank}</td>
                           <td className="tabular">{player.leagueRank}</td>
                           <td className="tabular">{player.famRank}</td>
@@ -436,9 +473,19 @@ export function BigBoardClient() {
                             {player.pr ? <span className="bb-sub">{player.pr}</span> : null}
                           </td>
                           <td className="tabular">{player.b ? year - player.b : "—"}</td>
-                          <td className="tabular">{dec(player.r, 1)}</td>
-                          <td className="tabular bb-level" title={`Acima de ${player.pa}% da posição na Série A`}>
-                            {dec(player.lv)}
+                          <td className="tabular">{player.g ?? "—"}</td>
+                          <td className="tabular">{player.a ?? "—"}</td>
+                          <td className="tabular bb-level">
+                            <button
+                              type="button"
+                              aria-expanded={open === player.key}
+                              aria-label={`Nível ${dec(player.lv)}: ver como foi formado`}
+                              title={`Acima de ${player.pa}% da posição na Série A. Clique para ver o que forma o nível.`}
+                              onClick={() => setOpen(open === player.key ? null : player.key)}
+                            >
+                              {dec(player.lv)}
+                              <i className={`fa-solid fa-chevron-${open === player.key ? "up" : "down"}`} aria-hidden="true" />
+                            </button>
                           </td>
                           <td className={`tabular${player.gain == null ? "" : player.gain > 0 ? " bb-up" : " bb-down"}`}>
                             {player.gain == null ? "—" : signed(player.gain)}
@@ -451,6 +498,14 @@ export function BigBoardClient() {
                             {player.ln ? <span className="bb-sub">emprestado</span> : null}
                           </td>
                         </tr>
+                        {open === player.key ? (
+                          <tr className="bb-why-row">
+                            <td colSpan={13}>
+                              <Breakdown player={player} data={data} />
+                            </td>
+                          </tr>
+                        ) : null}
+                        </Fragment>
                       ))}
                     </tbody>
                   </table>
@@ -503,13 +558,41 @@ export function BigBoardClient() {
             <details className="bb-method">
               <summary>Como o nível é calculado</summary>
               <p>
-                A nota SADA compara o atleta só com a posição e a liga dele. O nível leva essa nota para a régua da Série
-                A: 6,70 é o atleta médio da Série A na posição. Ele soma três coisas: a nota de 2024 a {data.season}{" "}
-                (cada ano para trás pesa 70%), o desconto pela força da liga e uma puxada para a média da liga quando há
-                poucos minutos. Só entram atletas com {data.min_minutes}+ minutos em {data.season}; goleiros não têm nota.
+                Cada posição tem sua própria conta, com dados do Wyscout, do SofaScore e, onde existe, do mapa de ações. O
+                atleta é comparado com a posição na liga e no ano dele em cada bloco abaixo. Depois entram a força da liga e
+                as temporadas de 2024 a {data.season} (cada ano para trás vale metade), com uma puxada para a média quando há
+                poucos minutos. 6,70 é o atleta médio da Série A na posição. Só entram atletas com {data.min_minutes}+ minutos
+                em {data.season}; goleiros ficam fora.
               </p>
+              <div className="bb-table-wrap">
+                <table className="bb-strength bb-weights">
+                  <thead>
+                    <tr>
+                      <th scope="col" className="bb-left">Peso de cada bloco</th>
+                      {(Object.keys(data.weights) as BoardRole[]).map((role) => (
+                        <th key={role} scope="col">{ROLE_LABEL[role]}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.blocks.map((block) => (
+                      <tr key={block}>
+                        <td className="bb-left">
+                          {BLOCK_LABEL[block].label}
+                          <span className="bb-sub">{BLOCK_LABEL[block].hint}</span>
+                        </td>
+                        {(Object.keys(data.weights) as BoardRole[]).map((role) => (
+                          <td key={role} className="tabular">
+                            {data.weights[role][block] ? `${data.weights[role][block]}%` : "—"}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <p>
-                A força da liga vem 75% de atletas que jogaram em duas ou mais ligas e 25% do valor de mercado. É uma
+                A força da liga vem 85% de atletas que jogaram em duas ou mais ligas e 15% do valor de mercado. É uma
                 estimativa: use a ordem para montar a lista, não para decidir por centésimos. Titulares são os de mais
                 minutos no ano ({Object.entries(STARTERS).map(([key, count]) => `${count} ${familyInfo(key as PositionFamily).short}`).join(", ")}).
               </p>
