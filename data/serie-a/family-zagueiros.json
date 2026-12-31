@@ -101693,7 +101693,9 @@
      "combativo": 6.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/688593-1746577939.jpg?lm=4711"
+   },
    "heatmap": {
     "tournament_id": 325,
     "season_id": 87678,

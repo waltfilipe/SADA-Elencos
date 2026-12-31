@@ -6408,7 +6408,10 @@
     }
    },
    "athlete_id": "ath-003955",
-   "person_key": "name:thalisson kelven|2000|0"
+   "person_key": "name:thalisson kelven|2000|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/863277.webp"
+   }
   },
   {
    "player_id": "serie-b-f-bio-sanches-ponte-preta-92",
@@ -11853,7 +11856,10 @@
     }
    },
    "athlete_id": "ath-003710",
-   "person_key": "name:rodrigo freitas|1999|0"
+   "person_key": "name:rodrigo freitas|1999|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/631785-1705925399.png"
+   }
   },
   {
    "player_id": "serie-b-tiago-pagnussat-cear-170",
@@ -18252,7 +18258,10 @@
     }
    },
    "athlete_id": "ath-004196",
-   "person_key": "name:walber|1998|0"
+   "person_key": "name:walber|1998|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/540950-1660762732.jpg"
+   }
   },
   {
    "player_id": "serie-b-luiz-gustavo-juventude-300",
@@ -21769,7 +21778,10 @@
     }
    },
    "athlete_id": "ath-003459",
-   "person_key": "name:rafael jansen|1990|0"
+   "person_key": "name:rafael jansen|1990|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/942387.jpg"
+   }
   },
   {
    "player_id": "serie-b-victor-ramos-chapecoense-360",
@@ -25600,7 +25612,10 @@
     }
    },
    "athlete_id": "ath-003471",
-   "person_key": "name:rafael ribeiro|1997|0"
+   "person_key": "name:rafael ribeiro|1997|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/519867-1663009718.jpg"
+   }
   },
   {
    "player_id": "serie-b-alisson-cassiano-sport-recife-427",
@@ -27833,7 +27848,10 @@
    },
    "pass_distance_m": 22.99,
    "athlete_id": "ath-000779",
-   "person_key": "name:didi|1993|0"
+   "person_key": "name:didi|1993|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/379687-1661955561.jpg"
+   }
   },
   {
    "player_id": "serie-b-luan-freitas-londrina-494",
@@ -31331,7 +31349,10 @@
     }
    },
    "athlete_id": "ath-003288",
-   "person_key": "name:paulo eduardo|2003|0"
+   "person_key": "name:paulo eduardo|2003|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1018886.webp"
+   }
   },
   {
    "player_id": "serie-b-matheus-mega-crb-600",
@@ -31958,7 +31979,10 @@
     }
    },
    "athlete_id": "ath-003593",
-   "person_key": "name:renie|1990|0"
+   "person_key": "name:renie|1990|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/120237-1661913219.jpg"
+   }
   },
   {
    "player_id": "serie-b-thiago-lopes-ponte-preta-604",
@@ -32907,7 +32931,10 @@
     }
    },
    "athlete_id": "ath-001498",
-   "person_key": "name:guilherme matos|2003|0"
+   "person_key": "name:guilherme matos|2003|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/871755-1661517348.jpg"
+   }
   },
   {
    "player_id": "serie-b-matheus-guedes-atl-tico-go-645",
@@ -33213,7 +33240,10 @@
     }
    },
    "athlete_id": "ath-002941",
-   "person_key": "name:matheus guedes|2001|0"
+   "person_key": "name:matheus guedes|2001|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/913604.webp"
+   }
   },
   {
    "player_id": "serie-b-jean-pierre-vila-nova-647",
@@ -34158,7 +34188,10 @@
    },
    "pass_distance_m": 22.46,
    "athlete_id": "ath-003889",
-   "person_key": "name:sidnei|1990|0"
+   "person_key": "name:sidnei|1990|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/27374-1446726890.jpg"
+   }
   },
   {
    "player_id": "serie-b-g-gordillo-juventude-667",
@@ -34464,7 +34497,10 @@
     }
    },
    "athlete_id": "ath-001283",
-   "person_key": "name:g gordillo|1995|0"
+   "person_key": "name:g gordillo|1995|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/292715-1626465422.jpg"
+   }
   },
   {
    "player_id": "serie-b-gilvan-crb-673",
@@ -35091,7 +35127,10 @@
     }
    },
    "athlete_id": "ath-001649",
-   "person_key": "name:hiago cena|1999|0"
+   "person_key": "name:hiago cena|1999|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/840033.webp"
+   }
   },
   {
    "player_id": "serie-b-jo-o-maistro-atl-tico-go-702",
@@ -36656,7 +36695,10 @@
     }
    },
    "athlete_id": "ath-002001",
-   "person_key": "name:joao maranini|2004|0"
+   "person_key": "name:joao maranini|2004|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/999797-1665063666.jpg"
+   }
   },
   {
    "player_id": "serie-b-oct-vio-crb-765",

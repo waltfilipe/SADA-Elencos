@@ -33,7 +33,9 @@
           "combativo": 7.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1109055.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.92,
         "fouls_total": 19,
@@ -141,7 +143,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1186595.webp"
+      },
       "discipline": {
         "fouls_per90": 0.85,
         "fouls_total": 16,
@@ -189,7 +193,9 @@
           "combativo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/373256-1679449697.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.06,
         "fouls_total": 19,
@@ -297,7 +303,9 @@
           "combativo": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1014165-1652243517.png"
+      },
       "discipline": {
         "fouls_per90": 1.02,
         "fouls_total": 18,
@@ -597,7 +605,9 @@
           "combativo": 7.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1919071.png"
+      },
       "discipline": {
         "fouls_per90": 0.51,
         "fouls_total": 8,
@@ -801,7 +811,9 @@
           "combativo": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1610062.webp"
+      },
       "discipline": {
         "fouls_per90": 0.89,
         "fouls_total": 13,
@@ -849,7 +861,9 @@
           "combativo": 8.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1634964.webp"
+      },
       "discipline": {
         "fouls_per90": 0.96,
         "fouls_total": 14,
@@ -897,7 +911,9 @@
           "combativo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1635693.webp"
+      },
       "discipline": {
         "fouls_per90": 0.63,
         "fouls_total": 9,
@@ -1101,7 +1117,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1510859.webp"
+      },
       "discipline": {
         "fouls_per90": 0.87,
         "fouls_total": 12,
@@ -1245,7 +1263,9 @@
           "combativo": 6.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589763.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.9,
         "fouls_total": 12,
@@ -1389,7 +1409,9 @@
           "combativo": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/592346-1662494996.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.68,
         "fouls_total": 9,
@@ -1485,7 +1507,9 @@
           "combativo": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1539973.webp"
+      },
       "discipline": {
         "fouls_per90": 0.56,
         "fouls_total": 7,
@@ -1701,7 +1725,9 @@
           "combativo": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1647684.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.13,
         "fouls_total": 14,
@@ -1797,7 +1823,9 @@
           "combativo": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/442258-1748651858.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.53,
         "fouls_total": 18,
@@ -2073,7 +2101,9 @@
           "combativo": 7.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1588000.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.71,
         "fouls_total": 8,
@@ -2169,7 +2199,9 @@
           "combativo": 7.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/s_56704_9690_2011_1.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.63,
         "fouls_total": 18,
@@ -2217,7 +2249,9 @@
           "combativo": 5.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1806758.png"
+      },
       "discipline": {
         "fouls_per90": 0.72,
         "fouls_total": 8,
@@ -3113,7 +3147,9 @@
           "combativo": 7.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1636321.webp"
+      },
       "discipline": {
         "fouls_per90": 1.62,
         "fouls_total": 13,
@@ -3639,7 +3675,9 @@
           "combativo": 5.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/977077.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.57,
         "fouls_total": 4,
@@ -3687,7 +3725,9 @@
           "combativo": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/875128.webp"
+      },
       "discipline": {
         "fouls_per90": 1.02,
         "fouls_total": 7,
@@ -3735,7 +3775,9 @@
           "combativo": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/977059-1764292473.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.59,
         "fouls_total": 4,
@@ -3783,7 +3825,9 @@
           "combativo": 6.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1633600.webp"
+      },
       "discipline": {
         "fouls_per90": 1.03,
         "fouls_total": 7,
@@ -3893,7 +3937,9 @@
           "combativo": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/439389-1510137787.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.46,
         "fouls_total": 3,
@@ -3941,7 +3987,9 @@
           "combativo": 5.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1022554.webp"
+      },
       "discipline": {
         "fouls_per90": 1.85,
         "fouls_total": 12,
@@ -4677,7 +4725,9 @@
           "combativo": 5.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1019528.webp"
+      },
       "discipline": {
         "fouls_per90": 0.88,
         "fouls_total": 5,
@@ -4725,7 +4775,9 @@
           "combativo": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/520377-1703857463.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.06,
         "fouls_total": 6,
@@ -4869,7 +4921,9 @@
           "combativo": 6.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1067094-1759498789.png?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.1,
         "fouls_total": 6,
@@ -4917,7 +4971,9 @@
           "combativo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1021329.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.75,
         "fouls_total": 4,
@@ -5352,7 +5408,9 @@
           "combativo": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1588971.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.86,
         "fouls_total": 4,
@@ -5448,7 +5506,9 @@
           "combativo": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2822408.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.22,
         "fouls_total": 1,
@@ -5544,7 +5604,9 @@
           "combativo": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/939779-1663063229.jpeg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.34,
         "fouls_total": 6,
@@ -5777,7 +5839,9 @@
           "combativo": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/931493.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.23,
         "fouls_total": 1,
@@ -6008,7 +6072,9 @@
           "combativo": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/976321-1710356990.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.53,
         "fouls_total": 2,
@@ -6118,7 +6184,9 @@
           "combativo": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589742.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.87,
         "fouls_total": 3,
@@ -6166,7 +6234,9 @@
           "combativo": 6.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2032874.webp"
+      },
       "discipline": {
         "fouls_per90": 0.29,
         "fouls_total": 1,
@@ -6480,7 +6550,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/996691-1747446491.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.63,
         "fouls_total": 2,
@@ -6794,7 +6866,9 @@
           "combativo": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1018711.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.69,
         "fouls_total": 2,
@@ -7014,7 +7088,9 @@
           "combativo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/520652-1536350008.png"
+      },
       "discipline": {
         "fouls_per90": 1.08,
         "fouls_total": 3,
@@ -7124,7 +7200,9 @@
           "combativo": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2537113.webp"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -7232,7 +7310,9 @@
           "combativo": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1632229.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.53,
         "fouls_total": 4,
@@ -7391,7 +7471,9 @@
           "combativo": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/484599-1780488094.png?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.31,
         "fouls_total": 3,
@@ -7645,7 +7727,9 @@
           "combativo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/980770.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.95,
         "fouls_total": 2,
@@ -7756,7 +7840,9 @@
           "combativo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1633821.webp"
+      },
       "discipline": {
         "fouls_per90": 1.44,
         "fouls_total": 3,
@@ -8564,7 +8650,9 @@
           "combativo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/931467.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.86,
         "fouls_total": 1,
@@ -8672,7 +8760,9 @@
           "combativo": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589056.webp"
+      },
       "discipline": {
         "fouls_per90": 2.65,
         "fouls_total": 3,
@@ -8879,7 +8969,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1008699.webp"
+      },
       "discipline": {
         "fouls_per90": 1.82,
         "fouls_total": 2,
@@ -8990,7 +9082,9 @@
           "combativo": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1105964.webp"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -9086,7 +9180,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/907392.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -9338,7 +9434,9 @@
           "combativo": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1632176.png"
+      },
       "discipline": {
         "fouls_per90": 1.29,
         "fouls_total": 1,
@@ -9552,7 +9650,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1200833.webp"
+      }
     },
     {
       "player_id": "est-nv4-artur-cruzeiro-arapiraca-1151",
@@ -9587,7 +9687,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/296903-1521660972.jpg?lm=4711"
+      }
     },
     {
       "player_id": "est-nv4-lucimario-camet-2083",
@@ -9899,7 +10001,9 @@
           "ofensivo": 7.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/798167-1682388129.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.03,
         "fouls_total": 19,
@@ -9947,7 +10051,9 @@
           "ofensivo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1819301.webp"
+      },
       "discipline": {
         "fouls_per90": 0.93,
         "fouls_total": 17,
@@ -9995,7 +10101,9 @@
           "ofensivo": 7.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589671.webp"
+      },
       "discipline": {
         "fouls_per90": 1.01,
         "fouls_total": 18,
@@ -10043,7 +10151,9 @@
           "ofensivo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1470978.png"
+      },
       "discipline": {
         "fouls_per90": 1.54,
         "fouls_total": 27,
@@ -10322,7 +10432,9 @@
           "ofensivo": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2822388.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.68,
         "fouls_total": 11,
@@ -10514,7 +10626,9 @@
           "ofensivo": 5.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589480.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.58,
         "fouls_total": 8,
@@ -10706,7 +10820,9 @@
           "ofensivo": 7.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/540541-1723246846.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.81,
         "fouls_total": 11,
@@ -10816,7 +10932,9 @@
           "ofensivo": 7.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/870653-1725069250.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.79,
         "fouls_total": 11,
@@ -11468,7 +11586,9 @@
           "ofensivo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1907740.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.55,
         "fouls_total": 17,
@@ -11732,7 +11852,9 @@
           "ofensivo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1463082.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.98,
         "fouls_total": 10,
@@ -11828,7 +11950,9 @@
           "ofensivo": 5.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1514631.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.15,
         "fouls_total": 11,
@@ -12034,7 +12158,9 @@
           "ofensivo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1116999.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.57,
         "fouls_total": 5,
@@ -12190,7 +12316,9 @@
           "ofensivo": 5.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1587777.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.26,
         "fouls_total": 11,
@@ -12478,7 +12606,9 @@
           "ofensivo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/520481-1703856298.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.73,
         "fouls_total": 14,
@@ -12752,7 +12882,9 @@
           "ofensivo": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1587912.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.52,
         "fouls_total": 4,
@@ -13687,7 +13819,9 @@
           "ofensivo": 7.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1096866-1705675333.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.11,
         "fouls_total": 7,
@@ -13735,7 +13869,9 @@
           "ofensivo": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1149928.png"
+      },
       "discipline": {
         "fouls_per90": 0.49,
         "fouls_total": 3,
@@ -13939,7 +14075,9 @@
           "ofensivo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1082810-1728942267.png"
+      },
       "discipline": {
         "fouls_per90": 1.94,
         "fouls_total": 11,
@@ -14095,7 +14233,9 @@
           "ofensivo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/329105.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.36,
         "fouls_total": 2,
@@ -14359,7 +14499,9 @@
           "ofensivo": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/639988-1662552302.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.33,
         "fouls_total": 7,
@@ -14514,7 +14656,9 @@
           "ofensivo": 5.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/705489-1684925868.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 3.22,
         "fouls_total": 17,
@@ -14780,7 +14924,9 @@
           "ofensivo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/875172.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.4,
         "fouls_total": 2,
@@ -14828,7 +14974,9 @@
           "ofensivo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/875172.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.4,
         "fouls_total": 2,
@@ -14876,7 +15024,9 @@
           "ofensivo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589768.png"
+      },
       "discipline": {
         "fouls_per90": 1.59,
         "fouls_total": 8,
@@ -15260,7 +15410,9 @@
           "ofensivo": 5.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/875222.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.62,
         "fouls_total": 3,
@@ -15706,7 +15858,9 @@
           "ofensivo": 7.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1109577.webp"
+      },
       "discipline": {
         "fouls_per90": 0.71,
         "fouls_total": 3,
@@ -15802,7 +15956,9 @@
           "ofensivo": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1588813.webp"
+      },
       "discipline": {
         "fouls_per90": 2.65,
         "fouls_total": 11,
@@ -16084,7 +16240,9 @@
           "ofensivo": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1091077.webp"
+      },
       "discipline": {
         "fouls_per90": 0.77,
         "fouls_total": 3,
@@ -16240,7 +16398,9 @@
           "ofensivo": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1838230.png"
+      },
       "discipline": {
         "fouls_per90": 2.67,
         "fouls_total": 10,
@@ -16288,7 +16448,9 @@
           "ofensivo": 7.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/800732-1685126232.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.34,
         "fouls_total": 5,
@@ -16336,7 +16498,9 @@
           "ofensivo": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/995638-1659890620.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.83,
         "fouls_total": 3,
@@ -16432,7 +16596,9 @@
           "ofensivo": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1873266.png"
+      },
       "discipline": {
         "fouls_per90": 1.15,
         "fouls_total": 4,
@@ -16638,7 +16804,9 @@
           "ofensivo": 7.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/883911.webp"
+      },
       "discipline": {
         "fouls_per90": 2.54,
         "fouls_total": 8,
@@ -16974,7 +17142,9 @@
           "ofensivo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/401521-1678634245.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.32,
         "fouls_total": 4,
@@ -17022,7 +17192,9 @@
           "ofensivo": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589964.webp"
+      },
       "discipline": {
         "fouls_per90": 1.65,
         "fouls_total": 5,
@@ -17070,7 +17242,9 @@
           "ofensivo": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1507882-1780507206.jpeg"
+      },
       "discipline": {
         "fouls_per90": 1.0,
         "fouls_total": 3,
@@ -17370,7 +17544,9 @@
           "ofensivo": 6.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/323618-1703189324.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.81,
         "fouls_total": 5,
@@ -17961,7 +18137,9 @@
           "ofensivo": 7.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/345084-1706137456.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -18249,7 +18427,9 @@
           "ofensivo": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/808509-1780390517.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.48,
         "fouls_total": 3,
@@ -18407,7 +18587,9 @@
           "ofensivo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/929866-1649417360.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 3.55,
         "fouls_total": 6,
@@ -19007,7 +19189,9 @@
           "ofensivo": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1526725.webp"
+      },
       "discipline": {
         "fouls_per90": 0.82,
         "fouls_total": 1,
@@ -19660,7 +19844,9 @@
           "ofensivo": 6.2
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/867798-1764292881.jpg?lm=4711"
+      }
     },
     {
       "player_id": "est-nv4-celsinho-csa-1037",
@@ -19998,7 +20184,9 @@
           "ofensivo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1117630-1682598755.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -20330,7 +20518,9 @@
           "ofensivo": 6.4
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1124220.png"
+      }
     },
     {
       "player_id": "est-nv4-antony-kaue-crb-1149",
@@ -20470,7 +20660,9 @@
           "ofensivo": 6.5
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2027139.png"
+      }
     },
     {
       "player_id": "est-nv4-lucas-potiguar-mossor-1168",
@@ -20633,7 +20825,9 @@
           "ofensivo": 6.5
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1588018.jpg"
+      }
     },
     {
       "player_id": "est-nv4-erick-breno-castanhal-2123",
@@ -20766,7 +20960,9 @@
           "ofensivo": 6.5
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1892362.webp"
+      }
     },
     {
       "player_id": "est-nv4-diogo-silva-inter-de-bebedouro-2",
@@ -20862,7 +21058,9 @@
           "boxtobox": 6.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/362843-1663207913.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.85,
         "fouls_total": 36,
@@ -20910,7 +21108,9 @@
           "boxtobox": 7.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2822345.webp"
+      },
       "discipline": {
         "fouls_per90": 1.31,
         "fouls_total": 23,
@@ -20958,7 +21158,9 @@
           "boxtobox": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589255.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.09,
         "fouls_total": 36,
@@ -21728,7 +21930,9 @@
           "boxtobox": 5.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589607.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.84,
         "fouls_total": 10,
@@ -21776,7 +21980,9 @@
           "boxtobox": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589052.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.35,
         "fouls_total": 16,
@@ -22280,7 +22486,9 @@
           "boxtobox": 5.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1473315.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.8,
         "fouls_total": 19,
@@ -22436,7 +22644,9 @@
           "boxtobox": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1587872.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.24,
         "fouls_total": 23,
@@ -23218,7 +23428,9 @@
           "boxtobox": 7.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1087000.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.74,
         "fouls_total": 6,
@@ -23376,7 +23588,9 @@
           "boxtobox": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1463937.webp"
+      },
       "discipline": {
         "fouls_per90": 1.25,
         "fouls_total": 10,
@@ -23678,7 +23892,9 @@
           "boxtobox": 5.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2822419.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.3,
         "fouls_total": 10,
@@ -23726,7 +23942,9 @@
           "boxtobox": 7.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589811.webp"
+      },
       "discipline": {
         "fouls_per90": 1.17,
         "fouls_total": 9,
@@ -24104,7 +24322,9 @@
           "boxtobox": 5.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/671292-1759511317.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.93,
         "fouls_total": 14,
@@ -24420,7 +24640,9 @@
           "boxtobox": 5.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/524601-1703210823.jpg"
+      },
       "discipline": {
         "fouls_per90": 3.72,
         "fouls_total": 26,
@@ -24843,7 +25065,9 @@
           "boxtobox": 5.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1609741.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.13,
         "fouls_total": 14,
@@ -25045,7 +25269,9 @@
           "boxtobox": 7.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/333602-1543845184.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.95,
         "fouls_total": 6,
@@ -25156,7 +25382,9 @@
           "boxtobox": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1143571.png"
+      },
       "discipline": {
         "fouls_per90": 2.87,
         "fouls_total": 18,
@@ -25210,7 +25438,8 @@
         "contract_remaining": null,
         "club": null,
         "profile_url": null,
-        "sofascore_player_id": "2405486"
+        "sofascore_player_id": "2405486",
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1413775-1780507133.jpeg"
       },
       "discipline": {
         "fouls_per90": 2.61,
@@ -25379,7 +25608,9 @@
           "boxtobox": 5.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1105849.png"
+      },
       "discipline": {
         "fouls_per90": 1.81,
         "fouls_total": 11,
@@ -25888,7 +26119,9 @@
           "boxtobox": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1474891.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.86,
         "fouls_total": 5,
@@ -25996,7 +26229,9 @@
           "boxtobox": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/102017-1682590896.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.57,
         "fouls_total": 9,
@@ -26044,7 +26279,9 @@
           "boxtobox": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/973910.webp"
+      },
       "discipline": {
         "fouls_per90": 1.4,
         "fouls_total": 8,
@@ -26188,7 +26425,9 @@
           "boxtobox": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1464820.png"
+      },
       "discipline": {
         "fouls_per90": 1.46,
         "fouls_total": 8,
@@ -26658,7 +26897,9 @@
           "boxtobox": 7.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589757.png"
+      },
       "discipline": {
         "fouls_per90": 3.58,
         "fouls_total": 18,
@@ -26706,7 +26947,9 @@
           "boxtobox": 5.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2822361.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.41,
         "fouls_total": 12,
@@ -26922,7 +27165,9 @@
           "boxtobox": 6.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1819424.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.85,
         "fouls_total": 13,
@@ -27089,7 +27334,9 @@
           "boxtobox": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1464525.webp"
+      },
       "discipline": {
         "fouls_per90": 2.54,
         "fouls_total": 11,
@@ -27454,7 +27701,9 @@
           "boxtobox": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/684234-1598364503.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.9,
         "fouls_total": 7,
@@ -27550,7 +27799,9 @@
           "boxtobox": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1173061.webp"
+      },
       "discipline": {
         "fouls_per90": 1.53,
         "fouls_total": 6,
@@ -27802,7 +28053,9 @@
           "boxtobox": 6.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2010538.jpg"
+      },
       "discipline": {
         "fouls_per90": 3.39,
         "fouls_total": 12,
@@ -28208,7 +28461,9 @@
           "boxtobox": 6.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/263032-1714873702.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.66,
         "fouls_total": 2,
@@ -28714,7 +28969,9 @@
           "boxtobox": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/376640-1625466879.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.88,
         "fouls_total": 2,
@@ -28995,7 +29252,9 @@
           "boxtobox": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2052042.png"
+      },
       "discipline": {
         "fouls_per90": 3.09,
         "fouls_total": 8,
@@ -29212,7 +29471,9 @@
           "boxtobox": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/927771.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.6,
         "fouls_total": 4,
@@ -29548,7 +29809,9 @@
           "boxtobox": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1514487.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.35,
         "fouls_total": 3,
@@ -29911,7 +30174,9 @@
           "boxtobox": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2156926.webp"
+      },
       "discipline": {
         "fouls_per90": 1.15,
         "fouls_total": 2,
@@ -30055,7 +30320,9 @@
           "boxtobox": 7.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2455995.png"
+      },
       "discipline": {
         "fouls_per90": 1.89,
         "fouls_total": 3,
@@ -30212,7 +30479,9 @@
           "boxtobox": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/646881-1663033102.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.51,
         "fouls_total": 2,
@@ -30356,7 +30625,9 @@
           "boxtobox": 6.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/982164-1780511405.jpeg"
+      },
       "discipline": {
         "fouls_per90": 1.64,
         "fouls_total": 2,
@@ -30452,7 +30723,9 @@
           "boxtobox": 6.0
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/376867-1678890496.jpg"
+      }
     },
     {
       "player_id": "est-nv4-jalysson-crb-988",
@@ -30643,7 +30916,9 @@
           "boxtobox": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2056419.webp"
+      },
       "discipline": {
         "fouls_per90": 2.22,
         "fouls_total": 2,
@@ -31082,7 +31357,9 @@
           "boxtobox": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/875218.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.57,
         "fouls_total": 2,
@@ -32002,7 +32279,9 @@
           "boxtobox": 6.3
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/718208-1725061465.jpg?lm=4711"
+      }
     },
     {
       "player_id": "est-nv4-juninho-potiguar-mossor-2091",
@@ -32273,7 +32552,9 @@
           "ruptura": 7.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/640291-1663320357.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.67,
         "fouls_total": 14,
@@ -32321,7 +32602,9 @@
           "ruptura": 7.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1635692.webp"
+      },
       "discipline": {
         "fouls_per90": 1.31,
         "fouls_total": 24,
@@ -32369,7 +32652,9 @@
           "ruptura": 7.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/638722-1768994876.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.75,
         "fouls_total": 13,
@@ -32417,7 +32702,9 @@
           "ruptura": 7.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1143047.webp"
+      },
       "discipline": {
         "fouls_per90": 1.73,
         "fouls_total": 31,
@@ -32465,7 +32752,9 @@
           "ruptura": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1176014.webp"
+      },
       "discipline": {
         "fouls_per90": 1.41,
         "fouls_total": 23,
@@ -32561,7 +32850,9 @@
           "ruptura": 7.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/691861-1754077465.png?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.26,
         "fouls_total": 19,
@@ -32609,7 +32900,9 @@
           "ruptura": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589958.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.75,
         "fouls_total": 11,
@@ -32705,7 +32998,9 @@
           "ruptura": 7.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1860481.png"
+      },
       "discipline": {
         "fouls_per90": 1.54,
         "fouls_total": 21,
@@ -32813,7 +33108,9 @@
           "ruptura": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2822342.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.23,
         "fouls_total": 30,
@@ -33005,7 +33302,9 @@
           "ruptura": 7.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1466099.webp"
+      },
       "discipline": {
         "fouls_per90": 0.89,
         "fouls_total": 11,
@@ -33053,7 +33352,9 @@
           "ruptura": 7.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1587991.png"
+      },
       "discipline": {
         "fouls_per90": 1.31,
         "fouls_total": 16,
@@ -33293,7 +33594,9 @@
           "ruptura": 7.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1830268.webp"
+      },
       "discipline": {
         "fouls_per90": 1.69,
         "fouls_total": 19,
@@ -33437,7 +33740,9 @@
           "ruptura": 7.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/931565-1663640196.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.54,
         "fouls_total": 17,
@@ -33905,7 +34210,9 @@
           "ruptura": 5.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1162450-1693301736.jpeg"
+      },
       "discipline": {
         "fouls_per90": 1.24,
         "fouls_total": 12,
@@ -34265,7 +34572,9 @@
           "ruptura": 7.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1117704.webp"
+      },
       "discipline": {
         "fouls_per90": 0.98,
         "fouls_total": 9,
@@ -34469,7 +34778,9 @@
           "ruptura": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1017714.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.71,
         "fouls_total": 6,
@@ -34579,7 +34890,9 @@
           "ruptura": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589113.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.93,
         "fouls_total": 16,
@@ -34627,7 +34940,9 @@
           "ruptura": 7.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2139563.webp"
+      },
       "discipline": {
         "fouls_per90": 2.44,
         "fouls_total": 20,
@@ -34738,7 +35053,9 @@
           "ruptura": 7.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2129252.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.62,
         "fouls_total": 5,
@@ -34846,7 +35163,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/646803-1663204203.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.28,
         "fouls_total": 2,
@@ -35304,7 +35623,9 @@
           "ruptura": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/546895-1684926002.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.98,
         "fouls_total": 7,
@@ -35652,7 +35973,9 @@
           "ruptura": 6.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1952588.webp"
+      },
       "discipline": {
         "fouls_per90": 0.62,
         "fouls_total": 4,
@@ -35748,7 +36071,9 @@
           "ruptura": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1588027.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.72,
         "fouls_total": 11,
@@ -36026,7 +36351,9 @@
           "ruptura": 6.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/160897-1697988850.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.33,
         "fouls_total": 2,
@@ -36122,7 +36449,9 @@
           "ruptura": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/349161-1744743896.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.42,
         "fouls_total": 8,
@@ -36440,7 +36769,9 @@
           "ruptura": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1109250.png"
+      },
       "discipline": {
         "fouls_per90": 0.17,
         "fouls_total": 1,
@@ -36864,7 +37195,9 @@
           "ruptura": 5.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1109228.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.2,
         "fouls_total": 12,
@@ -37308,7 +37641,9 @@
           "ruptura": 5.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1429939.webp"
+      },
       "discipline": {
         "fouls_per90": 1.77,
         "fouls_total": 9,
@@ -37571,7 +37906,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1587972.webp"
+      },
       "discipline": {
         "fouls_per90": 2.05,
         "fouls_total": 10,
@@ -37667,7 +38004,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2045289.webp"
+      },
       "discipline": {
         "fouls_per90": 0.83,
         "fouls_total": 4,
@@ -37715,7 +38054,9 @@
           "ruptura": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1857781.png"
+      },
       "discipline": {
         "fouls_per90": 2.31,
         "fouls_total": 11,
@@ -37763,7 +38104,9 @@
           "ruptura": 5.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/737821-1726689084.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.26,
         "fouls_total": 6,
@@ -38384,7 +38727,9 @@
           "ruptura": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1838242.png"
+      },
       "discipline": {
         "fouls_per90": 1.95,
         "fouls_total": 8,
@@ -38918,7 +39263,9 @@
           "ruptura": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/329269.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.87,
         "fouls_total": 3,
@@ -39546,7 +39893,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1042361-1660705178.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -39702,7 +40051,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1067664.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.34,
         "fouls_total": 1,
@@ -40086,7 +40437,9 @@
           "ruptura": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1590207.webp"
+      },
       "discipline": {
         "fouls_per90": 1.81,
         "fouls_total": 5,
@@ -40374,7 +40727,9 @@
           "ruptura": 6.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589414.png"
+      },
       "discipline": {
         "fouls_per90": 0.78,
         "fouls_total": 2,
@@ -40482,7 +40837,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1993589.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.65,
         "fouls_total": 4,
@@ -40530,7 +40887,9 @@
           "ruptura": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/973069-1681557758.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.42,
         "fouls_total": 1,
@@ -40578,7 +40937,9 @@
           "ruptura": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/440658-1759774159.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.07,
         "fouls_total": 2,
@@ -40734,7 +41095,9 @@
           "ruptura": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/102574-1769019126.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.1,
         "fouls_total": 2,
@@ -40782,7 +41145,9 @@
           "ruptura": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1109349.webp"
+      },
       "discipline": {
         "fouls_per90": 2.7,
         "fouls_total": 6,
@@ -40830,7 +41195,9 @@
           "ruptura": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1103054.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.35,
         "fouls_total": 3,
@@ -40878,7 +41245,9 @@
           "ruptura": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1109248.webp"
+      },
       "discipline": {
         "fouls_per90": 0.93,
         "fouls_total": 2,
@@ -40926,7 +41295,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/185937-1444040668.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.47,
         "fouls_total": 1,
@@ -41085,7 +41456,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/871088.png"
+      },
       "discipline": {
         "fouls_per90": 0.98,
         "fouls_total": 2,
@@ -41133,7 +41506,9 @@
           "ruptura": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/599879-1558040531.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.98,
         "fouls_total": 2,
@@ -41277,7 +41652,9 @@
           "ruptura": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2050497.png"
+      },
       "discipline": {
         "fouls_per90": 0.52,
         "fouls_total": 1,
@@ -41325,7 +41702,9 @@
           "ruptura": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/407550-1703857862.jpg"
+      },
       "discipline": {
         "fouls_per90": 3.18,
         "fouls_total": 6,
@@ -41469,7 +41848,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/77551.webp"
+      },
       "discipline": {
         "fouls_per90": 0.55,
         "fouls_total": 1,
@@ -41929,7 +42310,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2117926.webp"
+      },
       "discipline": {
         "fouls_per90": 1.78,
         "fouls_total": 3,
@@ -42335,7 +42718,9 @@
           "ruptura": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1032935.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.71,
         "fouls_total": 4,
@@ -42479,7 +42864,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1095620-1679450539.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.41,
         "fouls_total": 2,
@@ -43297,7 +43684,9 @@
           "ruptura": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/538259-1660729424.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -43621,7 +44010,9 @@
           "ruptura": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1633841.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -44065,7 +44456,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1644830.webp"
+      },
       "discipline": {
         "fouls_per90": 1.22,
         "fouls_total": 1,
@@ -45382,7 +45775,9 @@
           "ruptura": 6.2
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/870573.jpg"
+      }
     },
     {
       "player_id": "est-nv4-emanuel-neco-inter-de-bebedouro-1111",
@@ -45452,7 +45847,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/638305-1647978230.jpg?lm=4711"
+      }
     },
     {
       "player_id": "est-nv4-max-potiguar-mossor-2018",
@@ -45487,7 +45884,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/876343-1678127719.jpg?lm=4711"
+      }
     },
     {
       "player_id": "est-nv4-alan-francisco-asa-1118",
@@ -45592,7 +45991,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1641121.webp"
+      }
     },
     {
       "player_id": "est-nv4-alexandre-for-a-e-luz-2031",
@@ -46121,7 +46522,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/975894.jpg"
+      }
     },
     {
       "player_id": "est-nv4-mayck-cruzeiro-arapiraca-2090",
@@ -46577,7 +46980,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/795305-1708102758.jpg"
+      }
     },
     {
       "player_id": "est-nv4-caiuby-s-o-caetano-1",
@@ -46612,7 +47017,9 @@
           "movel": 7.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/42483.webp"
+      },
       "discipline": {
         "fouls_per90": 1.23,
         "fouls_total": 26,
@@ -46719,7 +47126,9 @@
           "movel": 7.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2741713.webp"
+      },
       "discipline": {
         "fouls_per90": 0.77,
         "fouls_total": 12,
@@ -46767,7 +47176,9 @@
           "movel": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1590276.webp"
+      },
       "discipline": {
         "fouls_per90": 1.02,
         "fouls_total": 15,
@@ -47070,7 +47481,9 @@
           "movel": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/520488-1663172388.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.04,
         "fouls_total": 13,
@@ -47782,7 +48195,9 @@
           "movel": 7.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589100.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.69,
         "fouls_total": 18,
@@ -48332,7 +48747,9 @@
           "movel": 7.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1031360.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.35,
         "fouls_total": 12,
@@ -49108,7 +49525,9 @@
           "movel": 5.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1589679.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.47,
         "fouls_total": 10,
@@ -49533,7 +49952,9 @@
           "movel": 5.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/165703.webp"
+      },
       "discipline": {
         "fouls_per90": 1.16,
         "fouls_total": 7,
@@ -49581,7 +50002,9 @@
           "movel": 6.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/363173-1756951145.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.16,
         "fouls_total": 7,
@@ -49977,7 +50400,9 @@
           "movel": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1530678.webp"
+      },
       "discipline": {
         "fouls_per90": 0.71,
         "fouls_total": 4,
@@ -50169,7 +50594,9 @@
           "movel": 5.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/337873-1411399516.png"
+      },
       "discipline": {
         "fouls_per90": 0.74,
         "fouls_total": 4,
@@ -50435,7 +50862,9 @@
           "movel": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1047465-1740225161.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.79,
         "fouls_total": 9,
@@ -50483,7 +50912,9 @@
           "movel": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1517440.webp"
+      },
       "discipline": {
         "fouls_per90": 1.38,
         "fouls_total": 7,
@@ -50849,7 +51280,9 @@
           "movel": 5.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/362966.png"
+      },
       "discipline": {
         "fouls_per90": 1.15,
         "fouls_total": 5,
@@ -51569,7 +52002,9 @@
           "movel": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1609571.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.93,
         "fouls_total": 10,
@@ -51617,7 +52052,9 @@
           "movel": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1117662.png"
+      },
       "discipline": {
         "fouls_per90": 1.8,
         "fouls_total": 6,
@@ -51665,7 +52102,9 @@
           "movel": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1166315-1763218902.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.81,
         "fouls_total": 6,
@@ -51915,7 +52354,9 @@
           "movel": 6.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/732443-1739394247.png"
+      },
       "discipline": {
         "fouls_per90": 0.64,
         "fouls_total": 2,
@@ -52133,7 +52574,9 @@
           "movel": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1186940.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.36,
         "fouls_total": 7,
@@ -52978,7 +53421,9 @@
           "movel": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1067450.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.82,
         "fouls_total": 2,
@@ -53230,7 +53675,9 @@
           "movel": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/170039.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.33,
         "fouls_total": 5,
@@ -53374,7 +53821,9 @@
           "movel": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/593653-1682248989.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 4.86,
         "fouls_total": 10,
@@ -54002,7 +54451,9 @@
           "movel": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/182462-1547405641.png"
+      },
       "discipline": {
         "fouls_per90": 2.79,
         "fouls_total": 4,
@@ -54160,7 +54611,9 @@
           "movel": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/s_192570_7209_2012_1.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.75,
         "fouls_total": 1,
@@ -54366,7 +54819,9 @@
           "movel": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1463921.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.96,
         "fouls_total": 1,
@@ -54681,7 +55136,9 @@
           "movel": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/871093.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -54935,7 +55392,9 @@
           "movel": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/732215-1632661043.png"
+      },
       "discipline": {
         "fouls_per90": 2.95,
         "fouls_total": 2,
@@ -54983,7 +55442,9 @@
           "movel": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/170039.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -55512,7 +55973,9 @@
           "movel": 6.3
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2501102.png"
+      }
     },
     {
       "player_id": "est-nv4-j-antunes-ara-jo-camet-2082",
@@ -55617,7 +56080,9 @@
           "movel": 6.4
         }
       },
-      "transfermarkt": null
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/999815-1663208229.jpg"
+      }
     },
     {
       "player_id": "est-nv4-leite-aea-2135",

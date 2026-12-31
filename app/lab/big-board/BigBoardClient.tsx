@@ -20,9 +20,10 @@ import {
 } from "@/lib/bigBoard";
 import { coversOf, GOALS, GOOD_LEVEL, PRICE_FLOOR, PROFILE_LABEL, type BoardGoal, type Supply } from "@/lib/boardPriority";
 import { getLeague, siteOfLeague } from "@/lib/leagues";
-import { appPath, scoutPath } from "@/lib/paths";
+import { appPath, SCOUT_APP_URL, scoutPath } from "@/lib/paths";
 import { POSITION_FAMILIES } from "@/lib/positions";
 import { playerInitials } from "@/lib/scoutTheme";
+import { LATAM_ORIGIN } from "@/lib/sites";
 import type { PositionFamily } from "@/lib/types";
 
 type View = "geral" | "liga" | "posicao" | "raridade";
@@ -153,13 +154,17 @@ function Performance({ player }: { player: RankedPlayer }) {
 const profileNames = (player: RankedPlayer) =>
   coversOf(player).map(([profile]) => PROFILE_LABEL[profile] ?? profile).join(" + ") || player.pr;
 
+/** Foto do SofaScore vem como `/photos/…`, que só existe no site da liga. */
+const photoUrl = (player: RankedPlayer) =>
+  player.ph?.startsWith("/") ? `${siteOfLeague(player.lg) === "latam" ? LATAM_ORIGIN : SCOUT_APP_URL}${player.ph}` : player.ph;
+
 const profileUrl = (player: RankedPlayer) => scoutPath(`/${player.lg}/posicao/${player.f}?atleta=${player.id}`);
 
 function Identity({ player, flags, compactFlags = false }: { player: RankedPlayer; flags?: FlagKey[]; compactFlags?: boolean }) {
   return (
     <a className="bb-player" href={profileUrl(player)} target="_blank" rel="noopener noreferrer" title="Abrir a ficha no SADA Scout">
       <span className="bb-photo">
-        <PlayerPhoto src={player.ph} alt="" loading="lazy" fallback={<span>{playerInitials(player.n)}</span>} />
+        <PlayerPhoto src={photoUrl(player)} alt="" loading="lazy" fallback={<span>{playerInitials(player.n)}</span>} />
       </span>
       <span className="bb-player-copy">
         <strong>{player.n}</strong>

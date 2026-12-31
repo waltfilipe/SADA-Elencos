@@ -237735,7 +237735,9 @@
      "ofensivo": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2440708.webp"
+   },
    "discipline": {
     "fouls_per90": 1.11,
     "fouls_total": 1,

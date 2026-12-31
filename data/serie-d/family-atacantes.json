@@ -3048,7 +3048,9 @@
      "movel": 7.1
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/1144483-1741821971.jpg?lm=4711"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -11372,7 +11374,9 @@
      "movel": 6.0
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/688662-1779755211.jpg?lm=4711"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -25074,7 +25078,9 @@
      "movel": 6.0
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/218353-1542015791.jpg?lm=4711"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -26085,7 +26091,9 @@
      "movel": 5.8
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/868060-1654721889.png?lm=4711"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -35484,7 +35492,9 @@
      "movel": 6.8
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/980421.webp"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -37410,7 +37420,9 @@
      "movel": 6.2
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1631869.jpg"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -39737,7 +39749,9 @@
      "movel": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/884863.jpg"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -43004,7 +43018,9 @@
      "movel": 6.2
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/520463-1652443707.jpg?lm=4711"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -46705,7 +46721,9 @@
      "movel": 7.0
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/925759.webp"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -47680,7 +47698,9 @@
      "movel": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/261730-1675095180.jpg"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -51806,7 +51826,9 @@
      "movel": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1633561.webp"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -57091,7 +57113,9 @@
      "movel": 6.9
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1237625-1737135384.jpg"
+   },
    "discipline": {
     "fouls_per90": 1.41,
     "fouls_total": 3,
@@ -63738,7 +63762,9 @@
      "movel": 6.1
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/s_158843_537_2012_2.jpg"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -64513,7 +64539,9 @@
      "movel": 6.7
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/874186.webp"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -65232,7 +65260,9 @@
      "movel": 6.6
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1171513.jpg"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -72069,7 +72099,9 @@
      "movel": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1111278.webp"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -73828,7 +73860,9 @@
      "movel": 6.8
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1022478.jpg"
+   },
    "discipline": {
     "fouls_per90": 3.33,
     "fouls_total": 5,
@@ -74619,7 +74653,9 @@
      "movel": 6.8
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1116576.webp"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -78815,7 +78851,9 @@
      "movel": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1126994.jpg"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -80197,7 +80235,9 @@
      "movel": 6.2
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1096694-1755276753.png"
+   },
    "discipline": {
     "fouls_per90": 2.27,
     "fouls_total": 3,
@@ -81309,7 +81349,9 @@
      "movel": 6.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/999248-1683250580.jpg"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -85158,7 +85200,9 @@
      "movel": 6.6
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/339482-1739971729.jpg?lm=4711"
+   },
    "discipline": {
     "fouls_per90": 0.84,
     "fouls_total": 1,
@@ -87852,7 +87896,9 @@
      "movel": 6.1
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1107942.png"
+   },
    "discipline": {
     "fouls_per90": 5.45,
     "fouls_total": 6,
@@ -88630,7 +88676,9 @@
      "movel": 6.1
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/547688-1662656170.jpg?lm=4711"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,
@@ -89720,7 +89768,9 @@
      "movel": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/867930.webp"
+   },
    "heatmap": {
     "tournament_id": 10326,
     "season_id": 92447,

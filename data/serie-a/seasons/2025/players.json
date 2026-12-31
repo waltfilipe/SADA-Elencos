@@ -4246,7 +4246,9 @@
           "combativo": 5.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/178400-1605978525.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -4702,7 +4704,9 @@
           "combativo": 7.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/867847-1771694541.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -6188,7 +6192,9 @@
           "combativo": 7.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2034540.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -6362,7 +6368,9 @@
           "combativo": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1068519.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -6768,7 +6776,10 @@
         }
       },
       "athlete_id": "ath-000155",
-      "person_key": "name:alix vinicius|2000|0"
+      "person_key": "name:alix vinicius|2000|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1117597.webp"
+      }
     },
     {
       "player_id": "jonathan-cruzeiro-145",
@@ -8885,7 +8896,10 @@
         }
       },
       "athlete_id": "ath-002674",
-      "person_key": "name:luiz gustavo|2007|0"
+      "person_key": "name:luiz gustavo|2007|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1634148.png"
+      }
     },
     {
       "player_id": "ant-nio-carlos-sport-recife-557",
@@ -9940,7 +9954,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1083635-1761066421.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -10036,7 +10052,10 @@
         }
       },
       "athlete_id": "ath-002683",
-      "person_key": "name:luiz otavio|1992|0"
+      "person_key": "name:luiz otavio|1992|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/874778.webp"
+      }
     },
     {
       "player_id": "m-gamarra-cruzeiro-624",
@@ -10151,7 +10170,9 @@
           "combativo": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2031382.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.88,
         "fouls_total": 1,
@@ -10201,7 +10222,9 @@
           "combativo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1647585.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -10631,7 +10654,10 @@
         }
       },
       "athlete_id": "ath-000311",
-      "person_key": "name:bernardo|2006|0"
+      "person_key": "name:bernardo|2006|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1631649.jpg"
+      }
     },
     {
       "player_id": "rodrigo-ely-gr-mio-693",
@@ -24903,7 +24929,9 @@
           "ofensivo": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/344676-1678624261.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -25167,7 +25195,9 @@
           "ofensivo": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1156563-1739799273.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -26573,7 +26603,10 @@
         }
       },
       "athlete_id": "ath-004284",
-      "person_key": "name:weverson|2001|0"
+      "person_key": "name:weverson|2001|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/905452.jpg"
+      }
     },
     {
       "player_id": "l-o-mana-corinthians-590",
@@ -27552,7 +27585,9 @@
           "ofensivo": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2268139.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -27808,7 +27843,10 @@
         }
       },
       "athlete_id": "ath-003296",
-      "person_key": "name:paulo roberto|2007|0"
+      "person_key": "name:paulo roberto|2007|0",
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1089181-1769211848.png?lm=4711"
+      }
     },
     {
       "player_id": "rafael-lima-sport-recife-691",
@@ -27843,7 +27881,9 @@
           "ofensivo": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1844212.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -27930,7 +27970,7 @@
         "matched_name": "Nicolas Borges",
         "match_via": "São Paulo U20 2026",
         "id": "1387007",
-        "photo": null,
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1283868-1769189867.png?lm=4711",
         "market_value": null,
         "market_value_eur": null,
         "contract_until": null,
@@ -28048,7 +28088,10 @@
         }
       },
       "athlete_id": "ath-000154",
-      "person_key": "name:alisson|2009|0"
+      "person_key": "name:alisson|2009|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1890696.webp"
+      }
     },
     {
       "player_id": "wanderson-jr-flamengo-714",
@@ -28083,7 +28126,9 @@
           "ofensivo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1355839-1795965150.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -28234,7 +28279,10 @@
         }
       },
       "athlete_id": "ath-003239",
-      "person_key": "name:pablo|2007|0"
+      "person_key": "name:pablo|2007|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2032838.webp"
+      }
     },
     {
       "player_id": "janderson-cruzeiro-739",
@@ -28722,7 +28770,9 @@
           "boxtobox": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/832662.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -32322,7 +32372,10 @@
         }
       },
       "athlete_id": "ath-004319",
-      "person_key": "name:willian oliveira|1993|0"
+      "person_key": "name:willian oliveira|1993|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/295167.webp"
+      }
     },
     {
       "player_id": "jorginho-flamengo-135",
@@ -34987,7 +35040,9 @@
           "boxtobox": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/119333-1681407283.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -36569,7 +36624,9 @@
           "boxtobox": 5.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/185246-1693692480.JPG"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -38698,7 +38755,9 @@
           "boxtobox": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/250231.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -38822,7 +38881,10 @@
         }
       },
       "athlete_id": "ath-003638",
-      "person_key": "name:richard|1994|0"
+      "person_key": "name:richard|1994|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/897617.webp"
+      }
     },
     {
       "player_id": "c-rivera-sport-recife-559",
@@ -39097,7 +39159,9 @@
           "boxtobox": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/993566-1663773885.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -39937,7 +40001,10 @@
         }
       },
       "athlete_id": "ath-003966",
-      "person_key": "name:thalys|2006|0"
+      "person_key": "name:thalys|2006|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1485295.webp"
+      }
     },
     {
       "player_id": "larson-palmeiras-593",
@@ -40052,7 +40119,9 @@
           "boxtobox": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1096275-1747446234.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -40118,7 +40187,9 @@
           "boxtobox": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/877787-1684688975.jpeg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -40421,7 +40492,9 @@
           "boxtobox": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/946563.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -40652,7 +40725,10 @@
         }
       },
       "athlete_id": "ath-004087",
-      "person_key": "name:victor hugo|2008|0"
+      "person_key": "name:victor hugo|2008|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2030103.webp"
+      }
     },
     {
       "player_id": "lucas-vieira-flamengo-716",
@@ -40704,7 +40780,10 @@
         "ranks": {}
       },
       "athlete_id": "ath-002606",
-      "person_key": "name:lucas vieira|2008|0"
+      "person_key": "name:lucas vieira|2008|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1883344.jpg"
+      }
     },
     {
       "player_id": "hyan-santos-718",
@@ -41007,7 +41086,9 @@
           "boxtobox": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1083245-1758248154.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -41223,7 +41304,10 @@
         }
       },
       "athlete_id": "ath-002876",
-      "person_key": "name:marquinhos|2006|0"
+      "person_key": "name:marquinhos|2006|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2185481.png"
+      }
     },
     {
       "player_id": "a-galeano-cear-12",
@@ -48364,7 +48448,10 @@
         }
       },
       "athlete_id": "ath-001107",
-      "person_key": "name:f torres|2001|0"
+      "person_key": "name:f torres|2001|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/874572.webp"
+      }
     },
     {
       "player_id": "matheusinho-sport-recife-173",
@@ -49807,7 +49894,9 @@
           "ruptura": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/747148-1768837824.JPG"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -53247,7 +53336,9 @@
           "ruptura": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/627221-1669112552.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -53421,7 +53512,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1219849-1755357843.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -53670,7 +53763,10 @@
         }
       },
       "athlete_id": "ath-001930",
-      "person_key": "name:jeffinho|2001|0"
+      "person_key": "name:jeffinho|2001|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1016948.png"
+      }
     },
     {
       "player_id": "marinho-fortaleza-413",
@@ -53799,7 +53895,9 @@
           "ruptura": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/379369-1690574756.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -56551,7 +56649,9 @@
           "ruptura": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1127813-1789567209.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -57275,7 +57375,9 @@
           "ruptura": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/85314-1563435929.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -58679,7 +58781,9 @@
           "ruptura": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/870359.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -58905,7 +59009,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1631434.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -58971,7 +59077,9 @@
           "ruptura": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1645837.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -59595,7 +59703,9 @@
           "ruptura": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/124766.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -59675,7 +59785,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1084626-1772736467.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -59748,7 +59860,7 @@
         "matched_name": "Nathan Pelae",
         "match_via": "Buriram United 2026",
         "id": "294798",
-        "photo": null,
+        "photo": "https://sada-test-v2.vercel.app/photos/358538.webp",
         "market_value": null,
         "market_value_eur": null,
         "contract_until": null,
@@ -60299,7 +60411,9 @@
           "ruptura": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/654384-1790981065.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -60471,7 +60585,10 @@
         }
       },
       "athlete_id": "ath-000366",
-      "person_key": "name:bruninho|2007|0"
+      "person_key": "name:bruninho|2007|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2104054.webp"
+      }
     },
     {
       "player_id": "rayan-lelis-cruzeiro-675",
@@ -60628,7 +60745,10 @@
         }
       },
       "athlete_id": "ath-001522",
-      "person_key": "name:guilherme|2006|0"
+      "person_key": "name:guilherme|2006|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1645868.webp"
+      }
     },
     {
       "player_id": "a-mart-nez-cear-679",
@@ -60663,7 +60783,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1110829.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -60969,7 +61091,9 @@
           "ruptura": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/981695.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -61035,7 +61159,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/388519-1590570239.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -61302,7 +61428,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1883287.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -61540,7 +61668,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/948250.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -61955,7 +62085,10 @@
         }
       },
       "athlete_id": "ath-002040",
-      "person_key": "name:joao victor|2005|2"
+      "person_key": "name:joao victor|2005|2",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1117051.webp"
+      }
     },
     {
       "player_id": "marlon-juventude-733",
@@ -62021,7 +62154,10 @@
         }
       },
       "athlete_id": "ath-002864",
-      "person_key": "name:marlon|2006|0"
+      "person_key": "name:marlon|2006|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2548633.jpg"
+      }
     },
     {
       "player_id": "mateus-iseppe-atl-tico-mineiro-736",
@@ -62056,7 +62192,9 @@
           "ruptura": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1220180-1769005745.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -67240,7 +67378,9 @@
           "movel": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1082850-1682776110.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -67320,7 +67460,9 @@
           "movel": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/788861-1721247323.jpg?lm=4711"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -67820,7 +67962,10 @@
         }
       },
       "athlete_id": "ath-002152",
-      "person_key": "name:juninho|1995|1"
+      "person_key": "name:juninho|1995|1",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/833236.webp"
+      }
     },
     {
       "player_id": "lucas-fernandes-juventude-510",
@@ -68419,7 +68564,9 @@
           "movel": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/282544-1709366982.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -68499,7 +68646,9 @@
           "movel": 6.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/877630.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -68579,7 +68728,9 @@
           "movel": 6.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/611426-1758911319.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -69311,7 +69462,9 @@
           "movel": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/138890.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -70029,7 +70182,10 @@
         }
       },
       "athlete_id": "ath-003751",
-      "person_key": "name:romarinho|1992|0"
+      "person_key": "name:romarinho|1992|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/797619.webp"
+      }
     },
     {
       "player_id": "j-calleri-s-o-paulo-37",
@@ -70174,7 +70330,10 @@
         }
       },
       "athlete_id": "ath-002003",
-      "person_key": "name:joao marcelo|2006|0"
+      "person_key": "name:joao marcelo|2006|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2025719.webp"
+      }
     },
     {
       "player_id": "luca-meirelles-santos-639",
@@ -70209,7 +70368,9 @@
           "movel": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1220143-1787232326.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -70435,7 +70596,9 @@
           "movel": 6.8
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1039533-1732239770.png"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -70712,7 +70875,9 @@
           "movel": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/813044-1710581617.jpg"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -70899,7 +71064,9 @@
           "movel": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2075060.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",
@@ -71086,7 +71253,9 @@
           "movel": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1488035.webp"
+      },
       "physical_run": {
         "source": "sofascore_run",
         "competition": "Brasileirão Série A",

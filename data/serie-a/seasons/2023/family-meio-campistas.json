@@ -219662,6 +219662,9 @@
     ],
     "point_count": 1055,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/347909-1597996671.jpg"
    }
   },
   {
@@ -304054,6 +304057,9 @@
     ],
     "point_count": 1103,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/89701-1792088039.jpg"
    }
   },
   {
@@ -322095,6 +322101,9 @@
     ],
     "point_count": 892,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1469514.webp"
    }
   },
   {
@@ -353043,6 +353052,9 @@
     ],
     "point_count": 730,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/146599.jpg"
    }
   },
   {
@@ -376155,7 +376167,10 @@
    },
    "pass_distance_m": 15.19,
    "athlete_id": "ath-001532",
-   "person_key": "name:gustavo campanharo|1994|0"
+   "person_key": "name:gustavo campanharo|1994|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/220094.webp"
+   }
   },
   {
    "player_id": "roni-corinthians-373",
@@ -392736,6 +392751,9 @@
     ],
     "point_count": 426,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/190151.jpg"
    }
   },
   {
@@ -394872,6 +394890,9 @@
     ],
     "point_count": 433,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/401526-1531496363.jpg"
    }
   },
   {
@@ -412560,6 +412581,9 @@
     ],
     "point_count": 256,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/661269-1790104980.jpg"
    }
   },
   {
@@ -423658,6 +423682,9 @@
     ],
     "point_count": 216,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/144789-1740864285.jpg"
    }
   },
   {
@@ -432597,6 +432624,9 @@
     ],
     "point_count": 137,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/108398.png"
    }
   },
   {
@@ -436368,6 +436398,9 @@
     ],
     "point_count": 102,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1871923.png"
    }
   },
   {
@@ -437629,7 +437662,10 @@
     }
    },
    "athlete_id": "ath-004343",
-   "person_key": "name:y quintero rivas|2003|0"
+   "person_key": "name:y quintero rivas|2003|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1000298.png"
+   }
   },
   {
    "player_id": "raul-red-bull-bragantino-622",
@@ -441130,6 +441166,9 @@
     ],
     "point_count": 63,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1172052.png"
    }
   },
   {
@@ -442055,6 +442094,9 @@
     ],
     "point_count": 28,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/570582-1691301973.png"
    }
   },
   {

@@ -39488,7 +39488,10 @@
    },
    "pass_distance_m": 19.99,
    "athlete_id": "ath-001290",
-   "person_key": "name:g risso|1996|0"
+   "person_key": "name:g risso|1996|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/532350-1759500631.jpg"
+   }
   },
   {
    "player_id": "serie-b-marcos-vinicius-ava-36",
@@ -222916,7 +222919,10 @@
    },
    "pass_distance_m": 17.47,
    "athlete_id": "ath-003094",
-   "person_key": "name:n castrillon|1996|0"
+   "person_key": "name:n castrillon|1996|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/339760-1637856838.jpg"
+   }
   },
   {
    "player_id": "serie-b-marlon-am-rica-mineiro-193",
@@ -275754,7 +275760,10 @@
    },
    "pass_distance_m": 21.04,
    "athlete_id": "ath-000096",
-   "person_key": "name:alan rodriguez|2001|0"
+   "person_key": "name:alan rodriguez|2001|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/990289.jpg"
+   }
   },
   {
    "player_id": "serie-b-eric-ferrovi-ria-309",
@@ -288034,7 +288043,10 @@
    },
    "pass_distance_m": 19.09,
    "athlete_id": "ath-000528",
-   "person_key": "name:carlos akapo|1994|0"
+   "person_key": "name:carlos akapo|1994|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/284179.webp"
+   }
   },
   {
    "player_id": "serie-b-ruan-atl-tico-go-322",
@@ -325128,7 +325140,10 @@
    },
    "pass_distance_m": 21.5,
    "athlete_id": "ath-000623",
-   "person_key": "name:conrado|1998|0"
+   "person_key": "name:conrado|1998|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/882662.webp"
+   }
   },
   {
    "player_id": "serie-b-patric-paysandu-425",
@@ -346683,7 +346698,10 @@
    },
    "pass_distance_m": 18.83,
    "athlete_id": "ath-002090",
-   "person_key": "name:jorge|1997|0"
+   "person_key": "name:jorge|1997|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/345084-1706137456.jpg"
+   }
   },
   {
    "player_id": "serie-b-tiago-c-ser-coritiba-466",
@@ -375438,7 +375456,10 @@
    },
    "pass_distance_m": 17.57,
    "athlete_id": "ath-000817",
-   "person_key": "name:digao|1997|0"
+   "person_key": "name:digao|1997|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1105965.jpg"
+   }
   },
   {
    "player_id": "serie-b-freitas-remo-650",
@@ -376345,7 +376366,10 @@
     }
    },
    "athlete_id": "ath-001266",
-   "person_key": "name:freitas|2004|0"
+   "person_key": "name:freitas|2004|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1464525.webp"
+   }
   },
   {
    "player_id": "serie-b-willian-bahia-crb-654",
@@ -377987,7 +378011,10 @@
    },
    "pass_distance_m": 20.17,
    "athlete_id": "ath-003846",
-   "person_key": "name:s viera|1999|0"
+   "person_key": "name:s viera|1999|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/877509.webp"
+   }
   },
   {
    "player_id": "serie-b-felipe-guimar-es-coritiba-698",
@@ -379265,7 +379292,10 @@
     }
    },
    "athlete_id": "ath-004426",
-   "person_key": "name:joao botao|2006|0"
+   "person_key": "name:joao botao|2006|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1631401.webp"
+   }
   },
   {
    "player_id": "serie-b-tiago-camet-amazonas-705",
@@ -379989,7 +380019,10 @@
    },
    "pass_distance_m": 13.26,
    "athlete_id": "ath-004008",
-   "person_key": "name:tiago cameta|1994|0"
+   "person_key": "name:tiago cameta|1994|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/329105.jpg"
+   }
   },
   {
    "player_id": "serie-b-raimar-amazonas-711",
@@ -389282,7 +389315,10 @@
     "ranks": {}
    },
    "athlete_id": "ath-003323",
-   "person_key": "name:pedro barcelos|1997|0"
+   "person_key": "name:pedro barcelos|1997|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/752592-1683347231.jpeg"
+   }
   },
   {
    "player_id": "serie-b-lucas-soares-vila-nova-770",

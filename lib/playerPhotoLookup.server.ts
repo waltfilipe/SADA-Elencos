@@ -294,6 +294,11 @@ export function withResolvedSeasonPhoto<T extends PlayerSummary>(
   season: string,
   player: T,
 ): T {
+  // Só a foto (scripts/sync_photos.py): o id que vem no endereço do Transfermarkt traz valor e contrato.
+  const tmHere = player.transfermarkt;
+  const photoId = !tmHere?.id && tmHere?.photo?.match(/\/portrait\/\w+\/(\d+)-/)?.[1];
+  const same = photoId ? photoIndex().byTmId.get(photoId) : undefined;
+  if (same?.photo) return mergeTm(player, same);
   if (player.transfermarkt?.photo) return player;
   const maps = photoIndex();
   const key = maps.rowPerson.get(`${league}/${season}/${player.player_id}`);

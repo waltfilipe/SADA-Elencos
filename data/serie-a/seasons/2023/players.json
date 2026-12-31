@@ -80285,7 +80285,9 @@
           "combativo": 7.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/860857-1659145874.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.81,
         "fouls_total": 28,
@@ -224466,7 +224468,9 @@
           "combativo": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/887155.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.82,
         "fouls_total": 14,
@@ -239344,7 +239348,9 @@
           "combativo": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/923186.webp"
+      },
       "discipline": {
         "fouls_per90": 1.06,
         "fouls_total": 17,
@@ -253648,7 +253654,9 @@
           "combativo": 7.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/658674-1792067933.png"
+      },
       "discipline": {
         "fouls_per90": 0.72,
         "fouls_total": 10,
@@ -302903,7 +302911,9 @@
           "combativo": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/411838-1761654430.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.27,
         "fouls_total": 13,
@@ -321699,7 +321709,10 @@
         }
       },
       "athlete_id": "ath-004214",
-      "person_key": "name:wanderson|1992|0"
+      "person_key": "name:wanderson|1992|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/368846.webp"
+      }
     },
     {
       "player_id": "rodrigo-moledo-internacional-444",
@@ -333722,7 +333735,9 @@
           "combativo": 6.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/122077-1541148664.JPG"
+      },
       "discipline": {
         "fouls_per90": 0.94,
         "fouls_total": 4,
@@ -334750,7 +334765,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/792345-1771710947.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.17,
         "fouls_total": 5,
@@ -337718,7 +337735,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/594426.webp"
+      },
       "discipline": {
         "fouls_per90": 1.86,
         "fouls_total": 7,
@@ -343690,7 +343709,9 @@
           "combativo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/978269-1660703988.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -603737,7 +603758,9 @@
           "ofensivo": 7.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1009920.png"
+      },
       "discipline": {
         "fouls_per90": 1.18,
         "fouls_total": 14,
@@ -654549,6 +654572,9 @@
         ],
         "point_count": 339,
         "image_url": null
+      },
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/592568.jpg"
       }
     },
     {
@@ -657296,7 +657322,10 @@
         }
       },
       "athlete_id": "ath-003314",
-      "person_key": "name:pedrinho|2003|0"
+      "person_key": "name:pedrinho|2003|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1100817.webp"
+      }
     },
     {
       "player_id": "thauan-lara-internacional-508",
@@ -670341,7 +670370,9 @@
           "ofensivo": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/982164-1780511405.jpeg"
+      },
       "discipline": {
         "fouls_per90": 1.19,
         "fouls_total": 3,
@@ -671005,7 +671036,9 @@
           "ofensivo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/243175.png"
+      },
       "discipline": {
         "fouls_per90": 1.76,
         "fouls_total": 4,
@@ -672115,7 +672148,9 @@
           "ofensivo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/112062-1669641188.png"
+      },
       "discipline": {
         "fouls_per90": 1.84,
         "fouls_total": 4,
@@ -672953,7 +672988,10 @@
         }
       },
       "athlete_id": "ath-000201",
-      "person_key": "name:andre dhominique|2005|0"
+      "person_key": "name:andre dhominique|2005|0",
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/959171-1768991295.png?lm=4711"
+      }
     },
     {
       "player_id": "igor-formiga-cruzeiro-610",
@@ -674759,7 +674797,9 @@
           "ofensivo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1482362.jpg"
+      },
       "athlete_id": "ath-001982",
       "person_key": "name:joao dalla corte|2008|0",
       "heatmap": {
@@ -674925,7 +674965,9 @@
           "ofensivo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1174943.jpg"
+      },
       "athlete_id": "ath-001701",
       "person_key": "name:ian custodio|2005|0",
       "heatmap": {
@@ -675408,7 +675450,9 @@
           "ofensivo": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1097858.png"
+      },
       "athlete_id": "ath-001491",
       "person_key": "name:guilherme lopes|2007|0",
       "heatmap": {
@@ -676393,7 +676437,10 @@
         }
       },
       "athlete_id": "ath-001312",
-      "person_key": "name:gabriel dias|1996|0"
+      "person_key": "name:gabriel dias|1996|0",
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/336474-1733322745.jpg?lm=4711"
+      }
     },
     {
       "player_id": "rafael-monteiro-fluminense-731",
@@ -808556,6 +808603,9 @@
         ],
         "point_count": 1383,
         "image_url": null
+      },
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/295167.webp"
       }
     },
     {
@@ -879497,7 +879547,9 @@
           "boxtobox": 5.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/347909-1597996671.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.1,
         "fouls_total": 47,
@@ -956099,7 +956151,9 @@
           "boxtobox": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/89701-1792088039.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.21,
         "fouls_total": 19,
@@ -973259,7 +973313,9 @@
           "boxtobox": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1469514.webp"
+      },
       "discipline": {
         "fouls_per90": 1.72,
         "fouls_total": 25,
@@ -1002108,7 +1002164,9 @@
           "boxtobox": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/146599.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.16,
         "fouls_total": 15,
@@ -1024698,7 +1024756,9 @@
           "boxtobox": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/220094.webp"
+      },
       "discipline": {
         "fouls_per90": 2.6,
         "fouls_total": 23,
@@ -1036804,7 +1036864,9 @@
           "boxtobox": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/190151.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.63,
         "fouls_total": 12,
@@ -1038568,7 +1038630,9 @@
           "boxtobox": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/401526-1531496363.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.53,
         "fouls_total": 11,
@@ -1052824,7 +1052888,9 @@
           "boxtobox": 7.0
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/661269-1790104980.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.36,
         "fouls_total": 7,
@@ -1056158,7 +1056224,10 @@
         }
       },
       "athlete_id": "ath-000849",
-      "person_key": "name:dodo|2001|0"
+      "person_key": "name:dodo|2001|0",
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/978117-1690805740.jpg"
+      }
     },
     {
       "player_id": "japa-cruzeiro-504",
@@ -1059797,6 +1059866,9 @@
         ],
         "point_count": 347,
         "image_url": null
+      },
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/897617.webp"
       }
     },
     {
@@ -1060946,7 +1061018,9 @@
           "boxtobox": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/144789-1740864285.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.03,
         "fouls_total": 4,
@@ -1066750,7 +1066824,9 @@
           "boxtobox": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/108398.png"
+      },
       "discipline": {
         "fouls_per90": 2.61,
         "fouls_total": 6,
@@ -1068936,7 +1069012,9 @@
           "boxtobox": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1871923.png"
+      },
       "discipline": {
         "fouls_per90": 1.89,
         "fouls_total": 3,
@@ -1069926,7 +1070004,9 @@
           "boxtobox": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1000298.png"
+      },
       "discipline": {
         "fouls_per90": 3.66,
         "fouls_total": 5,
@@ -1071440,7 +1071520,9 @@
           "boxtobox": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1172052.png"
+      },
       "discipline": {
         "fouls_per90": 3.0,
         "fouls_total": 2,
@@ -1071816,7 +1071898,9 @@
           "boxtobox": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/570582-1691301973.png"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -1073121,7 +1073205,10 @@
         }
       },
       "athlete_id": "ath-001048",
-      "person_key": "name:estevao|2004|0"
+      "person_key": "name:estevao|2004|0",
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/982552-1680878273.jpg?lm=4711"
+      }
     },
     {
       "player_id": "yago-santos-am-rica-mineiro-709",
@@ -1073379,7 +1073466,10 @@
         }
       },
       "athlete_id": "ath-000355",
-      "person_key": "name:breno|2002|0"
+      "person_key": "name:breno|2002|0",
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/697400-1641755985.jpg?lm=4711"
+      }
     },
     {
       "player_id": "jo-o-ara-jo-gr-mio-715",
@@ -1115315,7 +1115405,9 @@
           "ruptura": 5.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/456617-1721935774.png"
+      },
       "discipline": {
         "fouls_per90": 0.84,
         "fouls_total": 24,
@@ -1273519,6 +1273611,9 @@
         ],
         "point_count": 757,
         "image_url": null
+      },
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/121264.png"
       }
     },
     {
@@ -1332976,7 +1333071,9 @@
           "ruptura": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/149572-1697289686.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 1.12,
         "fouls_total": 12,
@@ -1342162,7 +1342259,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/352838.webp"
+      },
       "discipline": {
         "fouls_per90": 1.1,
         "fouls_total": 11,
@@ -1348046,7 +1348145,7 @@
         "matched_name": "Nathan Pelae",
         "match_via": "Buriram United 2026",
         "id": "294798",
-        "photo": null,
+        "photo": "https://sada-test-v2.vercel.app/photos/358538.webp",
         "market_value": null,
         "market_value_eur": null,
         "contract_until": null,
@@ -1353725,7 +1353824,9 @@
           "ruptura": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/846411.webp"
+      },
       "discipline": {
         "fouls_per90": 1.61,
         "fouls_total": 14,
@@ -1393085,7 +1393186,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/813107-1785161502.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.21,
         "fouls_total": 6,
@@ -1403081,7 +1403184,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/650833-1757589388.png"
+      },
       "discipline": {
         "fouls_per90": 0.58,
         "fouls_total": 2,
@@ -1408289,7 +1408394,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1009556.png"
+      },
       "discipline": {
         "fouls_per90": 1.18,
         "fouls_total": 4,
@@ -1409249,7 +1409356,9 @@
           "ruptura": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1106509.png"
+      },
       "discipline": {
         "fouls_per90": 0.61,
         "fouls_total": 2,
@@ -1409893,7 +1410002,9 @@
           "ruptura": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/997472-1684808090.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.61,
         "fouls_total": 2,
@@ -1411541,6 +1411652,9 @@
         ],
         "point_count": 168,
         "image_url": null
+      },
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1112879.webp"
       }
     },
     {
@@ -1413670,7 +1413784,9 @@
           "ruptura": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/739218-1660596575.jpg?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 3.72,
         "fouls_total": 10,
@@ -1417246,7 +1417362,10 @@
         }
       },
       "athlete_id": "ath-003304",
-      "person_key": "name:paulo vitor|2000|0"
+      "person_key": "name:paulo vitor|2000|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/881153.webp"
+      }
     },
     {
       "player_id": "bruno-tabata-palmeiras-602",
@@ -1419169,7 +1419288,9 @@
           "ruptura": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/110781.webp"
+      },
       "discipline": {
         "fouls_per90": 0.0,
         "fouls_total": 0,
@@ -1420953,7 +1421074,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/146415.png"
+      },
       "discipline": {
         "fouls_per90": 4.89,
         "fouls_total": 5,
@@ -1426269,7 +1426392,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1083070-1741617223.png?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 3.33,
         "fouls_total": 3,
@@ -1427741,6 +1427866,9 @@
         ],
         "point_count": 28,
         "image_url": null
+      },
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/36684.png"
       }
     },
     {
@@ -1429110,7 +1429238,10 @@
         }
       },
       "athlete_id": "ath-003562",
-      "person_key": "name:reinaldo|2002|0"
+      "person_key": "name:reinaldo|2002|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/981635.webp"
+      }
     },
     {
       "player_id": "chiqueti-athletico-paranaense-520",
@@ -1429204,6 +1429335,9 @@
         ],
         "point_count": 12,
         "image_url": null
+      },
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1094387-1676082448.jpg?lm=4711"
       }
     },
     {
@@ -1429364,7 +1429498,9 @@
           "ruptura": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1485488.jpg"
+      },
       "athlete_id": "ath-004354",
       "person_key": "name:yago souza|2009|0",
       "heatmap": {
@@ -1429495,7 +1429631,10 @@
         }
       },
       "athlete_id": "ath-001230",
-      "person_key": "name:fernando|2006|0"
+      "person_key": "name:fernando|2006|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1459634.jpg"
+      }
     },
     {
       "player_id": "kauan-santos-palmeiras-722",
@@ -1429530,7 +1429669,9 @@
           "ruptura": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1411222.webp"
+      },
       "athlete_id": "ath-002237",
       "person_key": "name:kauan santos|2006|0",
       "heatmap": {
@@ -1429636,7 +1429777,9 @@
           "ruptura": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/627232-1706138077.jpg"
+      },
       "athlete_id": "ath-001779",
       "person_key": "name:ivonei|2003|0",
       "heatmap": {
@@ -1544440,7 +1544583,9 @@
           "movel": 5.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/880169.webp"
+      },
       "discipline": {
         "fouls_per90": 1.48,
         "fouls_total": 16,
@@ -1547690,7 +1547835,9 @@
           "movel": 6.1
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/238708.webp"
+      },
       "discipline": {
         "fouls_per90": 1.08,
         "fouls_total": 11,
@@ -1551064,7 +1551211,9 @@
           "movel": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1018176.png"
+      },
       "discipline": {
         "fouls_per90": 1.89,
         "fouls_total": 18,
@@ -1561687,7 +1561836,10 @@
         }
       },
       "athlete_id": "ath-000784",
-      "person_key": "name:diego costa|1990|0"
+      "person_key": "name:diego costa|1990|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/21212.webp"
+      }
     },
     {
       "player_id": "rafael-elias-cruzeiro-424",
@@ -1568288,7 +1568440,9 @@
           "movel": 6.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/89718-1792087756.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.12,
         "fouls_total": 7,
@@ -1569424,7 +1569578,9 @@
           "movel": 6.2
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/822783.webp"
+      },
       "discipline": {
         "fouls_per90": 1.16,
         "fouls_total": 7,
@@ -1571514,7 +1571670,9 @@
           "movel": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1121489.webp"
+      },
       "discipline": {
         "fouls_per90": 0.87,
         "fouls_total": 5,
@@ -1575368,7 +1575526,9 @@
           "movel": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1082850-1682776110.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.56,
         "fouls_total": 3,
@@ -1576292,7 +1576452,9 @@
           "movel": 6.5
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/787238-1770530416.JPG"
+      },
       "discipline": {
         "fouls_per90": 1.33,
         "fouls_total": 7,
@@ -1577048,7 +1577210,9 @@
           "movel": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/366278-1743700311.jpg"
+      },
       "discipline": {
         "fouls_per90": 1.64,
         "fouls_total": 8,
@@ -1579927,7 +1580091,7 @@
         "matched_name": "Felipe Longo",
         "match_via": "Corinthians 2023",
         "id": "834899",
-        "photo": null,
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/1005656-1758248276.png?lm=4711",
         "market_value": null,
         "market_value_eur": null,
         "contract_until": null,
@@ -1581768,7 +1581932,9 @@
           "movel": 6.9
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/header/146367-1644485116.png?lm=4711"
+      },
       "discipline": {
         "fouls_per90": 0.24,
         "fouls_total": 1,
@@ -1582640,7 +1582806,9 @@
           "movel": 6.7
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1105780.webp"
+      },
       "discipline": {
         "fouls_per90": 0.75,
         "fouls_total": 3,
@@ -1585976,7 +1586144,9 @@
           "movel": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/32164.jpg"
+      },
       "discipline": {
         "fouls_per90": 0.4,
         "fouls_total": 1,
@@ -1589466,7 +1589636,9 @@
           "movel": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/649055-1623762132.jpg"
+      },
       "discipline": {
         "fouls_per90": 2.39,
         "fouls_total": 3,
@@ -1590548,7 +1590720,9 @@
           "movel": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1106773.png"
+      },
       "discipline": {
         "fouls_per90": 4.03,
         "fouls_total": 3,
@@ -1590890,7 +1591064,9 @@
           "movel": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1485604.webp"
+      },
       "athlete_id": "ath-003922",
       "person_key": "name:t wander|2004|0",
       "heatmap": {
@@ -1591034,7 +1591210,9 @@
           "movel": 6.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1106530.jpg"
+      },
       "athlete_id": "ath-001711",
       "person_key": "name:ighor gabryel|2005|0",
       "heatmap": {
@@ -1591347,7 +1591525,10 @@
         }
       },
       "athlete_id": "ath-002023",
-      "person_key": "name:joao pedro|2003|0"
+      "person_key": "name:joao pedro|2003|0",
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1517440.webp"
+      }
     },
     {
       "player_id": "isaac-atl-tico-mineiro-714",

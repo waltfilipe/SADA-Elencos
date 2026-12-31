@@ -35,6 +35,12 @@ Liga nova no latam = entrada em `LATAM_LEAGUE_IDS`/`LATAM_SOURCE` (`lib/leagues.
 O time sombra "Todas as competições" da América Latina usa o escopo `latam-todas`
 (o `todas` é do Brasil); LAB (big board, prévios, saltos, valores) é só do Brasil.
 
+## Fotos
+
+Os dados do Brasil (`data/`) são uma cópia do sada-test: foto nova de lá não chega sozinha. Depois de
+atualizar fotos no sada-test, rode `python scripts/sync_photos.py` (só preenche quem está sem foto). As fotos
+do SofaScore ficam nos sites de origem (`/photos/…`) e são usadas daqui pelo endereço completo.
+
 ## Big Board (`/lab/big-board`)
 
 Escolha o time e veja os alvos no geral, por liga e por posição. Cada Série enxerga:

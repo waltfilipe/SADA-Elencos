@@ -27965,7 +27965,8 @@
     "contract_remaining": null,
     "club": null,
     "profile_url": null,
-    "sofascore_player_id": "2405486"
+    "sofascore_player_id": "2405486",
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1413775-1780507133.jpeg"
    },
    "heatmap": {
     "tournament_id": 1281,
@@ -248593,7 +248594,9 @@
      "boxtobox": 6.6
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1176037.webp"
+   },
    "discipline": {
     "fouls_per90": 0.79,
     "fouls_total": 1,

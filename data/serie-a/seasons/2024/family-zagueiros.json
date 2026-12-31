@@ -177097,7 +177097,10 @@
     }
    },
    "athlete_id": "ath-004033",
-   "person_key": "name:tobias figueiredo|1995|0"
+   "person_key": "name:tobias figueiredo|1995|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/122077-1541148664.JPG"
+   }
   },
   {
    "player_id": "alexander-barboza-botafogo-120",
@@ -280654,7 +280657,10 @@
     }
    },
    "athlete_id": "ath-004175",
-   "person_key": "name:vitor reis|2007|0"
+   "person_key": "name:vitor reis|2007|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1485300.webp"
+   }
   },
   {
    "player_id": "t-cardona-fortaleza-221",
@@ -340631,7 +340637,10 @@
     }
    },
    "athlete_id": "ath-004181",
-   "person_key": "name:w angel|1994|0"
+   "person_key": "name:w angel|1994|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/178400-1605978525.png"
+   }
   },
   {
    "player_id": "robert-renan-internacional-334",
@@ -378270,7 +378279,7 @@
     "matched_name": "Paulo Henrique",
     "match_via": "Atlético GO 2025",
     "id": "164015",
-    "photo": null,
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/285684-1711599312.jpg?lm=4711",
     "market_value": null,
     "market_value_eur": null,
     "contract_until": null,
@@ -402825,7 +402834,10 @@
     }
    },
    "athlete_id": "ath-003418",
-   "person_key": "name:r rojas|1998|0"
+   "person_key": "name:r rojas|1998|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/527494-1772049626.jpg"
+   }
   },
   {
    "player_id": "felipe-andrade-fluminense-571",
@@ -405929,7 +405941,10 @@
     }
    },
    "athlete_id": "ath-003540",
-   "person_key": "name:raul gustavo|2000|0"
+   "person_key": "name:raul gustavo|2000|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/792345-1771710947.jpg"
+   }
   },
   {
    "player_id": "p-sampaio-atl-tico-go-613",

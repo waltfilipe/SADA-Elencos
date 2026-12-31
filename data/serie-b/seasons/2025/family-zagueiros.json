@@ -258072,7 +258072,10 @@
    },
    "pass_distance_m": 20.45,
    "athlete_id": "ath-001839",
-   "person_key": "name:j novillo|1999|0"
+   "person_key": "name:j novillo|1999|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/966531.webp"
+   }
   },
   {
    "player_id": "serie-b-maur-cio-ant-nio-paysandu-260",
@@ -299044,7 +299047,10 @@
    },
    "pass_distance_m": 20.36,
    "athlete_id": "ath-004098",
-   "person_key": "name:vilar|2000|0"
+   "person_key": "name:vilar|2000|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/978269-1660703988.jpg"
+   }
   },
   {
    "player_id": "serie-b-camutanga-remo-312",
@@ -305000,7 +305006,10 @@
    },
    "pass_distance_m": 21.41,
    "athlete_id": "ath-001877",
-   "person_key": "name:jaime giraldo|1999|0"
+   "person_key": "name:jaime giraldo|1999|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/891517.webp"
+   }
   },
   {
    "player_id": "serie-b-fabr-cio-volta-redonda-320",
@@ -354419,7 +354428,7 @@
     "matched_name": "Paulo Henrique",
     "match_via": "Atlético GO 2025",
     "id": "164015",
-    "photo": null,
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/285684-1711599312.jpg?lm=4711",
     "market_value": null,
     "market_value_eur": null,
     "contract_until": null,
@@ -369246,7 +369255,10 @@
     }
    },
    "athlete_id": "ath-000780",
-   "person_key": "name:diego borges|2006|0"
+   "person_key": "name:diego borges|2006|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1651662.png"
+   }
   },
   {
    "player_id": "serie-b-iverton-amazonas-518",
@@ -373051,7 +373063,10 @@
    },
    "pass_distance_m": 20.34,
    "athlete_id": "ath-001315",
-   "person_key": "name:gabriel ferreira|1998|0"
+   "person_key": "name:gabriel ferreira|1998|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1106521.jpg"
+   }
   },
   {
    "player_id": "serie-b-jo-o-ramos-ferrovi-ria-537",
@@ -375466,7 +375481,10 @@
    },
    "pass_distance_m": 18.07,
    "athlete_id": "ath-004033",
-   "person_key": "name:tobias figueiredo|1995|0"
+   "person_key": "name:tobias figueiredo|1995|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/122077-1541148664.JPG"
+   }
   },
   {
    "player_id": "serie-b-nilson-j-nior-oper-rio-pr-561",

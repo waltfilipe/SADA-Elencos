@@ -127930,7 +127930,7 @@
     "matched_name": "Lucas Silva",
     "match_via": "Cruzeiro 2024",
     "id": "213619",
-    "photo": null,
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/218118-1547648251.jpg?lm=4711",
     "market_value": null,
     "market_value_eur": null,
     "contract_until": null,
@@ -137064,7 +137064,9 @@
      "movel": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/887267-1688880841.jpg?lm=4711"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série B",
@@ -144158,7 +144160,9 @@
      "movel": 6.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1147005.jpg"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série B",
@@ -152997,7 +153001,9 @@
      "movel": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2196421.webp"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série B",
@@ -154148,7 +154154,9 @@
      "movel": 6.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/215954.webp"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série B",
@@ -155261,7 +155269,9 @@
      "movel": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1631272.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -158640,7 +158650,9 @@
      "movel": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1654423.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -159685,7 +159697,9 @@
      "movel": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1645868.webp"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série B",
@@ -160535,7 +160549,9 @@
      "movel": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2076555.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -162041,7 +162057,9 @@
      "movel": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1818806.jpg"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série B",

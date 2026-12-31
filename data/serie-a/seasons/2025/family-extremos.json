@@ -225541,7 +225541,10 @@
    },
    "pass_distance_m": 18.24,
    "athlete_id": "ath-000893",
-   "person_key": "name:e batalla|2002|0"
+   "person_key": "name:e batalla|2002|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/747148-1768837824.JPG"
+   }
   },
   {
    "player_id": "franco-cristaldo-gr-mio-243",
@@ -330422,7 +330425,10 @@
     }
    },
    "athlete_id": "ath-001382",
-   "person_key": "name:gabriel veron|2003|0"
+   "person_key": "name:gabriel veron|2003|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/627221-1669112552.png"
+   }
   },
   {
    "player_id": "h-mosquera-red-bull-bragantino-388",
@@ -333240,7 +333246,10 @@
     }
    },
    "athlete_id": "ath-002523",
-   "person_key": "name:lucas ferreira|2007|0"
+   "person_key": "name:lucas ferreira|2007|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1219849-1755357843.png"
+   }
   },
   {
    "player_id": "rodriguinho-s-o-paulo-399",
@@ -340581,7 +340590,10 @@
    },
    "pass_distance_m": 17.98,
    "athlete_id": "ath-001449",
-   "person_key": "name:giovanny|1998|0"
+   "person_key": "name:giovanny|1998|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/379369-1690574756.png"
+   }
   },
   {
    "player_id": "matheus-martins-botafogo-167",
@@ -391763,7 +391775,10 @@
     }
    },
    "athlete_id": "ath-002912",
-   "person_key": "name:matheus alves|2006|0"
+   "person_key": "name:matheus alves|2006|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1127813-1789567209.png"
+   }
   },
   {
    "player_id": "riquelme-freitas-gr-mio-506",
@@ -402464,7 +402479,10 @@
    },
    "pass_distance_m": 17.44,
    "athlete_id": "ath-003201",
-   "person_key": "name:oscar|1992|0"
+   "person_key": "name:oscar|1992|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/85314-1563435929.jpg"
+   }
   },
   {
    "player_id": "nathan-fernandes-botafogo-524",
@@ -420174,7 +420192,10 @@
    },
    "pass_distance_m": 17.57,
    "athlete_id": "ath-004340",
-   "person_key": "name:y guzman|1999|0"
+   "person_key": "name:y guzman|1999|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/870359.webp"
+   }
   },
   {
    "player_id": "d-payet-vasco-da-gama-600",
@@ -422352,7 +422373,10 @@
    },
    "pass_distance_m": 13.16,
    "athlete_id": "ath-001492",
-   "person_key": "name:guilherme luiz|2006|0"
+   "person_key": "name:guilherme luiz|2006|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1631434.webp"
+   }
   },
   {
    "player_id": "maceio-mirassol-621",
@@ -423157,7 +423181,10 @@
    },
    "pass_distance_m": 17.54,
    "athlete_id": "ath-002739",
-   "person_key": "name:maceio|2004|0"
+   "person_key": "name:maceio|2004|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1645837.jpg"
+   }
   },
   {
    "player_id": "s-moreno-fluminense-623",
@@ -429267,7 +429294,10 @@
    },
    "pass_distance_m": 19.29,
    "athlete_id": "ath-001294",
-   "person_key": "name:g veron|0|0"
+   "person_key": "name:g veron|0|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/124766.webp"
+   }
   },
   {
    "player_id": "felipe-cardoso-vit-ria-645",
@@ -429820,7 +429850,10 @@
    },
    "pass_distance_m": 17.82,
    "athlete_id": "ath-001157",
-   "person_key": "name:felipe cardoso|2003|0"
+   "person_key": "name:felipe cardoso|2003|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1084626-1772736467.png"
+   }
   },
   {
    "player_id": "nathan-gr-mio-649",
@@ -430204,7 +430237,7 @@
     "matched_name": "Nathan Pelae",
     "match_via": "Buriram United 2026",
     "id": "294798",
-    "photo": null,
+    "photo": "https://sada-test-v2.vercel.app/photos/358538.webp",
     "market_value": null,
     "market_value_eur": null,
     "contract_until": null,
@@ -434520,7 +434553,10 @@
     }
    },
    "athlete_id": "ath-003374",
-   "person_key": "name:pernambuco|1999|0"
+   "person_key": "name:pernambuco|1999|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/654384-1790981065.jpg"
+   }
   },
   {
    "player_id": "rodriguinho-cear-669",
@@ -437016,7 +437052,10 @@
    },
    "pass_distance_m": 13.73,
    "athlete_id": "ath-000026",
-   "person_key": "name:a martinez|1998|0"
+   "person_key": "name:a martinez|1998|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1110829.png"
+   }
   },
   {
    "player_id": "henrique-carmo-s-o-paulo-682",
@@ -439041,7 +439080,10 @@
     }
    },
    "athlete_id": "ath-002931",
-   "person_key": "name:matheus davo|2000|0"
+   "person_key": "name:matheus davo|2000|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/981695.webp"
+   }
   },
   {
    "player_id": "kike-saverio-vit-ria-695",
@@ -439518,7 +439560,10 @@
    },
    "pass_distance_m": 14.49,
    "athlete_id": "ath-002285",
-   "person_key": "name:kike saverio|2000|0"
+   "person_key": "name:kike saverio|2000|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/388519-1590570239.jpg"
+   }
   },
   {
    "player_id": "riquelme-fillipi-palmeiras-696",
@@ -441391,7 +441436,10 @@
     "ranks": {}
    },
    "athlete_id": "ath-002099",
-   "person_key": "name:joshua|2007|0"
+   "person_key": "name:joshua|2007|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1883287.webp"
+   }
   },
   {
    "player_id": "kauan-lindes-botafogo-706",
@@ -443119,7 +443167,10 @@
    },
    "pass_distance_m": 18.82,
    "athlete_id": "ath-000276",
-   "person_key": "name:b brahimi|2001|0"
+   "person_key": "name:b brahimi|2001|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/948250.webp"
+   }
   },
   {
    "player_id": "l-da-silva-gen-sio-cear-722",
@@ -446484,7 +446535,10 @@
     "ranks": {}
    },
    "athlete_id": "ath-002892",
-   "person_key": "name:mateus iseppe|2007|0"
+   "person_key": "name:mateus iseppe|2007|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1220180-1769005745.jpg"
+   }
   }
  ]
 }

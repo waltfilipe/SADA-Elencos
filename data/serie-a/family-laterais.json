@@ -253624,7 +253624,9 @@
      "ofensivo": 5.7
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/1223829-1772736356.png?lm=4711"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série A",
@@ -299109,7 +299111,9 @@
      "ofensivo": 6.6
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2025513.webp"
+   },
    "discipline": {
     "fouls_per90": 0.89,
     "fouls_total": 1,
@@ -299557,7 +299561,9 @@
      "ofensivo": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1922592.webp"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série A",

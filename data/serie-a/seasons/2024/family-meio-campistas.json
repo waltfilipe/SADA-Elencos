@@ -313799,7 +313799,10 @@
     }
    },
    "athlete_id": "ath-003208",
-   "person_key": "name:p galdames|1998|0"
+   "person_key": "name:p galdames|1998|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/313830-1793103251.jpg"
+   }
   },
   {
    "player_id": "gabriel-menino-palmeiras-299",
@@ -362578,7 +362581,10 @@
     }
    },
    "athlete_id": "ath-001279",
-   "person_key": "name:g freitas|1992|0"
+   "person_key": "name:g freitas|1992|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/162579.png"
+   }
   },
   {
    "player_id": "matheus-fernandes-red-bull-bragantino-281",
@@ -406663,7 +406669,10 @@
     }
    },
    "athlete_id": "ath-001910",
-   "person_key": "name:jean mota|1994|0"
+   "person_key": "name:jean mota|1994|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/243231.webp"
+   }
   },
   {
    "player_id": "walace-cruzeiro-471",
@@ -415527,7 +415536,10 @@
     }
    },
    "athlete_id": "ath-002451",
-   "person_key": "name:liziero|1999|0"
+   "person_key": "name:liziero|1999|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/401526-1531496363.jpg"
+   }
   },
   {
    "player_id": "nonato-fluminense-330",
@@ -431052,7 +431064,10 @@
     }
    },
    "athlete_id": "ath-001493",
-   "person_key": "name:guilherme madruga|2002|0"
+   "person_key": "name:guilherme madruga|2002|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1081036-1674700237.jpg"
+   }
   },
   {
    "player_id": "victor-hugo-fluminense-587",
@@ -436061,7 +436076,10 @@
     }
    },
    "athlete_id": "ath-001796",
-   "person_key": "name:j cifuentes|2000|0"
+   "person_key": "name:j cifuentes|2000|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/450211-1771789307.jpg"
+   }
   },
   {
    "player_id": "luis-ot-vio-internacional-635",
@@ -437710,7 +437728,10 @@
     }
    },
    "athlete_id": "ath-000723",
-   "person_key": "name:davi goes|2007|0"
+   "person_key": "name:davi goes|2007|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1096275-1747446234.jpg"
+   }
   },
   {
    "player_id": "eliedson-crici-ma-646",
@@ -440203,7 +440224,10 @@
    },
    "pass_distance_m": 17.58,
    "athlete_id": "ath-001532",
-   "person_key": "name:gustavo campanharo|1994|0"
+   "person_key": "name:gustavo campanharo|1994|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/220094.webp"
+   }
   },
   {
    "player_id": "daniel-peixoto-juventude-671",
@@ -442448,7 +442472,10 @@
     "image_url": null
    },
    "athlete_id": "ath-002094",
-   "person_key": "name:jose breno|2005|0"
+   "person_key": "name:jose breno|2005|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1896090.png"
+   }
   },
   {
    "player_id": "riquelme-red-bull-bragantino-699",
@@ -443331,7 +443358,10 @@
     "image_url": null
    },
    "athlete_id": "ath-001191",
-   "person_key": "name:felipe teresa|2008|0"
+   "person_key": "name:felipe teresa|2008|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1634237.webp"
+   }
   },
   {
    "player_id": "ogundana-shola-flamengo-703",
@@ -443738,7 +443768,10 @@
     "image_url": null
    },
    "athlete_id": "ath-003197",
-   "person_key": "name:ogundana shola|2007|0"
+   "person_key": "name:ogundana shola|2007|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1647589.webp"
+   }
   },
   {
    "player_id": "vitinho-atl-tico-mineiro-704",

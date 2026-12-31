@@ -259114,7 +259114,10 @@
    },
    "pass_distance_m": 21.12,
    "athlete_id": "ath-004181",
-   "person_key": "name:w angel|1994|0"
+   "person_key": "name:w angel|1994|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/178400-1605978525.png"
+   }
   },
   {
    "player_id": "danilo-flamengo-356",
@@ -278589,7 +278592,10 @@
    },
    "pass_distance_m": 19.86,
    "athlete_id": "ath-003036",
-   "person_key": "name:micael|2001|0"
+   "person_key": "name:micael|2001|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/867847-1771694541.jpg"
+   }
   },
   {
    "player_id": "robert-renan-vasco-da-gama-8",
@@ -332568,7 +332574,10 @@
     }
    },
    "athlete_id": "ath-001556",
-   "person_key": "name:gustavo mancha|2005|0"
+   "person_key": "name:gustavo mancha|2005|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2034540.webp"
+   }
   },
   {
    "player_id": "jair-cunha-botafogo-321",
@@ -338736,7 +338745,10 @@
    },
    "pass_distance_m": 22.62,
    "athlete_id": "ath-002029",
-   "person_key": "name:joao silva|2000|0"
+   "person_key": "name:joao silva|2000|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1068519.webp"
+   }
   },
   {
    "player_id": "gabriel-xavier-bahia-328",
@@ -403189,7 +403201,10 @@
    },
    "pass_distance_m": 24.87,
    "athlete_id": "ath-000725",
-   "person_key": "name:davi schuindt|2005|0"
+   "person_key": "name:davi schuindt|2005|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1083635-1761066421.jpg"
+   }
   },
   {
    "player_id": "luiz-ot-vio-mirassol-618",
@@ -405267,7 +405282,10 @@
     }
    },
    "athlete_id": "ath-001263",
-   "person_key": "name:frederico|2007|0"
+   "person_key": "name:frederico|2007|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2031382.jpg"
+   }
   },
   {
    "player_id": "iago-silva-flamengo-648",
@@ -405787,7 +405805,10 @@
     }
    },
    "athlete_id": "ath-001695",
-   "person_key": "name:iago silva|2006|0"
+   "person_key": "name:iago silva|2006|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1647585.webp"
+   }
   },
   {
    "player_id": "nat-juventude-652",

@@ -1533,7 +1533,10 @@
     }
    },
    "athlete_id": "ath-000858",
-   "person_key": "name:douglas coutinho|1995|0"
+   "person_key": "name:douglas coutinho|1995|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/269116-1661917669.jpg"
+   }
   },
   {
    "player_id": "serie-b-edu-cruzeiro-104",
@@ -2292,7 +2295,10 @@
     }
    },
    "athlete_id": "ath-002931",
-   "person_key": "name:matheus davo|2000|0"
+   "person_key": "name:matheus davo|2000|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/981695.webp"
+   }
   },
   {
    "player_id": "serie-b-raniel-vasco-da-gama-116",
@@ -2664,7 +2670,10 @@
     }
    },
    "athlete_id": "ath-003524",
-   "person_key": "name:raniel|1997|0"
+   "person_key": "name:raniel|1997|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/349583-1758466067.jpg"
+   }
   },
   {
    "player_id": "serie-b-ciel-tombense-126",
@@ -5351,7 +5360,10 @@
    },
    "pass_distance_m": 15.94,
    "athlete_id": "ath-002697",
-   "person_key": "name:luvannor|1991|0"
+   "person_key": "name:luvannor|1991|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/157188.jpg"
+   }
   },
   {
    "player_id": "serie-b-lucas-barcelos-csa-182",
@@ -9957,7 +9969,10 @@
     }
    },
    "athlete_id": "ath-001602",
-   "person_key": "name:h rodallega|1987|0"
+   "person_key": "name:h rodallega|1987|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/37934-1698777152.JPG"
+   }
   },
   {
    "player_id": "serie-b-j-nior-brandao-oper-rio-pr-263",
@@ -10329,7 +10344,10 @@
     }
    },
    "athlete_id": "ath-002159",
-   "person_key": "name:junior brandao|1996|0"
+   "person_key": "name:junior brandao|1996|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/866872.png"
+   }
   },
   {
    "player_id": "serie-b-lohan-crici-ma-276",
@@ -11089,7 +11107,10 @@
    },
    "pass_distance_m": 12.17,
    "athlete_id": "ath-002284",
-   "person_key": "name:kieza|1987|0"
+   "person_key": "name:kieza|1987|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/76489.jpg"
+   }
   },
   {
    "player_id": "serie-b-yuri-jonathan-guarani-288",
@@ -12234,7 +12255,10 @@
    },
    "pass_distance_m": 15.86,
    "athlete_id": "ath-000624",
-   "person_key": "name:crislan|1993|0"
+   "person_key": "name:crislan|1993|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/271861-1631644865.png"
+   }
   },
   {
    "player_id": "serie-b-lucao-do-break-guarani-295",
@@ -12606,7 +12630,10 @@
     }
    },
    "athlete_id": "ath-002479",
-   "person_key": "name:lucao do break|1993|0"
+   "person_key": "name:lucao do break|1993|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/177000-1754960135.jpg"
+   }
   },
   {
    "player_id": "serie-b-gabriel-concei-o-crb-307",
@@ -16069,7 +16096,10 @@
    },
    "pass_distance_m": 15.4,
    "athlete_id": "ath-000985",
-   "person_key": "name:elton|1986|1"
+   "person_key": "name:elton|1986|1",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/54412.png"
+   }
   },
   {
    "player_id": "serie-b-gustavo-coutinho-sport-recife-356",
@@ -19130,7 +19160,10 @@
     }
    },
    "athlete_id": "ath-000183",
-   "person_key": "name:amarildo|2000|0"
+   "person_key": "name:amarildo|2000|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/662950-1561297029.jpg"
+   }
   },
   {
    "player_id": "serie-b-bruno-mota-tombense-429",
@@ -20280,7 +20313,7 @@
     "matched_name": "Lucas Silva",
     "match_via": "Cruzeiro 2024",
     "id": "213619",
-    "photo": null,
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/218118-1547648251.jpg?lm=4711",
     "market_value": null,
     "market_value_eur": null,
     "contract_until": null,
@@ -20661,7 +20694,10 @@
     }
    },
    "athlete_id": "ath-002079",
-   "person_key": "name:jonathan junior|2000|0"
+   "person_key": "name:jonathan junior|2000|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/994466.jpg"
+   }
   },
   {
    "player_id": "serie-b-brenner-ituano-434",
@@ -21416,7 +21452,10 @@
     }
    },
    "athlete_id": "ath-002883",
-   "person_key": "name:mascote|1997|0"
+   "person_key": "name:mascote|1997|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/939456.webp"
+   }
   },
   {
    "player_id": "serie-b-patrick-carvalho-brusque-451",
@@ -21788,7 +21827,10 @@
     }
    },
    "athlete_id": "ath-003252",
-   "person_key": "name:patrick carvalho|1998|0"
+   "person_key": "name:patrick carvalho|1998|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/867991.jpg"
+   }
   },
   {
    "player_id": "serie-b-rodolfo-cruzeiro-452",
@@ -23698,7 +23740,10 @@
     }
    },
    "athlete_id": "ath-000586",
-   "person_key": "name:chrigor|2002|0"
+   "person_key": "name:chrigor|2002|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/595168-1790981061.jpg"
+   }
   },
   {
    "player_id": "serie-b-leonardo-kalil-oper-rio-pr-483",
@@ -24070,7 +24115,10 @@
     }
    },
    "athlete_id": "ath-002427",
-   "person_key": "name:leonardo kalil|1997|0"
+   "person_key": "name:leonardo kalil|1997|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/775585.webp"
+   }
   },
   {
    "player_id": "serie-b-rubens-vila-nova-494",
@@ -26756,7 +26804,10 @@
    },
    "pass_distance_m": 12.73,
    "athlete_id": "ath-004239",
-   "person_key": "name:welliton|1988|0"
+   "person_key": "name:welliton|1988|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/27570.png"
+   }
   },
   {
    "player_id": "serie-b-ribamar-ponte-preta-549",
@@ -27128,7 +27179,10 @@
     }
    },
    "athlete_id": "ath-003612",
-   "person_key": "name:ribamar|1998|0"
+   "person_key": "name:ribamar|1998|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/423839-1470382137.jpg"
+   }
   },
   {
    "player_id": "serie-b-bruno-silva-gr-mio-novorizontino-550",
@@ -28657,7 +28711,10 @@
     }
    },
    "athlete_id": "ath-001423",
-   "person_key": "name:getterson|1992|0"
+   "person_key": "name:getterson|1992|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/446043-1663117543.jpg"
+   }
   },
   {
    "player_id": "serie-b-derson-chapecoense-580",
@@ -29030,7 +29087,10 @@
    },
    "pass_distance_m": 15.46,
    "athlete_id": "ath-000920",
-   "person_key": "name:ederson|1991|0"
+   "person_key": "name:ederson|1991|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/76470-1554732468.jpg"
+   }
   },
   {
    "player_id": "serie-b-breno-cruzeiro-593",
@@ -30561,7 +30621,10 @@
     }
    },
    "athlete_id": "ath-002085",
-   "person_key": "name:jonathas|1990|0"
+   "person_key": "name:jonathas|1990|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/58345-1447314007.jpg"
+   }
   },
   {
    "player_id": "serie-b-fernando-viana-crici-ma-609",
@@ -31703,7 +31766,10 @@
     }
    },
    "athlete_id": "ath-000993",
-   "person_key": "name:emerson brito|2003|0"
+   "person_key": "name:emerson brito|2003|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1018533.webp"
+   }
   },
   {
    "player_id": "serie-b-tiago-marques-crici-ma-653",
@@ -32462,7 +32528,10 @@
     }
    },
    "athlete_id": "ath-003415",
-   "person_key": "name:r ramires|2003|0"
+   "person_key": "name:r ramires|2003|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1125459.jpg"
+   }
   },
   {
    "player_id": "serie-b-ricardinho-gr-mio-663",
@@ -35540,7 +35609,10 @@
    },
    "pass_distance_m": 13.33,
    "athlete_id": "ath-003694",
-   "person_key": "name:rodrigao|1996|0"
+   "person_key": "name:rodrigao|1996|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/841844.jpg"
+   }
   },
   {
    "player_id": "serie-b-ytalo-bahia-712",
@@ -36299,7 +36371,10 @@
     }
    },
    "athlete_id": "ath-000285",
-   "person_key": "name:b miranda|2000|0"
+   "person_key": "name:b miranda|2000|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/836165.png"
+   }
   },
   {
    "player_id": "serie-b-z-vitor-vasco-da-gama-718",
@@ -38596,7 +38671,10 @@
     }
    },
    "athlete_id": "ath-002785",
-   "person_key": "name:marcelo ryan|2004|0"
+   "person_key": "name:marcelo ryan|2004|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/724702-1772683404.JPG"
+   }
   },
   {
    "player_id": "serie-b-cirilo-londrina-740",
@@ -39727,7 +39805,10 @@
     }
    },
    "athlete_id": "ath-001247",
-   "person_key": "name:flavio souza|2002|0"
+   "person_key": "name:flavio souza|2002|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1147012.png"
+   }
   },
   {
    "player_id": "serie-b-leandrinho-ponte-preta-770",
@@ -40461,7 +40542,10 @@
     }
    },
    "athlete_id": "ath-001324",
-   "person_key": "name:gabriel honorio|1997|0"
+   "person_key": "name:gabriel honorio|1997|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/604929-1663016043.jpg"
+   }
   },
   {
    "player_id": "serie-b-caio-rangel-chapecoense-777",
@@ -41192,7 +41276,10 @@
     }
    },
    "athlete_id": "ath-002730",
-   "person_key": "name:m sarrafiore|1998|0"
+   "person_key": "name:m sarrafiore|1998|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/789677.webp"
+   }
   },
   {
    "player_id": "serie-b-william-fernandes-sampaio-corr-a-783",
@@ -41911,7 +41998,10 @@
     }
    },
    "athlete_id": "ath-002180",
-   "person_key": "name:k quejada|2004|0"
+   "person_key": "name:k quejada|2004|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1177557.jpg"
+   }
   },
   {
    "player_id": "serie-b-bruno-santos-brusque-793",

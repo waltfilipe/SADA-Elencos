@@ -3972,7 +3972,10 @@
     }
    },
    "athlete_id": "ath-001407",
-   "person_key": "name:gedeilson|1993|1"
+   "person_key": "name:gedeilson|1993|1",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/227319-1662668742.jpg"
+   }
   },
   {
    "player_id": "serie-c-f-bio-alves-floresta-ec-36",
@@ -11890,7 +11893,10 @@
    },
    "pass_distance_m": 22.38,
    "athlete_id": "ath-001720",
-   "person_key": "name:igor carvalho|1994|0"
+   "person_key": "name:igor carvalho|1994|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/684627-1663033644.jpg"
+   }
   },
   {
    "player_id": "serie-c-luan-sales-aparecidense-120",
@@ -12319,7 +12325,10 @@
     }
    },
    "athlete_id": "ath-002466",
-   "person_key": "name:luan sales|2002|0"
+   "person_key": "name:luan sales|2002|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/980842.png"
+   }
   },
   {
    "player_id": "serie-c-weriton-manaus-125",
@@ -13636,7 +13645,10 @@
     }
    },
    "athlete_id": "ath-002133",
-   "person_key": "name:julio ferrari|1989|0"
+   "person_key": "name:julio ferrari|1989|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1019735.webp"
+   }
   },
   {
    "player_id": "serie-c-gabriel-ara-jo-brasil-de-pelotas-157",
@@ -14065,7 +14077,10 @@
     }
    },
    "athlete_id": "ath-001296",
-   "person_key": "name:gabriel araujo|1993|0"
+   "person_key": "name:gabriel araujo|1993|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/s_183943_609_2010_1.jpg"
+   }
   },
   {
    "player_id": "serie-c-vidal-botafogo-sp-175",
@@ -17582,7 +17597,10 @@
     }
    },
    "athlete_id": "ath-004352",
-   "person_key": "name:yago rocha|1995|0"
+   "person_key": "name:yago rocha|1995|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/663088-1674928868.jpg?lm=4711"
+   }
   },
   {
    "player_id": "serie-c-ivan-martins-mirassol-223",
@@ -18011,7 +18029,10 @@
     }
    },
    "athlete_id": "ath-001777",
-   "person_key": "name:ivan martins|1993|0"
+   "person_key": "name:ivan martins|1993|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/186205-1669167271.jpg"
+   }
   },
   {
    "player_id": "serie-c-mario-henrique-figueirense-224",
@@ -27640,7 +27661,10 @@
     }
    },
    "athlete_id": "ath-000415",
-   "person_key": "name:bruno re|1991|0"
+   "person_key": "name:bruno re|1991|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/869609.jpg"
+   }
   },
   {
    "player_id": "serie-c-edvan-botafogo-pb-352",
@@ -34654,7 +34678,10 @@
     }
    },
    "athlete_id": "ath-002961",
-   "person_key": "name:matheus mascarenhas|1999|0"
+   "person_key": "name:matheus mascarenhas|1999|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/884807.webp"
+   }
   },
   {
    "player_id": "serie-c-kevem-remo-464",
@@ -37287,7 +37314,10 @@
     }
    },
    "athlete_id": "ath-000732",
-   "person_key": "name:david luis|1997|0"
+   "person_key": "name:david luis|1997|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/525254-1674700070.jpg"
+   }
   },
   {
    "player_id": "serie-c-franklin-atl-tico-cearense-507",
@@ -38160,7 +38190,10 @@
     }
    },
    "athlete_id": "ath-000666",
-   "person_key": "name:dani bolt|2000|0"
+   "person_key": "name:dani bolt|2000|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/735790-1737740435.jpg?lm=4711"
+   }
   },
   {
    "player_id": "serie-c-dudu-confian-a-513",
@@ -44682,7 +44715,10 @@
     }
    },
    "athlete_id": "ath-002641",
-   "person_key": "name:luis morales|2000|0"
+   "person_key": "name:luis morales|2000|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/364921-1631647221.png"
+   }
   },
   {
    "player_id": "serie-c-caio-callyman-aparecidense-620",
@@ -45112,7 +45148,10 @@
    },
    "pass_distance_m": 19.21,
    "athlete_id": "ath-000470",
-   "person_key": "name:caio callyman|1999|0"
+   "person_key": "name:caio callyman|1999|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1200567.webp"
+   }
   },
   {
    "player_id": "serie-c-fernando-cear-campinense-625",

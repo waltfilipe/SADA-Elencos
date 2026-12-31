@@ -1534,7 +1534,10 @@
     }
    },
    "athlete_id": "ath-004401",
-   "person_key": "name:ze mateus|1996|0"
+   "person_key": "name:ze mateus|1996|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/684378-1682248583.jpg"
+   }
   },
   {
    "player_id": "serie-c-ciel-ferrovi-rio-52",
@@ -3445,7 +3448,10 @@
     }
    },
    "athlete_id": "ath-002108",
-   "person_key": "name:jo|2000|0"
+   "person_key": "name:jo|2000|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1545717.png"
+   }
   },
   {
    "player_id": "serie-c-tiago-marques-csa-89",
@@ -4981,7 +4987,10 @@
    },
    "pass_distance_m": 15.59,
    "athlete_id": "ath-003391",
-   "person_key": "name:pipico|1986|0"
+   "person_key": "name:pipico|1986|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/242225.jpg"
+   }
   },
   {
    "player_id": "serie-c-jo-o-felipe-sampaio-corr-a-119",
@@ -8446,7 +8455,10 @@
    },
    "pass_distance_m": 16.92,
    "athlete_id": "ath-002085",
-   "person_key": "name:jonathas|1990|0"
+   "person_key": "name:jonathas|1990|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/58345-1447314007.jpg"
+   }
   },
   {
    "player_id": "serie-c-denilson-athletic-club-181",
@@ -11899,7 +11911,10 @@
     }
    },
    "athlete_id": "ath-003612",
-   "person_key": "name:ribamar|1998|0"
+   "person_key": "name:ribamar|1998|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/423839-1470382137.jpg"
+   }
   },
   {
    "player_id": "serie-c-brayann-csa-247",
@@ -14204,7 +14219,10 @@
     }
    },
    "athlete_id": "ath-000372",
-   "person_key": "name:bruno baio|1997|0"
+   "person_key": "name:bruno baio|1997|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/815891.webp"
+   }
   },
   {
    "player_id": "serie-c-welder-caxias-307",
@@ -16125,7 +16143,10 @@
     }
    },
    "athlete_id": "ath-001338",
-   "person_key": "name:gabriel morbeck|1998|0"
+   "person_key": "name:gabriel morbeck|1998|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/925802.jpg"
+   }
   },
   {
    "player_id": "serie-c-talo-confian-a-340",
@@ -19972,7 +19993,10 @@
    },
    "pass_distance_m": 12.15,
    "athlete_id": "ath-001773",
-   "person_key": "name:iury tanque|1996|0"
+   "person_key": "name:iury tanque|1996|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1109183.jpg"
+   }
   },
   {
    "player_id": "serie-c-claudinho-confian-a-404",
@@ -21887,7 +21911,10 @@
     }
    },
    "athlete_id": "ath-000346",
-   "person_key": "name:breno almeida|1999|0"
+   "person_key": "name:breno almeida|1999|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/862925-1786984479.png"
+   }
   },
   {
    "player_id": "serie-c-juninho-aparecidense-433",
@@ -23423,7 +23450,10 @@
    },
    "pass_distance_m": 22.18,
    "athlete_id": "ath-000734",
-   "person_key": "name:david lustosa|1994|0"
+   "person_key": "name:david lustosa|1994|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/726085-1675701891.jpg"
+   }
   },
   {
    "player_id": "serie-c-marquinhos-ec-s-o-jos-485",

@@ -80104,7 +80104,10 @@
    },
    "pass_distance_m": 13.86,
    "athlete_id": "ath-000826",
-   "person_key": "name:diogo de oliveira|1998|0"
+   "person_key": "name:diogo de oliveira|1998|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1018176.png"
+   }
   },
   {
    "player_id": "serie-b-dellatorre-coritiba-251",
@@ -99217,7 +99220,10 @@
     }
    },
    "athlete_id": "ath-003866",
-   "person_key": "name:sandro lima|1991|0"
+   "person_key": "name:sandro lima|1991|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/344023.webp"
+   }
   },
   {
    "player_id": "serie-b-daniel-amorim-oper-rio-pr-298",
@@ -108008,7 +108014,10 @@
    },
    "pass_distance_m": 14.57,
    "athlete_id": "ath-000055",
-   "person_key": "name:ademilson|1995|0"
+   "person_key": "name:ademilson|1995|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/156023.jpg"
+   }
   },
   {
    "player_id": "serie-b-j-ben-tez-paysandu-336",
@@ -110241,7 +110250,10 @@
    },
    "pass_distance_m": 17.22,
    "athlete_id": "ath-001785",
-   "person_key": "name:j benitez|1993|0"
+   "person_key": "name:j benitez|1993|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/126570.webp"
+   }
   },
   {
    "player_id": "serie-b-r-carrillo-botafogo-sp-338",
@@ -112646,7 +112658,10 @@
    },
    "pass_distance_m": 16.45,
    "athlete_id": "ath-003400",
-   "person_key": "name:r carrillo|1997|0"
+   "person_key": "name:r carrillo|1997|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/873891.png"
+   }
   },
   {
    "player_id": "serie-b-arthur-sousa-am-rica-mineiro-340",
@@ -124375,7 +124390,10 @@
     }
    },
    "athlete_id": "ath-002932",
-   "person_key": "name:matheus davo|2000|1"
+   "person_key": "name:matheus davo|2000|1",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/981695.webp"
+   }
   },
   {
    "player_id": "serie-b-adailton-remo-377",
@@ -147389,7 +147407,10 @@
    },
    "pass_distance_m": 13.49,
    "athlete_id": "ath-000402",
-   "person_key": "name:bruno mendes|1995|0"
+   "person_key": "name:bruno mendes|1995|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/216131-1772242107.jpeg"
+   }
   },
   {
    "player_id": "serie-b-fellipe-mateus-crici-ma-68",
@@ -152158,7 +152179,7 @@
     "matched_name": "Lucas Silva",
     "match_via": "Cruzeiro 2024",
     "id": "213619",
-    "photo": null,
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/218118-1547648251.jpg?lm=4711",
     "market_value": null,
     "market_value_eur": null,
     "contract_until": null,
@@ -156166,7 +156187,10 @@
    },
    "pass_distance_m": 17.44,
    "athlete_id": "ath-002405",
-   "person_key": "name:leo natel|1998|0"
+   "person_key": "name:leo natel|1998|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/351750-1779092897.png"
+   }
   },
   {
    "player_id": "serie-b-gabriel-novaes-amazonas-550",
@@ -157387,7 +157411,10 @@
    },
    "pass_distance_m": 17.55,
    "athlete_id": "ath-001343",
-   "person_key": "name:gabriel novaes|2000|0"
+   "person_key": "name:gabriel novaes|2000|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/649055-1623762132.jpg"
+   }
   },
   {
    "player_id": "serie-b-f-barcel-crb-551",
@@ -176719,7 +176746,10 @@
    },
    "pass_distance_m": 7.45,
    "athlete_id": "ath-001103",
-   "person_key": "name:f pasadore|2001|0"
+   "person_key": "name:f pasadore|2001|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1526705.jpg"
+   }
   },
   {
    "player_id": "serie-b-v-gner-love-ava-710",
@@ -178277,7 +178307,10 @@
     }
    },
    "athlete_id": "ath-003713",
-   "person_key": "name:rodrigo jesse|2006|0"
+   "person_key": "name:rodrigo jesse|2006|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1589972.webp"
+   }
   },
   {
    "player_id": "serie-b-rigley-ava-734",
@@ -178747,7 +178780,10 @@
     }
    },
    "athlete_id": "ath-003642",
-   "person_key": "name:rigley|2006|0"
+   "person_key": "name:rigley|2006|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1093187-1744742161.jpg"
+   }
   },
   {
    "player_id": "serie-b-jo-o-henrique-volta-redonda-754",
@@ -179634,7 +179670,10 @@
    },
    "pass_distance_m": 9.58,
    "athlete_id": "ath-003321",
-   "person_key": "name:pedro balotelli|2006|0"
+   "person_key": "name:pedro balotelli|2006|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1631995.jpg"
+   }
   },
   {
    "player_id": "serie-b-dioran-crb-771",
@@ -180930,7 +180969,10 @@
    },
    "pass_distance_m": 0.0,
    "athlete_id": "ath-004358",
-   "person_key": "name:yamil asad|1994|0"
+   "person_key": "name:yamil asad|1994|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/323557.jpg"
+   }
   },
   {
    "player_id": "serie-b-cau-crici-ma-457",

@@ -42821,7 +42821,9 @@
      "ofensivo": 7.0
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/524591-1683567517.jpg?lm=4711"
+   },
    "discipline": {
     "fouls_per90": 1.71,
     "fouls_total": 51,
@@ -195822,7 +195824,9 @@
      "ofensivo": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2027140.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -258331,7 +258335,9 @@
      "ofensivo": 6.2
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/339760-1637856838.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -293667,7 +293673,9 @@
      "ofensivo": 5.8
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/992534-1725068315.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -331617,7 +331625,9 @@
      "ofensivo": 6.8
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2437584.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -359886,7 +359896,9 @@
      "ofensivo": 6.6
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1631686.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -366733,7 +366745,9 @@
      "ofensivo": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2436639.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -367787,7 +367801,9 @@
      "ofensivo": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1631401.webp"
+   },
    "pass_distance_m": 31.53,
    "athlete_id": "ath-004426",
    "person_key": "name:joao botao|2006|0"
@@ -368701,7 +368717,9 @@
      "ofensivo": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2537131.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -369751,7 +369769,9 @@
      "ofensivo": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2025544.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,

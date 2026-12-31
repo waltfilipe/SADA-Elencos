@@ -220316,7 +220316,9 @@
      "boxtobox": 5.8
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/438923-1759500972.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -243594,7 +243596,9 @@
      "boxtobox": 5.9
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2120751.png"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -349130,7 +349134,9 @@
      "boxtobox": 5.9
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1185811.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -379027,7 +379033,9 @@
      "boxtobox": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/958169.png"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -383722,7 +383730,9 @@
      "boxtobox": 6.7
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/323557.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -392133,7 +392143,9 @@
      "boxtobox": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/144789-1740864285.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -395927,7 +395939,9 @@
      "boxtobox": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/924533-1759495777.png"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -397739,7 +397753,9 @@
      "boxtobox": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1873287.png"
+   },
    "pass_distance_m": 15.76,
    "athlete_id": "ath-000747",
    "person_key": "name:dedezinho|2006|0"
@@ -399588,7 +399604,9 @@
      "boxtobox": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1147010.png"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,

@@ -144922,7 +144922,9 @@
      "ruptura": 5.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1888138.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -245136,7 +245138,9 @@
      "ruptura": 7.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/870756.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -319196,7 +319200,9 @@
      "ruptura": 6.8
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1177548.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -323141,7 +323147,9 @@
      "ruptura": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/833236.webp"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série B",
@@ -332902,7 +332910,9 @@
      "ruptura": 6.2
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1911373.png"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série B",
@@ -335974,7 +335984,9 @@
      "ruptura": 6.6
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/882076.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -339485,7 +339497,9 @@
      "ruptura": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/352042-1743526374.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -352789,7 +352803,9 @@
      "ruptura": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1493337.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -361069,7 +361085,9 @@
      "ruptura": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1640626.png"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -361696,7 +361714,9 @@
      "ruptura": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1084626-1772736467.png"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -371522,7 +371542,9 @@
      "ruptura": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2454219.png"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -371944,7 +371966,9 @@
      "ruptura": 6.3
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2025875.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -372830,7 +372854,9 @@
      "ruptura": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1919858.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -373248,7 +373274,9 @@
      "ruptura": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1589309.png"
+   },
    "pass_distance_m": 14.59,
    "athlete_id": "ath-001428",
    "person_key": "name:gh|2007|0"
@@ -373616,7 +373644,9 @@
      "ruptura": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1176159.jpg"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série B",
@@ -375602,7 +375632,9 @@
      "ruptura": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2028682.webp"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,

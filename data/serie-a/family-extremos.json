@@ -234998,7 +234998,9 @@
      "ruptura": 6.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/740085-1655301848.jpg?lm=4711"
+   },
    "heatmap": {
     "tournament_id": 325,
     "season_id": 87678,
@@ -296796,7 +296798,9 @@
      "ruptura": 6.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/249437.webp"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série A",
@@ -298128,7 +298132,9 @@
      "ruptura": 6.8
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2436878.webp"
+   },
    "discipline": {
     "fouls_per90": 1.21,
     "fouls_total": 5,
@@ -313889,7 +313895,9 @@
      "ruptura": 6.2
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1184312.jpg"
+   },
    "discipline": {
     "fouls_per90": 0.83,
     "fouls_total": 2,
@@ -319596,7 +319604,9 @@
      "ruptura": 6.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2173803.webp"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série A",
@@ -324419,7 +324429,9 @@
      "ruptura": 6.2
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/662453-1710266630.jpg"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série A",
@@ -339530,7 +339542,9 @@
      "ruptura": 6.4
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1020197.webp"
+   },
    "physical_run": {
     "source": "sofascore_run",
     "competition": "Brasileirão Série A",
@@ -339936,7 +339950,9 @@
      "ruptura": 6.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1883287.webp"
+   },
    "heatmap": {
     "tournament_id": 325,
     "season_id": 87678,
@@ -340794,7 +340810,9 @@
      "ruptura": 6.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2433392.webp"
+   },
    "heatmap": {
     "tournament_id": 325,
     "season_id": 87678,

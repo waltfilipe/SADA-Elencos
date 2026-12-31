@@ -93750,7 +93750,10 @@
     }
    },
    "athlete_id": "ath-001860",
-   "person_key": "name:j victor|2000|0"
+   "person_key": "name:j victor|2000|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/743769-1691464519.jpg"
+   }
   },
   {
    "player_id": "serie-b-chrystian-barletta-sport-recife-44",
@@ -259803,6 +259806,9 @@
     ],
     "point_count": 317,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/805288.webp"
    }
   },
   {
@@ -280973,6 +280979,9 @@
     ],
     "point_count": 280,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1645113.jpg"
    }
   },
   {
@@ -284036,6 +284045,9 @@
     ],
     "point_count": 296,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/879867.jpg"
    }
   },
   {
@@ -285477,7 +285489,10 @@
     }
    },
    "athlete_id": "ath-000677",
-   "person_key": "name:daniel junior|2003|1"
+   "person_key": "name:daniel junior|2003|1",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1172052.png"
+   }
   },
   {
    "player_id": "serie-b-apodi-vila-nova-483",

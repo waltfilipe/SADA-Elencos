@@ -229963,6 +229963,9 @@
     ],
     "point_count": 905,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/671048-1759502055.jpg?lm=4711"
    }
   },
   {
@@ -255227,6 +255230,9 @@
     ],
     "point_count": 742,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/648812-1638365169.jpg"
    }
   },
   {
@@ -262730,6 +262736,9 @@
     ],
     "point_count": 859,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/376640-1625466879.jpg"
    }
   },
   {
@@ -315027,6 +315036,9 @@
     ],
     "point_count": 438,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/766381-1631630025.jpg"
    }
   },
   {
@@ -317011,6 +317023,9 @@
     ],
     "point_count": 395,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/334027.png"
    }
   },
   {
@@ -317814,7 +317829,10 @@
     }
    },
    "athlete_id": "ath-001242",
-   "person_key": "name:filipe soutto|1992|0"
+   "person_key": "name:filipe soutto|1992|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/161891-1663321078.jpg"
+   }
   },
   {
    "player_id": "serie-b-par-amazonas-391",
@@ -331585,6 +331603,9 @@
     ],
     "point_count": 274,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/993566-1663773885.jpg"
    }
   },
   {
@@ -345564,6 +345585,9 @@
     ],
     "point_count": 297,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/924228.png"
    }
   },
   {

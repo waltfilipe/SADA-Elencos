@@ -37586,6 +37586,9 @@
     ],
     "point_count": 1304,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/561214-1770332729.jpg"
    }
   },
   {
@@ -50962,6 +50965,9 @@
     ],
     "point_count": 864,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/649055-1623762132.jpg"
    }
   },
   {
@@ -129772,6 +129778,9 @@
     ],
     "point_count": 335,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/981695.webp"
    }
   },
   {
@@ -131047,6 +131056,9 @@
     ],
     "point_count": 223,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/139449-1454414211.jpg"
    }
   },
   {
@@ -144537,7 +144549,10 @@
     }
    },
    "athlete_id": "ath-002614",
-   "person_key": "name:luccas paraizo|2003|0"
+   "person_key": "name:luccas paraizo|2003|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1075186-1737741529.jpg"
+   }
   },
   {
    "player_id": "serie-b-renato-ponte-preta-411",
@@ -150681,6 +150696,9 @@
     ],
     "point_count": 172,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/270414-1614695052.jpg"
    }
   },
   {
@@ -151975,6 +151993,9 @@
     ],
     "point_count": 228,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/34156-1662313892.jpg"
    }
   },
   {

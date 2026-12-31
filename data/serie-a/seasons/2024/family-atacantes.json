@@ -106107,7 +106107,10 @@
     }
    },
    "athlete_id": "ath-000910",
-   "person_key": "name:e rodriguez|2003|0"
+   "person_key": "name:e rodriguez|2003|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1177548.webp"
+   }
   },
   {
    "player_id": "derek-atl-tico-go-327",
@@ -125585,7 +125588,10 @@
     }
    },
    "athlete_id": "ath-000912",
-   "person_key": "name:e vargas|1990|0"
+   "person_key": "name:e vargas|1990|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/89718-1792087756.jpg"
+   }
   },
   {
    "player_id": "j-hurtado-atl-tico-go-363",
@@ -141193,7 +141199,10 @@
     }
    },
    "athlete_id": "ath-003400",
-   "person_key": "name:r carrillo|1997|0"
+   "person_key": "name:r carrillo|1997|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/873891.png"
+   }
   },
   {
    "player_id": "g-plata-flamengo-412",
@@ -145129,7 +145138,10 @@
     }
    },
    "athlete_id": "ath-002294",
-   "person_key": "name:l alario|1994|0"
+   "person_key": "name:l alario|1994|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/193782-1739829234.jpg"
+   }
   },
   {
    "player_id": "pedro-raul-corinthians-411",
@@ -151835,7 +151847,10 @@
     }
    },
    "athlete_id": "ath-003470",
-   "person_key": "name:rafael ratao|1997|0"
+   "person_key": "name:rafael ratao|1997|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/352838.webp"
+   }
   },
   {
    "player_id": "k-andrade-fortaleza-460",
@@ -159708,7 +159723,10 @@
     }
    },
    "athlete_id": "ath-001006",
-   "person_key": "name:emersonn|2006|0"
+   "person_key": "name:emersonn|2006|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1128844.webp"
+   }
   },
   {
    "player_id": "lucca-internacional-501",
@@ -161022,7 +161040,7 @@
     "matched_name": "Nathan Pelae",
     "match_via": "Buriram United 2026",
     "id": "294798",
-    "photo": null,
+    "photo": "https://sada-test-v2.vercel.app/photos/358538.webp",
     "market_value": null,
     "market_value_eur": null,
     "contract_until": null,
@@ -165023,7 +165041,10 @@
     }
    },
    "athlete_id": "ath-003188",
-   "person_key": "name:o estupinan|1998|0"
+   "person_key": "name:o estupinan|1998|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/822089.png"
+   }
   },
   {
    "player_id": "alex-teixeira-vasco-da-gama-542",
@@ -169953,7 +169974,10 @@
     }
    },
    "athlete_id": "ath-001677",
-   "person_key": "name:i cavaleiro|1995|0"
+   "person_key": "name:i cavaleiro|1995|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/110950.png"
+   }
   },
   {
    "player_id": "v-gner-love-atl-tico-go-562",
@@ -172783,7 +172807,10 @@
    },
    "pass_distance_m": 17.36,
    "athlete_id": "ath-003002",
-   "person_key": "name:matias arezo|2004|0"
+   "person_key": "name:matias arezo|2004|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/611426-1758911319.jpg"
+   }
   },
   {
    "player_id": "iury-vit-ria-585",
@@ -177161,7 +177188,10 @@
     }
    },
    "athlete_id": "ath-002317",
-   "person_key": "name:l gimenez|2002|0"
+   "person_key": "name:l gimenez|2002|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1182435.png"
+   }
   },
   {
    "player_id": "gb-vasco-da-gama-612",
@@ -178043,7 +178073,10 @@
     }
    },
    "athlete_id": "ath-000256",
-   "person_key": "name:arthur viana|2005|0"
+   "person_key": "name:arthur viana|2005|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1633843.webp"
+   }
   },
   {
    "player_id": "jo-o-pedro-cruzeiro-625",

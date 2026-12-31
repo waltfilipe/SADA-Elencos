@@ -12189,7 +12189,9 @@
           "ofensivo": 6.3
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2440708.webp"
+      },
       "discipline": {
         "fouls_per90": 1.11,
         "fouls_total": 1,
@@ -13298,7 +13300,8 @@
         "contract_remaining": null,
         "club": null,
         "profile_url": null,
-        "sofascore_player_id": "2405486"
+        "sofascore_player_id": "2405486",
+        "photo": "https://img.a.transfermarkt.technology/portrait/big/1413775-1780507133.jpeg"
       },
       "discipline": {
         "fouls_per90": 1.7,
@@ -19811,7 +19814,9 @@
           "boxtobox": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/1176037.webp"
+      },
       "discipline": {
         "fouls_per90": 0.79,
         "fouls_total": 1,
@@ -23394,7 +23399,9 @@
           "ruptura": 7.4
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/870756.webp"
+      },
       "discipline": {
         "fouls_per90": 1.72,
         "fouls_total": 19,
@@ -27881,7 +27888,7 @@
         "matched_name": "Matheus Davó",
         "match_via": "Remo 2024",
         "id": "520623",
-        "photo": null,
+        "photo": "https://sada-test-v2.vercel.app/photos/884753.jpg",
         "market_value": null,
         "market_value_eur": null,
         "contract_until": null,
@@ -29630,7 +29637,9 @@
           "ruptura": 6.6
         }
       },
-      "transfermarkt": null,
+      "transfermarkt": {
+        "photo": "https://sada-test-v2.vercel.app/photos/2579838.png"
+      },
       "discipline": {
         "fouls_per90": 1.86,
         "fouls_total": 2,

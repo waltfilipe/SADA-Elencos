@@ -343248,7 +343248,10 @@
    },
    "pass_distance_m": 18.92,
    "athlete_id": "ath-000004",
-   "person_key": "name:a benitez|1995|0"
+   "person_key": "name:a benitez|1995|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/344676-1678624261.jpg"
+   }
   },
   {
    "player_id": "jo-o-lucas-gr-mio-463",
@@ -349179,7 +349182,10 @@
     }
    },
    "athlete_id": "ath-001743",
-   "person_key": "name:igor serrote|2006|0"
+   "person_key": "name:igor serrote|2006|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1156563-1739799273.jpg"
+   }
   },
   {
    "player_id": "jo-o-pedro-gr-mio-414",
@@ -381686,7 +381692,10 @@
    },
    "pass_distance_m": 18.05,
    "athlete_id": "ath-004050",
-   "person_key": "name:v hugo viana da silva|2009|0"
+   "person_key": "name:v hugo viana da silva|2009|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/2268139.webp"
+   }
   },
   {
    "player_id": "leandrinho-vasco-da-gama-680",
@@ -383869,7 +383878,10 @@
    },
    "pass_distance_m": 14.44,
    "athlete_id": "ath-003460",
-   "person_key": "name:rafael lima|2007|0"
+   "person_key": "name:rafael lima|2007|0",
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1844212.png"
+   }
   },
   {
    "player_id": "nicolas-s-o-paulo-694",
@@ -384334,7 +384346,7 @@
     "matched_name": "Nicolas Borges",
     "match_via": "São Paulo U20 2026",
     "id": "1387007",
-    "photo": null,
+    "photo": "https://img.a.transfermarkt.technology/portrait/header/1283868-1769189867.png?lm=4711",
     "market_value": null,
     "market_value_eur": null,
     "contract_until": null,
@@ -385270,7 +385282,10 @@
     "ranks": {}
    },
    "athlete_id": "ath-004212",
-   "person_key": "name:wanderson jr|2008|0"
+   "person_key": "name:wanderson jr|2008|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/1355839-1795965150.png"
+   }
   },
   {
    "player_id": "kauan-toledo-botafogo-715",

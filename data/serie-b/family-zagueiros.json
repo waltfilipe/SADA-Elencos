@@ -291,7 +291,9 @@
      "combativo": 6.7
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/978269-1660703988.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -211602,7 +211604,9 @@
      "combativo": 5.6
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/914471.png"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,
@@ -359774,7 +359778,9 @@
      "combativo": 6.5
     }
    },
-   "transfermarkt": null,
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1199411.jpg"
+   },
    "heatmap": {
     "tournament_id": 390,
     "season_id": 89840,

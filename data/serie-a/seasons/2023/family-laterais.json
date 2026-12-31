@@ -282715,6 +282715,9 @@
     ],
     "point_count": 715,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1009920.png"
    }
   },
   {
@@ -362442,7 +362445,10 @@
     }
    },
    "athlete_id": "ath-002110",
-   "person_key": "name:jp galvao|2002|0"
+   "person_key": "name:jp galvao|2002|0",
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/982164-1780511405.jpeg"
+   }
   },
   {
    "player_id": "marcos-vinicius-coritiba-577",
@@ -364327,6 +364333,9 @@
     ],
     "point_count": 113,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/243175.png"
    }
   },
   {
@@ -366444,6 +366453,9 @@
     ],
     "point_count": 175,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://img.a.transfermarkt.technology/portrait/big/112062-1669641188.png"
    }
   },
   {
@@ -372257,6 +372269,9 @@
     ],
     "point_count": 17,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1482362.jpg"
    }
   },
   {
@@ -373155,6 +373170,9 @@
     ],
     "point_count": 10,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1174943.jpg"
    }
   },
   {
@@ -376362,6 +376380,9 @@
     ],
     "point_count": 216,
     "image_url": null
+   },
+   "transfermarkt": {
+    "photo": "https://sada-test-v2.vercel.app/photos/1097858.png"
    }
   },
   {
