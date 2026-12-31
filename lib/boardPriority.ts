@@ -6,10 +6,10 @@ import type { BoardData, BoardPlayer, BoardRole, BoardScope } from "./bigBoard";
  */
 export type BoardGoal = "agora" | "equilibrio" | "revenda";
 
-export const GOALS: Record<BoardGoal, { label: string; note: string; rarity: number; years: number; resale: number; cost: number }> = {
-  agora: { label: "Ganhar agora", note: "conta o próximo ano, com o custo pesando pouco", rarity: 0.5, years: 1, resale: 0, cost: 0.02 },
-  equilibrio: { label: "Equilíbrio", note: "olha os próximos 3 anos e parte da mudança no valor de revenda", rarity: 0.5, years: 3, resale: 0.04, cost: 0.04 },
-  revenda: { label: "Revenda", note: "olha os próximos 4 anos e pesa bem mais a mudança no valor de revenda", rarity: 0.35, years: 4, resale: 0.1, cost: 0.05 },
+export const GOALS: Record<BoardGoal, { label: string; note: string; rarity: number; years: number; resale: number; resaleCap: number; cost: number }> = {
+  agora: { label: "Ganhar agora", note: "conta o próximo ano, com o custo pesando pouco", rarity: 0.5, years: 1, resale: 0, resaleCap: 0, cost: 0.02 },
+  equilibrio: { label: "Equilíbrio", note: "olha os próximos 3 anos e parte da mudança no valor de revenda", rarity: 0.5, years: 3, resale: 0.04, resaleCap: 1.5, cost: 0.04 },
+  revenda: { label: "Revenda", note: "olha os próximos 4 anos e dá muito peso à mudança no valor: veterano cai, jovem sobe", rarity: 0.35, years: 4, resale: 0.3, resaleCap: Infinity, cost: 0.05 },
 };
 
 export const PROFILE_LABEL: Record<string, string> = {
@@ -119,7 +119,7 @@ export function priorityOf(data: BoardData, supply: Supply, goal: BoardGoal, car
     }
     const now = lnExpected(data.value_model, player.s, years, player.ro);
     const later = lnExpected(data.value_model, player.s + inThree, years + 3, player.ro);
-    age = sum / mode.years + mode.resale * clamp(later - now, 1.5);
+    age = sum / mode.years + mode.resale * clamp(later - now, mode.resaleCap);
     expected = Math.exp(now);
     if (player.v && !player.ve) {
       const floor = PRICE_FLOOR[supply.scope];

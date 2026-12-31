@@ -63,7 +63,8 @@ A ordem do board é a **prioridade** = nível + raridade + idade + custo + hiera
   os cortes (20º/10º, 45º/25º) muda no máximo 3 dos 50 primeiros.
 - **Idade**: mudança média de rendimento por idade nos próximos 1, 3 ou 4 anos (Ganhar agora, Equilíbrio,
   Revenda), de 7.947 pares de temporadas 2022–26 (uma curva só: por posição ela oscila demais), mais parte
-  da mudança esperada no valor de revenda.
+  da mudança esperada no valor de revenda (ln do valor daqui a 3 anos): × 0,04 em Equilíbrio, com limite de
+  1,5, e × 0,3 em Revenda, sem limite, para veterano não ficar no topo só pelo nível.
 - **Custo**: ln(valor) contra o esperado para nível, idade e posição (`value_model`; sem a liga, para um
   atleta bom de liga barata sair como oportunidade). Preço abaixo de € 2 mi / 500 mil / 200 mil (clube da
   Série A / B / C) conta como esse piso. Sem valor de mercado, ou com valor estimado, não há custo.
