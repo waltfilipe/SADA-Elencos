@@ -66,18 +66,12 @@ function contractMonths(iso?: string): number | null {
 }
 
 /**
- * Destaques leves no atleta: contrato curto, valor acima do que o rendimento sustenta e
- * pouca minutagem para o valor. Relativos à liga dele, nunca mudam a ordem do board.
+ * Destaques leves no atleta: contrato curto e pouca minutagem para o valor. Nunca mudam a
+ * ordem do board.
  */
-type FlagKey = "contrato" | "caro" | "minutos";
-const OVERPRICED = 2; // valor de mercado ≥ 2× o esperado para nível, idade e posição
+type FlagKey = "contrato" | "minutos";
 const FLAG_META: Record<FlagKey, { label: string; icon: string; tip: string }> = {
   contrato: { label: "Contrato ≤ 1 ano", icon: "fa-hourglass-half", tip: "Contrato termina em até 12 meses" },
-  caro: {
-    label: "Valor acima do rendimento",
-    icon: "fa-arrow-trend-down",
-    tip: `Valor de mercado ${OVERPRICED}× ou mais o esperado para o nível, a idade e a posição`,
-  },
   minutos: {
     label: "Pouco minuto para o valor",
     icon: "fa-stopwatch",
@@ -113,8 +107,6 @@ function flagsOf(player: RankedPlayer, ref: MinuteRef): FlagKey[] {
   const out: FlagKey[] = [];
   const months = contractMonths(player.ct);
   if (months != null && months >= 0 && months <= 12) out.push("contrato");
-  const expected = player.priority.expected;
-  if (player.v && !player.ve && expected && player.v >= OVERPRICED * expected) out.push("caro");
   const league = ref.get(player.lg);
   if (league && player.v != null && player.v >= league.value && player.m <= league.minutes) out.push("minutos");
   return out;
@@ -130,6 +122,30 @@ function Flags({ flags, compact = false }: { flags: FlagKey[]; compact?: boolean
           {compact ? <span className="sr-only">{FLAG_META[key].label}</span> : FLAG_META[key].label}
         </span>
       ))}
+    </span>
+  );
+}
+
+const PERFORMANCE_GAP = 1.5; // rendimento 1,5× acima ou abaixo do valor já ganha marca
+
+/** Rendimento em euros (`vr`, sem contar a idade) contra o valor do Transfermarkt. */
+function performanceOf(player: RankedPlayer): "over" | "under" | "even" | null {
+  if (!player.v || player.ve) return null;
+  const ratio = player.vr / player.v;
+  return ratio >= PERFORMANCE_GAP ? "over" : ratio <= 1 / PERFORMANCE_GAP ? "under" : "even";
+}
+
+const PERFORMANCE_LABEL = { over: "Overperforming", under: "Underperforming", even: "No valor" };
+
+function Performance({ player }: { player: RankedPlayer }) {
+  const result = performanceOf(player);
+  if (!result || !player.v) return <span title="Sem valor no Transfermarkt para comparar">—</span>;
+  return (
+    <span
+      className={`bb-perf is-${result}`}
+      title={`Rende como um atleta de ${euro(player.vr)} da posição e vale ${euro(player.v)}. Não conta a idade`}
+    >
+      {PERFORMANCE_LABEL[result]}
     </span>
   );
 }
@@ -167,7 +183,7 @@ function Breakdown({ player, data }: { player: RankedPlayer; data: BoardData }) 
     [
       "Custo",
       signed(priority.cost),
-      player.v && !player.ve && priority.expected ? `esperado ${euro(priority.expected)}` : "sem valor de mercado",
+      player.v && !player.ve && priority.expected ? `esperado ${euro(priority.expected)}, contando a idade` : "sem valor de mercado",
     ],
     ["Hierarquia", signed(priority.career), player.hc?.map(([name, games]) => `${name} (${games})`).join(", ") || "sem liga de elite na carreira"],
   ];
@@ -392,6 +408,7 @@ export function BigBoardClient() {
   const [nationality, setNationality] = useState<"" | "br" | "ext">("");
   const [ending, setEnding] = useState(false);
   const [upgrade, setUpgrade] = useState(false);
+  const [overOnly, setOverOnly] = useState(false);
   const [showOwn, setShowOwn] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<string | null>(null);
@@ -453,7 +470,7 @@ export function BigBoardClient() {
     }
   }, [target, view, family, activeLeague, goal, career]);
 
-  useEffect(() => setLimit(PAGE), [target, view, goal, career, family, league, profile, query, maxAge, maxValue, nationality, ending, upgrade, showOwn]);
+  useEffect(() => setLimit(PAGE), [target, view, goal, career, family, league, profile, query, maxAge, maxValue, nationality, ending, upgrade, overOnly, showOwn]);
 
   const profiles = useMemo(
     () => (family
@@ -480,10 +497,11 @@ export function BigBoardClient() {
         if (months == null || months > 12) return false;
       }
       if (upgrade && (player.gain == null || player.gain <= 0)) return false;
+      if (overOnly && performanceOf(player) !== "over") return false;
       if (text && !fold(`${player.n} ${player.c}`).includes(text)) return false;
       return true;
     });
-  }, [board, data, view, family, activeLeague, activeProfile, query, maxAge, maxValue, nationality, ending, upgrade, showOwn]);
+  }, [board, data, view, family, activeLeague, activeProfile, query, maxAge, maxValue, nationality, ending, upgrade, overOnly, showOwn]);
 
   const openTable = (next: { family?: PositionFamily; league?: string; profile?: string }) => {
     if (next.profile) setProfile(next.profile);
@@ -675,6 +693,10 @@ export function BigBoardClient() {
                 <input type="checkbox" checked={upgrade} onChange={(event) => setUpgrade(event.target.checked)} />
                 Acima dos meus titulares
               </label>
+              <label title="O rendimento, sem contar a idade, é o de quem vale 1,5× ou mais o valor dele">
+                <input type="checkbox" checked={overOnly} onChange={(event) => setOverOnly(event.target.checked)} />
+                Só overperforming
+              </label>
               <label>
                 <input type="checkbox" checked={ending} onChange={(event) => setEnding(event.target.checked)} />
                 Contrato em até 12 meses
@@ -714,6 +736,9 @@ export function BigBoardClient() {
                         <th scope="col" title="Quanto ele joga hoje: índice da posição ajustado pela força da liga">Nível</th>
                         <th scope="col" title={`Nível − média dos titulares do ${target.club} na posição`}>vs titulares</th>
                         <th scope="col">Valor</th>
+                        <th scope="col" title="O que ele rende contra o que ele vale, sem contar a idade">
+                          Rendimento × valor
+                        </th>
                         <th scope="col">Contrato</th>
                       </tr>
                     </thead>
@@ -764,6 +789,7 @@ export function BigBoardClient() {
                           <td className="tabular" title={player.ve ? "Estimativa do modelo SADA (sem valor no Transfermarkt)" : undefined}>
                             {player.v == null ? "—" : `${euro(player.v)}${player.ve ? "*" : ""}`}
                           </td>
+                          <td className="tabular"><Performance player={player} /></td>
                           <td className={`tabular${flagsFor(player).includes("contrato") ? " bb-ending" : ""}`}>
                             {contractLabel(player.ct)}
                             {player.ln ? <span className="bb-sub">emprestado</span> : null}
@@ -771,7 +797,7 @@ export function BigBoardClient() {
                         </tr>
                         {open === player.key ? (
                           <tr className="bb-why-row">
-                            <td colSpan={14}>
+                            <td colSpan={15}>
                               <Breakdown player={player} data={data} />
                             </td>
                           </tr>
@@ -837,6 +863,11 @@ export function BigBoardClient() {
                 esperado para nível, idade e posição; para este clube, diferenças abaixo de {euro(PRICE_FLOOR[target.league])} não
                 contam. Hierarquia: bônus de até 0,05 pelo nível das competições da carreira, com os últimos anos pesando mais.
                 Os pesos são escolha da comissão; no teste, a carreira não melhorou a previsão do ano seguinte.
+              </p>
+              <p>
+                Rendimento × valor: o rendimento vira um preço, o de quem ocupa, entre os valores da posição, a mesma colocação
+                que ele ocupa em nível, sem contar idade ou contrato. Overperforming: rende 1,5× ou mais o valor de mercado.
+                Underperforming: vale 1,5× ou mais o que rende. Não muda a ordem.
               </p>
               <p>
                 Nível é quanto ele joga hoje. Cada posição tem sua conta, com medidas por 90 minutos do Wyscout, do SofaScore e

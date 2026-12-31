@@ -39,6 +39,7 @@ import numpy as np
 import pandas as pd
 
 from big_board_index import MEASURES, PROFILE_WEIGHTS, WEIGHTS, build_index, covered_profiles
+from performance_value import add_performance_value
 
 ROOT = Path(__file__).resolve().parents[1]
 YEAR = 2026
@@ -289,6 +290,8 @@ def main() -> None:
             "cv": {k: round(x, 2) for k, x in r["covers"].items()} or None, "h": bonus or None, "hc": elite or None,
         }
         players.append({k: v for k, v in clean.items() if v is not None and v == v})
+
+    add_performance_value(players)
 
     info = {lg: {"strength": round(float(strength[lg]) * 0.3, 2), "people": int(pairs.get(lg, 0)),
                  "low": int(pairs.get(lg, 0)) < LOW_CONFIDENCE_PAIRS and lg != "serie-a",

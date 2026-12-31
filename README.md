@@ -66,6 +66,12 @@ A ordem do board é a **prioridade** = nível + raridade + idade + custo + hiera
   saber a carreira não melhorou a previsão de 2026 (r 0,656 contra 0,657 sem ela).
   `python scripts/fetch_careers.py` busca quem falta → `data/big-board/careers.json`; rode antes do build.
 
+A coluna **Rendimento × valor** marca Overperforming (rende 1,5× ou mais o valor) e Underperforming (vale 1,5× ou
+mais o que rende). Ela compara o valor de mercado com `vr` (`scripts/performance_value.py`), o preço que só o rendimento justificaria,
+sem idade, contrato ou liga: o valor de mercado de quem ocupa a mesma colocação na posição. Di María é o 4º
+ponta em nível → recebe o 4º maior valor entre os pontas. Não muda a ordem do board. Cuidado: é diferente
+do valor esperado do Custo, que conta a idade.
+
 O **nível** não usa a nota SADA (ela mede volume e estilo: não conta gols, xG, assistências nem
 passes-chave). `scripts/big_board_index.py` calcula um índice por posição:
 
