@@ -73,7 +73,7 @@ A ordem do board é a **prioridade** = nível + raridade + idade + custo + hiera
   `python scripts/fetch_careers.py` busca quem falta → `data/big-board/careers.json`; rode antes do build.
 
 A coluna **Rendimento × valor** marca Overperforming (rende 1,5× ou mais o valor) e Underperforming (vale 1,5× ou
-mais o que rende). Ela compara o valor de mercado com `vr` (`scripts/performance_value.py`), o preço que só o rendimento justificaria,
+mais o que rende; até 23 anos a marca é Potential Value: o mercado paga pelo futuro). Ela compara o valor de mercado com `vr` (`scripts/performance_value.py`), o preço que só o rendimento justificaria,
 sem idade, contrato ou liga: o valor de mercado de quem ocupa a mesma colocação na posição. Di María é o 4º
 ponta em nível → recebe o 4º maior valor entre os pontas. Não muda a ordem do board. Cuidado: é diferente
 do valor esperado do Custo, que conta a idade.

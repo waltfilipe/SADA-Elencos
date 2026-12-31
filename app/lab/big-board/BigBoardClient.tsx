@@ -128,23 +128,28 @@ function Flags({ flags, compact = false }: { flags: FlagKey[]; compact?: boolean
 }
 
 const PERFORMANCE_GAP = 1.5; // rendimento 1,5× acima ou abaixo do valor já ganha marca
+const POTENTIAL_AGE = 23; // até aqui, valer mais do que rende é aposta no futuro, não baixo rendimento
 
 /** Rendimento em euros (`vr`, sem contar a idade) contra o valor do Transfermarkt. */
-function performanceOf(player: RankedPlayer): "over" | "under" | "even" | null {
+function performanceOf(player: RankedPlayer, season: number): "over" | "under" | "potential" | "even" | null {
   if (!player.v || player.ve) return null;
   const ratio = player.vr / player.v;
-  return ratio >= PERFORMANCE_GAP ? "over" : ratio <= 1 / PERFORMANCE_GAP ? "under" : "even";
+  if (ratio >= PERFORMANCE_GAP) return "over";
+  if (ratio > 1 / PERFORMANCE_GAP) return "even";
+  return player.b && season - player.b <= POTENTIAL_AGE ? "potential" : "under";
 }
 
-const PERFORMANCE_LABEL = { over: "Overperforming", under: "Underperforming", even: "No valor" };
+const PERFORMANCE_LABEL = { over: "Overperforming", under: "Underperforming", potential: "Potential Value", even: "No valor" };
 
-function Performance({ player }: { player: RankedPlayer }) {
-  const result = performanceOf(player);
+function Performance({ player, season }: { player: RankedPlayer; season: number }) {
+  const result = performanceOf(player, season);
   if (!result || !player.v) return <span title="Sem valor no Transfermarkt para comparar">—</span>;
   return (
     <span
       className={`bb-perf is-${result}`}
-      title={`Rende como um atleta de ${euro(player.vr)} da posição e vale ${euro(player.v)}. Não conta a idade`}
+      title={`Rende como um atleta de ${euro(player.vr)} da posição e vale ${euro(player.v)}. ${
+        result === "potential" ? `Até ${POTENTIAL_AGE} anos, o mercado paga pelo que ele pode virar` : "Não conta a idade"
+      }`}
     >
       {PERFORMANCE_LABEL[result]}
     </span>
@@ -502,7 +507,7 @@ export function BigBoardClient() {
         if (months == null || months > 12) return false;
       }
       if (upgrade && (player.gain == null || player.gain <= 0)) return false;
-      if (overOnly && performanceOf(player) !== "over") return false;
+      if (overOnly && performanceOf(player, year) !== "over") return false;
       if (text && !fold(`${player.n} ${player.c}`).includes(text)) return false;
       return true;
     });
@@ -794,7 +799,7 @@ export function BigBoardClient() {
                           <td className="tabular" title={player.ve ? "Estimativa do modelo SADA (sem valor no Transfermarkt)" : undefined}>
                             {player.v == null ? "—" : `${euro(player.v)}${player.ve ? "*" : ""}`}
                           </td>
-                          <td className="tabular"><Performance player={player} /></td>
+                          <td className="tabular"><Performance player={player} season={year} /></td>
                           <td className={`tabular${flagsFor(player).includes("contrato") ? " bb-ending" : ""}`}>
                             {contractLabel(player.ct)}
                             {player.ln ? <span className="bb-sub">emprestado</span> : null}
@@ -872,7 +877,8 @@ export function BigBoardClient() {
               <p>
                 Rendimento × valor: o rendimento vira um preço, o de quem ocupa, entre os valores da posição, a mesma colocação
                 que ele ocupa em nível, sem contar idade ou contrato. Overperforming: rende 1,5× ou mais o valor de mercado.
-                Underperforming: vale 1,5× ou mais o que rende. Não muda a ordem.
+                Underperforming: vale 1,5× ou mais o que rende. Potential Value: o mesmo caso até {POTENTIAL_AGE} anos, quando o
+                mercado paga pelo que ele pode virar. Não muda a ordem.
               </p>
               <p>
                 Nível é quanto ele joga hoje. Cada posição tem sua conta, com medidas por 90 minutos do Wyscout, do SofaScore e
