@@ -42,6 +42,8 @@ export type BoardPlayer = {
   ve?: 1;
   /** valor (€) que o rendimento justifica: só nível e posição (scripts/performance_value.py) */
   vr: number;
+  /** até 23 anos: valor (€) do nível projetado para os 26 */
+  vp?: number;
   /** fim de contrato (AAAA-MM-DD) e clube dono, em empréstimo */
   ct?: string;
   ln?: string;

@@ -48,9 +48,10 @@
 .bb-table td.bb-down { color: var(--text-3); }
 .bb-sub, .bb-low { display: block; color: var(--text-3); font-size: 0.72rem; }
 .bb-perf { color: var(--text-3); font-size: 0.78rem; font-weight: 600; cursor: help; }
-.bb-perf.is-over { color: var(--brand-green); }
+.bb-perf.is-over, .bb-perf.is-under-potential { color: var(--brand-green); }
 .bb-perf.is-under { color: #f19a9a; }
 .bb-perf.is-potential { color: #b9a5f5; }
+.bb-perf.is-over-potential { color: #f5c46b; }
 .bb-low { color: var(--brand-yellow); }
 
 .bb-player { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }

@@ -127,29 +127,37 @@ function Flags({ flags, compact = false }: { flags: FlagKey[]; compact?: boolean
   );
 }
 
-const PERFORMANCE_GAP = 1.5; // rendimento 1,5× acima ou abaixo do valor já ganha marca
-const POTENTIAL_AGE = 23; // até aqui, valer mais do que rende é aposta no futuro, não baixo rendimento
+const PERFORMANCE_GAP = 1.5; // diferença de 1,5× para cima ou para baixo já ganha marca
+const POTENTIAL_AGE = 23; // até aqui o preço também é comparado com o potencial (`vp`)
 
-/** Rendimento em euros (`vr`, sem contar a idade) contra o valor do Transfermarkt. */
-function performanceOf(player: RankedPlayer, season: number): "over" | "under" | "potential" | "even" | null {
-  if (!player.v || player.ve) return null;
-  const ratio = player.vr / player.v;
-  if (ratio >= PERFORMANCE_GAP) return "over";
-  if (ratio > 1 / PERFORMANCE_GAP) return "even";
-  return player.b && season - player.b <= POTENTIAL_AGE ? "potential" : "under";
+const PERFORMANCE_LABEL = {
+  over: "Overperforming",
+  "under-potential": "Under Potential Value",
+  even: "No valor",
+  potential: "Potential Value",
+  "over-potential": "Over Potential Value",
+  under: "Underperforming",
+};
+type PerformanceKey = keyof typeof PERFORMANCE_LABEL;
+
+/** Valor do Transfermarkt contra o rendimento (`vr`) e, nos jovens, contra o potencial (`vp`), em euros. */
+function performanceOf({ v, ve, vr, vp }: RankedPlayer): PerformanceKey | null {
+  if (!v || ve) return null;
+  if (vr >= PERFORMANCE_GAP * v) return "over";
+  if (vp && vp >= PERFORMANCE_GAP * v) return "under-potential";
+  if (vr * PERFORMANCE_GAP > v) return "even";
+  if (!vp) return "under";
+  return vp * PERFORMANCE_GAP > v ? "potential" : "over-potential";
 }
 
-const PERFORMANCE_LABEL = { over: "Overperforming", under: "Underperforming", potential: "Potential Value", even: "No valor" };
-
-function Performance({ player, season }: { player: RankedPlayer; season: number }) {
-  const result = performanceOf(player, season);
+function Performance({ player }: { player: RankedPlayer }) {
+  const result = performanceOf(player);
   if (!result || !player.v) return <span title="Sem valor no Transfermarkt para comparar">—</span>;
+  const future = player.vp ? `. Potencial aos 26 anos, pela evolução média da idade: ${euro(player.vp)}` : "";
   return (
     <span
       className={`bb-perf is-${result}`}
-      title={`Rende como um atleta de ${euro(player.vr)} da posição e vale ${euro(player.v)}. ${
-        result === "potential" ? `Até ${POTENTIAL_AGE} anos, o mercado paga pelo que ele pode virar` : "Não conta a idade"
-      }`}
+      title={`Vale ${euro(player.v)} e rende como um atleta de ${euro(player.vr)} da posição${future}`}
     >
       {PERFORMANCE_LABEL[result]}
     </span>
@@ -418,7 +426,7 @@ export function BigBoardClient() {
   const [nationality, setNationality] = useState<"" | "br" | "ext">("");
   const [ending, setEnding] = useState(false);
   const [upgrade, setUpgrade] = useState(false);
-  const [overOnly, setOverOnly] = useState(false);
+  const [performance, setPerformance] = useState<PerformanceKey | "">("");
   const [showOwn, setShowOwn] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<string | null>(null);
@@ -480,7 +488,7 @@ export function BigBoardClient() {
     }
   }, [target, view, family, activeLeague, goal, career]);
 
-  useEffect(() => setLimit(PAGE), [target, view, goal, career, family, league, profile, query, maxAge, maxValue, nationality, ending, upgrade, overOnly, showOwn]);
+  useEffect(() => setLimit(PAGE), [target, view, goal, career, family, league, profile, query, maxAge, maxValue, nationality, ending, upgrade, performance, showOwn]);
 
   const profiles = useMemo(
     () => (family
@@ -507,11 +515,11 @@ export function BigBoardClient() {
         if (months == null || months > 12) return false;
       }
       if (upgrade && (player.gain == null || player.gain <= 0)) return false;
-      if (overOnly && performanceOf(player, year) !== "over") return false;
+      if (performance && performanceOf(player) !== performance) return false;
       if (text && !fold(`${player.n} ${player.c}`).includes(text)) return false;
       return true;
     });
-  }, [board, data, view, family, activeLeague, activeProfile, query, maxAge, maxValue, nationality, ending, upgrade, overOnly, showOwn]);
+  }, [board, data, view, family, activeLeague, activeProfile, query, maxAge, maxValue, nationality, ending, upgrade, performance, showOwn]);
 
   const openTable = (next: { family?: PositionFamily; league?: string; profile?: string }) => {
     if (next.profile) setProfile(next.profile);
@@ -691,6 +699,16 @@ export function BigBoardClient() {
                 ))}
               </select>
               <select
+                aria-label="Rendimento × valor"
+                value={performance}
+                onChange={(event) => setPerformance(event.target.value as PerformanceKey | "")}
+              >
+                <option value="">Rendimento × valor</option>
+                {(Object.keys(PERFORMANCE_LABEL) as PerformanceKey[]).map((key) => (
+                  <option key={key} value={key}>{PERFORMANCE_LABEL[key]}</option>
+                ))}
+              </select>
+              <select
                 aria-label="Nacionalidade"
                 value={nationality}
                 onChange={(event) => setNationality(event.target.value as "" | "br" | "ext")}
@@ -702,10 +720,6 @@ export function BigBoardClient() {
               <label>
                 <input type="checkbox" checked={upgrade} onChange={(event) => setUpgrade(event.target.checked)} />
                 Acima dos meus titulares
-              </label>
-              <label title="O rendimento, sem contar a idade, é o de quem vale 1,5× ou mais o valor dele">
-                <input type="checkbox" checked={overOnly} onChange={(event) => setOverOnly(event.target.checked)} />
-                Só overperforming
               </label>
               <label>
                 <input type="checkbox" checked={ending} onChange={(event) => setEnding(event.target.checked)} />
@@ -799,7 +813,7 @@ export function BigBoardClient() {
                           <td className="tabular" title={player.ve ? "Estimativa do modelo SADA (sem valor no Transfermarkt)" : undefined}>
                             {player.v == null ? "—" : `${euro(player.v)}${player.ve ? "*" : ""}`}
                           </td>
-                          <td className="tabular"><Performance player={player} season={year} /></td>
+                          <td className="tabular"><Performance player={player} /></td>
                           <td className={`tabular${flagsFor(player).includes("contrato") ? " bb-ending" : ""}`}>
                             {contractLabel(player.ct)}
                             {player.ln ? <span className="bb-sub">emprestado</span> : null}
@@ -877,8 +891,10 @@ export function BigBoardClient() {
               <p>
                 Rendimento × valor: o rendimento vira um preço, o de quem ocupa, entre os valores da posição, a mesma colocação
                 que ele ocupa em nível, sem contar idade ou contrato. Overperforming: rende 1,5× ou mais o valor de mercado.
-                Underperforming: vale 1,5× ou mais o que rende. Potential Value: o mesmo caso até {POTENTIAL_AGE} anos, quando o
-                mercado paga pelo que ele pode virar. Não muda a ordem.
+                Underperforming: vale 1,5× ou mais o que rende. Até {POTENTIAL_AGE} anos o preço também é comparado com o potencial,
+                que é o nível projetado para os 26 anos pela evolução média da idade. Under Potential Value: o potencial vale 1,5×
+                ou mais o preço. Potential Value: o preço combina com o potencial. Over Potential Value: o preço passa de 1,5× o
+                potencial, ou seja, ele precisa evoluir mais que a média. Não muda a ordem.
               </p>
               <p>
                 Nível é quanto ele joga hoje. Cada posição tem sua conta, com medidas por 90 minutos do Wyscout, do SofaScore e
